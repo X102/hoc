@@ -63,7 +63,7 @@ const TYPES = {
   custom: { vi: 'Link bạn tự thêm', ic: 'pin' }
 };
 const TYPE_ORDER = Object.keys(TYPES);
-const LANGS = { ru: 'RU', en: 'EN', zh: 'ZH', vi: 'VI' };
+const LANGS = { ru: 'RU', en: 'EN', zh: 'ZH', vi: 'VI', ja: 'JA', ko: 'KO', it: 'IT' };
 const ICONS = {
   cap: '<path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c3 2 9 2 12 0v-5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
   play: '<rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
@@ -95,7 +95,8 @@ const FIND = {
 const FIND_SETS = {
   tech: ['ytr', 'yte', 'rt', 'vk', 'st', 'cr', 'cl', 'sch', 'ax', 'hb'],
   lang: ['ytr', 'yte', 'rt', 'vk', 'bl', 'st', 'cr', 'cl', 'wk'],
-  soft: ['ytr', 'yte', 'rt', 'vk', 'st', 'cr', 'hb', 'cl']
+  soft: ['ytr', 'yte', 'rt', 'vk', 'st', 'cr', 'hb', 'cl'],
+  geo: ['sch', 'cl', 'yte', 'ytr', 'bl', 'wk']
 };
 const bookSearch = t => 'https://www.google.com/search?tbm=bks&q=' + enc(t);
 
@@ -128,7 +129,7 @@ function load() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
   const d = defaults();
-  if (!s || typeof s !== 'object') return d;
+  if (!s || typeof s !== 'object') { D.tracks.forEach(t => { if (!d.plan.order.includes(t.id)) d.plan.order.push(t.id); }); return d; }
   const m = Object.assign(d, s);
   m.plan = Object.assign(defaults().plan, s.plan || {});
   m.pomo = Object.assign(defaults().pomo, s.pomo || {});
@@ -244,7 +245,8 @@ const totalMin = () => Object.values(S.log).reduce((a, b) => a + b, 0);
 /* ================= Thẻ ôn ================= */
 const INTERVAL = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
 function allCards() { return CARDS.concat(S.mycards || []); }
-function cardPool() { const f = S.cardTracks || []; return allCards().filter(c => !f.length || f.includes(c.t)); }
+// hướng có optIn (chuyên đề Phong thủy) không trộn vào ôn phỏng vấn, trừ khi chọn chip hướng đó hoặc mở thẻ của một môn
+function cardPool() { const f = S.cardTracks || []; return allCards().filter(c => f.length ? f.includes(c.t) : !(TR[c.t] && TR[c.t].optIn) || (CARDV.sid && c.s === CARDV.sid)); }
 function dueCards() {
   const t = today(), pool = cardPool();
   const due = pool.filter(c => S.cards[c.id] && S.cards[c.id].d <= t);
@@ -323,7 +325,8 @@ function subjBody(sid) {
   const seenN = list.filter(r => S.seen[r.id]).length;
   let h = '<div class="ctrl">' + statusSeg(sid) + stars(sid) +
     '<button type="button" class="btn btn-sm" data-act="pomo-sub" data-sid="' + sid + '">Học môn này 25 phút</button></div>';
-  if (s.f) h += '<div class="focus"><b>Trọng tâm ôn phỏng vấn</b>' + esc(s.f) + '</div>';
+  if (s.f) h += '<div class="focus"><b>' + esc(s.fl || 'Trọng tâm ôn phỏng vấn') + '</b>' + esc(s.f) + '</div>';
+  if (s.doc) h += '<p class="small" style="margin:6px 0 10px"><a class="btn btn-sm" href="' + esc(s.doc) + '">Đọc phần này trong bài tổng hợp</a></p>';
   if (s.tp && s.tp.length) h += '<div class="topics chips">' + s.tp.map(x => '<span class="chip">' + esc(x) + '</span>').join('') + '</div>';
   h += '<p class="muted small">Đã xem ' + seenN + ' trên ' + list.length + ' tài liệu' + (S.logSub[sid] ? '. Đã học ' + S.logSub[sid] + ' phút' : '') + '.</p>';
   const hasVideo = groups.youtube || groups.rutube || groups.vk;
@@ -504,7 +507,7 @@ function drawRadar() {
 VIEWS.tracks = {
   title: () => 'Môn học',
   html() {
-    return '<div class="wrap page"><div class="page-h"><div><h1>Môn học</h1><p>Bảy hướng: năm hướng theo tài liệu gốc, cộng kỹ năng nghiên cứu sinh và chuẩn bị phỏng vấn. Mở một hướng để xem môn theo cấp độ, kèm sách, khoá học, video và tạp chí.</p></div></div><div class="tracks-overview">' +
+    return '<div class="wrap page"><div class="page-h"><div><h1>Môn học</h1><p>Bảy hướng: năm hướng theo tài liệu gốc, cộng kỹ năng nghiên cứu sinh và chuẩn bị phỏng vấn; thêm chuyên đề Phong thủy để tra cứu ngoài lộ trình. Mở một hướng để xem môn theo cấp độ, kèm sách, khoá học, video và tạp chí.</p></div></div><div class="tracks-overview">' +
       D.tracks.map(t => { const p = trackProgress(t.id); const nRes = trackSubjects(t.id).reduce((a, s) => a + resCount(s), 0); return '<a class="tcard" href="#/track/' + t.id + '" style="color:var(--t-' + t.id + ')"><h2>' + esc(t.vi) + '</h2><span class="ru">' + esc(t.ru) + '</span><p>' + esc(t.desc) + '</p><div class="bar" style="margin:10px 0 8px"><i style="width:' + Math.round(p.pct * 100) + '%"></i></div><div class="tc-f"><span>' + p.n + ' môn, ' + nRes + ' tài liệu</span><span>' + p.done + ' đã xong</span></div></a>'; }).join('') + '</div></div>';
   }
 };
@@ -518,13 +521,13 @@ VIEWS.track = {
     const levels = LEVELS.filter(L => (t.levels[L.id] || []).length);
     const tab = trackTab[t.id] && levels.find(L => L.id === trackTab[t.id]) ? trackTab[t.id] : levels[0].id;
     const p = trackProgress(t.id);
-    let h = '<div class="wrap page"><div class="track-head" style="color:var(--t-' + t.id + ')"><h1>' + esc(t.vi) + '</h1><div class="ru">' + esc(t.ru) + '</div><p>' + esc(t.desc) + '</p><p class="small">' + p.done + ' trên ' + p.n + ' môn đã xong, ' + p.doing + ' đang học.</p></div>';
-    h += '<div class="tabs" role="tablist">' + levels.map(L => { const n = (t.levels[L.id] || []).reduce((a, g) => a + g[1].filter(s => SUB[s]).length, 0); return '<button role="tab" type="button" data-act="tab" data-tid="' + t.id + '" data-lv="' + L.id + '" aria-selected="' + (L.id === tab) + '">' + L.vi + ' <span class="muted">' + L.ru + '</span><span class="n">' + n + '</span></button>'; }).join('') + '</div>';
+    let h = '<div class="wrap page"><div class="track-head" style="color:var(--t-' + t.id + ')"><h1>' + esc(t.vi) + '</h1><div class="ru">' + esc(t.ru) + '</div><p>' + esc(t.desc) + '</p><p class="small">' + p.done + ' trên ' + p.n + ' môn đã xong, ' + p.doing + ' đang học.</p>' + (t.doc ? '<p><a class="btn btn-sm" href="' + esc(t.doc) + '">Đọc bài tổng hợp đầy đủ</a></p>' : '') + '</div>';
+    h += '<div class="tabs" role="tablist">' + levels.map(L => { const n = (t.levels[L.id] || []).reduce((a, g) => a + g[1].filter(s => SUB[s]).length, 0); return '<button role="tab" type="button" data-act="tab" data-tid="' + t.id + '" data-lv="' + L.id + '" aria-selected="' + (L.id === tab) + '">' + ((t.levelNames || {})[L.id] || [L.vi])[0] + ' <span class="muted">' + ((t.levelNames || {})[L.id] || [L.vi, L.ru])[1] + '</span><span class="n">' + n + '</span></button>'; }).join('') + '</div>';
     h += '<div role="tabpanel">';
     (t.levels[tab] || []).forEach(g => { if (g[0]) h += '<h3 class="grp-h">' + esc(g[0]) + '</h3>'; h += g[1].map(subjRow).join(''); });
     if (t.levels[tab] && t.levels[tab].note) h += '<p class="muted">' + esc(t.levels[tab].note) + '</p>';
     h += '</div>';
-    if (t.tips) h += '<section class="sec panel"><h3>Lời khuyên từ tài liệu gốc</h3><ul>' + t.tips.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>';
+    if (t.tips) h += '<section class="sec panel"><h3>' + esc(t.tipsTitle || 'Lời khuyên từ tài liệu gốc') + '</h3><ul>' + t.tips.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>';
     return h + '</div>';
   },
   after(r) {
@@ -703,7 +706,7 @@ function startMockTimer() {
 }
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = /[а-яё]/i.test(text) ? 'ru-RU' : 'en-US'; const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(u.lang.slice(0, 2))); if (v) u.voice = v; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) { }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = /[а-яё]/i.test(text) ? 'ru-RU' : /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(text) ? 'vi-VN' : 'en-US'; const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(u.lang.slice(0, 2))); if (v) u.voice = v; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) { }
 }
 async function toggleRec() {
   if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }

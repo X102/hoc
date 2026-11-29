@@ -18,7 +18,7 @@
   --alert:#B3261E;
   --alert-soft:#F6DEDB;
   --heat-0:#E3E8E0; --heat-1:#C6DDB9; --heat-2:#93C27E; --heat-3:#5A9A47; --heat-4:#2F6A28;
-  --t-math:#2F5DA8; --t-phys:#6D4BA0; --t-uav:#B0611F; --t-ai:#0F7C80; --t-lang:#B23A48; --t-research:#4D7F2F; --t-career:#9A7400;
+  --t-math:#2F5DA8; --t-phys:#6D4BA0; --t-uav:#B0611F; --t-ai:#0F7C80; --t-lang:#B23A48; --t-research:#4D7F2F; --t-career:#9A7400; --t-fs:#A0457A;
   --shadow:0 1px 0 rgba(28,37,48,.04), 0 6px 18px -10px rgba(28,37,48,.25);
   --radius-s:4px; --radius-m:8px; --radius-l:14px;
   --f-serif:"Alegreya", "Noto Serif", Georgia, serif;
@@ -36,7 +36,7 @@
     --forest:#8CC67E; --forest-soft:#22392A;
     --alert:#F08B82; --alert-soft:#45231F;
     --heat-0:#223241; --heat-1:#2A4A35; --heat-2:#3C6E43; --heat-3:#5B9B57; --heat-4:#8CCB7A;
-    --t-math:#7FA6E6; --t-phys:#B39BDF; --t-uav:#E19A5C; --t-ai:#4FC1C4; --t-lang:#EB8590; --t-research:#9ACB78; --t-career:#E0BE4F;
+    --t-math:#7FA6E6; --t-phys:#B39BDF; --t-uav:#E19A5C; --t-ai:#4FC1C4; --t-lang:#EB8590; --t-research:#9ACB78; --t-career:#E0BE4F; --t-fs:#E08CBB;
     --shadow:0 1px 0 rgba(0,0,0,.2), 0 8px 22px -12px rgba(0,0,0,.6);
     color-scheme:dark;
   }
@@ -50,7 +50,7 @@
   --forest:#8CC67E; --forest-soft:#22392A;
   --alert:#F08B82; --alert-soft:#45231F;
   --heat-0:#223241; --heat-1:#2A4A35; --heat-2:#3C6E43; --heat-3:#5B9B57; --heat-4:#8CCB7A;
-  --t-math:#7FA6E6; --t-phys:#B39BDF; --t-uav:#E19A5C; --t-ai:#4FC1C4; --t-lang:#EB8590; --t-research:#9ACB78; --t-career:#E0BE4F;
+  --t-math:#7FA6E6; --t-phys:#B39BDF; --t-uav:#E19A5C; --t-ai:#4FC1C4; --t-lang:#EB8590; --t-research:#9ACB78; --t-career:#E0BE4F; --t-fs:#E08CBB;
   --shadow:0 1px 0 rgba(0,0,0,.2), 0 8px 22px -12px rgba(0,0,0,.6);
   color-scheme:dark;
 }
@@ -412,3 +412,10 @@ details.more summary{cursor:pointer;color:var(--ink-2);font-weight:500}
 @media (prefers-reduced-motion: reduce){
   *{transition:none!important;animation:none!important}
 }
+
+/* ---------- Chuyên đề Phong thủy: thẻ ngôn ngữ thêm ---------- */
+.tag-ja{background:#F3E6D8;color:#7A4A1E}
+.tag-ko{background:#E2ECEB;color:#245B57}
+.tag-it{background:#E8EFDC;color:#46602A}
+:root[data-theme="dark"] :is(.tag-ja,.tag-ko,.tag-it){background:var(--paper-2);color:var(--ink-2)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.tag-ja,.tag-ko,.tag-it){background:var(--paper-2);color:var(--ink-2)}}

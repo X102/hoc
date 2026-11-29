@@ -14,10 +14,22 @@ Trang tĩnh thuần HTML/CSS/JavaScript, không cần máy chủ, không cần c
 - **Theo dõi tiến độ**: trạng thái từng môn, tự chấm sao, đánh dấu tài liệu đã xem, yêu thích, ghi chú theo môn (xuất Markdown), đồng hồ Pomodoro tự ghi thời gian học, lịch nhịp học 26 tuần, biểu đồ radar mức tự tin.
 - Giao diện sáng/tối, dùng tốt trên điện thoại, phím tắt (`/` tìm kiếm, `?` xem danh sách phím tắt).
 
+## Chuyên đề Phong thủy và hiện tượng tự nhiên
+
+Hướng học thứ tám, nằm ngoài lộ trình phỏng vấn, để học và tra cứu dần:
+
+- **11 môn** chia thành Nền tảng, Nâng cao, Nghiên cứu, Thư viện: phạm vi khoa học và hai trường phái; kinh điển Trung Quốc (Táng thư, Trạch kinh, Hám long kinh…); nghiên cứu học thuật; tâm lý học môi trường; sinh thái, vi khí hậu, GIS – viễn thám; thuyết tai dị; khung giải thích hiện tượng tự nhiên cực đoan; hướng nghiên cứu; nguồn tiếng Việt; thư viện GitHub; kho số khác.
+- **Khoảng 120 tài liệu** có liên kết, kiểm tra truy cập được ngày 29/11/2026.
+- **Bài tổng hợp đầy đủ** ở `hoc/phong-thuy.html`: mục lục, ô tìm trong bài (gõ không dấu cũng được), sơ đồ mô hình «đất tốt», bảng đối chiếu khái niệm phong thủy với cơ chế khoa học, danh sách đọc có ô đánh dấu. Mỗi môn có nút «Đọc phần này trong bài tổng hợp».
+- **24 thẻ ôn tiếng Việt**. Thẻ của hướng này không trộn vào phần ôn phỏng vấn: vào «Ôn phỏng vấn», bấm chip «Phong thủy» để ôn riêng.
+- Hướng này mặc định tắt trong Lộ trình; bật ở trang Lộ trình nếu muốn xếp vào lịch tuần.
+
+Dữ liệu nằm trong `assets/data-phongthuy.js`, cùng cấu trúc với `data.js` (thêm `doc` = liên kết tới phần tương ứng trong bài tổng hợp, `fl` = nhãn khung ý chính).
+
 ## Đưa lên GitHub Pages
 
 1. Tạo repository mới trên GitHub, ví dụ `ketnoi-tri-thuc` (để Public).
-2. Bấm **Add file → Upload files**, kéo toàn bộ nội dung thư mục này vào (gồm `index.html`, thư mục `assets`, `README.md`, `.nojekyll`), bấm **Commit changes**.
+2. Bấm **Add file → Upload files**, kéo toàn bộ nội dung thư mục này vào (gồm `index.html`, thư mục `assets`, thư mục `hoc`, `README.md`, `.nojekyll`), bấm **Commit changes**.
    Tệp `.nojekyll` bắt đầu bằng dấu chấm nên Windows Explorer có thể ẩn; nếu không tải lên được cũng không sao, trang vẫn chạy.
 3. Vào **Settings → Pages**, mục *Build and deployment* chọn *Deploy from a branch*, Branch `main`, thư mục `/ (root)`, bấm **Save**.
 4. Sau 1–2 phút trang có địa chỉ `https://<tên-tài-khoản>.github.io/ketnoi-tri-thuc/`.
@@ -35,6 +47,8 @@ assets/app.js         toàn bộ chức năng
 assets/data.js        hướng học, môn học, tài liệu gốc
 assets/data-extra.js  link video, khoá học đã kiểm chứng
 assets/cards.js       thẻ câu hỏi phỏng vấn
+assets/data-phongthuy.js  chuyên đề Phong thủy: hướng học, môn, tài liệu, thẻ ôn
+hoc/phong-thuy.html   bài tổng hợp chuyên đề Phong thủy
 assets/favicon.svg    biểu tượng
 ```
 

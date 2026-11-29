@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phong thủy, tâm lý học môi trường và hiện tượng tự nhiên cực đoan — tổng hợp tài liệu · Kết nối tri thức</title>
+<meta name="description" content="Tổng hợp tài liệu về phong thủy, tâm lý học môi trường, quan niệm địa lý của các thầy địa lý Trung Quốc và cách đọc hiện tượng tự nhiên cực đoan qua góc nhìn phong thủy.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  // dùng chung chế độ sáng/tối với trang chính
+  (function(){try{var s=JSON.parse(localStorage.getItem('ktt-state-v1')||'{}');if(s.theme&&s.theme!=='auto')document.documentElement.setAttribute('data-theme',s.theme);}catch(e){}})();
+</script>
+<style>
+  .dtop{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .dtop-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .dtop a.back{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+  .dtop a.back:hover{color:var(--water)}
+  .dsearch{flex:1;min-width:200px;display:flex;gap:6px;align-items:center}
+  .dsearch input{flex:1;font:inherit;font-size:.95rem;padding:.4em .7em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink)}
+  .dsearch .cnt{font-size:.85rem;color:var(--ink-3);min-width:70px}
+  .dsearch button,.dtheme{font:inherit;font-size:.85rem;padding:.35em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink);cursor:pointer}
+  .dwrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px}
+  .dtoc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:.92rem}
+  .dtoc h2{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+  .dtoc ol{margin:0;padding-left:2em}
+  .dtoc li{margin:3px 0}
+  .dtoc a{color:var(--ink-2);text-decoration:none}
+  .dtoc a:hover,.dtoc a.on{color:var(--t-fs);font-weight:700}
+  .dtoc .side-links{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+  .dtoc .side-links a{color:var(--water)}
+  .dart{min-width:0}
+  .dart h1{font:800 2rem/1.2 var(--f-serif);margin:0 0 6px;color:var(--ink)}
+  .dart .meta{color:var(--ink-3);font-size:.92rem;margin:0 0 18px}
+  .dart .lead-box{border-left:4px solid var(--t-fs);background:var(--paper-3);padding:12px 16px;border-radius:0 var(--radius-m) var(--radius-m) 0;margin:0 0 26px}
+  .dsec{scroll-margin-top:70px;padding-top:6px}
+  .dsec h2{font:700 1.45rem/1.25 var(--f-serif);color:var(--t-fs);margin:34px 0 4px}
+  .dsec-tools{font-size:.85rem;margin:0 0 12px;color:var(--ink-3)}
+  .dsec-tools a{color:var(--ink-3)}
+  .dart p,.dart li{max-width:78ch}
+  .dart a{color:var(--water)}
+  .dart ul,.dart ol{padding-left:1.4em}
+  .dart li{margin:4px 0}
+  .tbl{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--rule);border-radius:var(--radius-m)}
+  .tbl table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45}
+  .tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--rule-2);vertical-align:top;text-align:left}
+  .tbl th{background:var(--paper-2);font-weight:700;position:sticky;top:0}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:first-child{font-weight:500;min-width:150px}
+  .dart pre{background:var(--paper-2);padding:12px 14px;border-radius:var(--radius-m);overflow-x:auto;font-size:.88rem}
+  .dart code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+  .diagram{margin:18px 0 10px;padding:10px;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper)}
+  .diagram svg{width:100%;height:auto;display:block;font-family:var(--f-sans)}
+  .diagram figcaption{font-size:.85rem;color:var(--ink-3);margin-top:6px}
+  li.task{list-style:none;margin-left:-1.4em}
+  li.task input{transform:scale(1.15);margin-right:6px}
+  li.task input:checked + span{color:var(--ink-3);text-decoration:line-through}
+  mark.hit{background:#F5D76E;color:#1C2530;padding:0 1px;border-radius:2px}
+  mark.hit.cur{background:#E8A33D;outline:2px solid #B0611F}
+  .dfoot{color:var(--ink-3);font-size:.88rem;margin-top:40px;padding-top:14px;border-top:1px solid var(--rule)}
+  @media (max-width:860px){
+    .dwrap{grid-template-columns:1fr;gap:10px}
+    .dtoc{position:static;max-height:none;border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3)}
+    .dart h1{font-size:1.6rem}
+    .dtop-in{gap:8px;padding:8px 14px}
+    .dtheme{margin-left:auto}
+    .dsearch{order:3;flex:1 1 100%;min-width:0}
+    .dsearch .cnt{min-width:0}
+  }
+  @media print{.dtop,.dtoc,.dsec-tools{display:none}.dwrap{display:block}.tbl{overflow:visible}}
+</style>
+</head>
+<body id="top">
+<header class="dtop">
+  <div class="dtop-in">
+    <a class="back" href="../index.html#/track/fs">← Kết nối tri thức</a>
+    <div class="dsearch" role="search">
+      <label class="sr" for="dq">Tìm trong bài</label>
+      <input id="dq" type="search" placeholder="Tìm trong bài: tên sách, khái niệm, tác giả…" autocomplete="off">
+      <span class="cnt" id="dcnt"></span>
+      <button type="button" id="dprev" aria-label="Kết quả trước">↑</button>
+      <button type="button" id="dnext" aria-label="Kết quả sau">↓</button>
+    </div>
+    <button type="button" class="dtheme" id="dtheme" title="Đổi giao diện sáng/tối">Sáng/tối</button>
+  </div>
+</header>
+<div class="dwrap">
+  <nav class="dtoc" aria-label="Mục lục">
+    <h2>Mục lục</h2>
+    <ol id="tocList">
+<li><a href="#pham-vi">Phạm vi</a></li>
+<li><a href="#kinh-dien">Kinh điển</a></li>
+<li><a href="#hoc-thuat">Nghiên cứu học thuật</a></li>
+<li><a href="#tam-ly">Tâm lý học môi trường</a></li>
+<li><a href="#sinh-thai-gis">Sinh thái, GIS – viễn thám</a></li>
+<li><a href="#tai-di">Thiên tai và tai dị</a></li>
+<li><a href="#khung-giai-thich">Hiện tượng cực đoan</a></li>
+<li><a href="#github">Thư viện GitHub</a></li>
+<li><a href="#kho-so">Kho số khác</a></li>
+<li><a href="#viet-nam">Nguồn tiếng Việt</a></li>
+<li><a href="#huong-nghien-cuu">Hướng nghiên cứu</a></li>
+    </ol>
+    <div class="side-links">
+      <a href="../index.html#/track/fs">Các môn của chuyên đề</a>
+      <a href="../index.html#/cards">Ôn thẻ (chọn chip «Phong thủy»)</a>
+      <a href="../index.html#/library">Thư viện tài liệu</a>
+    </div>
+  </nav>
+  <main class="dart" id="art">
+    <h1>Phong thủy, tâm lý học môi trường và hiện tượng tự nhiên cực đoan — tổng hợp tài liệu</h1>
+    <p class="meta">Tổng hợp ngày 29/11/2026 · 109 liên kết nguồn · Mở từng môn để đánh dấu tài liệu đã đọc, ghi chú và ôn thẻ.</p>
+    <div class="lead-box">Đọc bài này như một bản đồ: mỗi mục ứng với một môn trong hướng «Phong thủy và hiện tượng tự nhiên». Bấm «Mở môn này trên trang học» để theo dõi tiến độ, ghi chú và ôn thẻ của mục đó.</div>
+<section class="dsec" id="pham-vi" data-sid="fs_scope">
+<h2>Phạm vi và lưu ý khoa học</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_scope">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Phong thủy không giải thích được <em>nguyên nhân</em> của bão, lũ, động đất hay sạt lở. Nó giải thích được con người xưa <em>nhận biết và né tránh</em> các hiểm họa đó ra sao. Đó là cách đọc duy nhất có thể đứng vững trong một bài báo khoa học.</p>
+<p>Cần tách hai trường phái, vì giá trị khoa học của chúng khác hẳn nhau:</p>
+<ul>
+<li><strong>Hình pháp / Loan đầu (形勢派, phái Giang Tây, gắn với Dương Quân Tùng):</strong> đọc địa hình bằng mắt — long (dãy núi), huyệt (chỗ đất đặt nhà, mộ), sa (núi bao quanh), thủy (dòng nước), hướng. Các quy tắc như «tàng phong tụ khí», «đắc thủy vi thượng» mã hóa kinh nghiệm chọn chỗ kín gió, gần nước, tránh lũ và tránh xói lở. Phái này đối chiếu được với địa mạo, thủy văn, vi khí hậu.</li>
+<li><strong>Lý khí (理氣派, phái Phúc Kiến):</strong> dựa vào la bàn, bát quái, cửu tinh, huyền không phi tinh, ngày giờ. Phái này không có bằng chứng thực nghiệm, nên chỉ dùng làm tư liệu lịch sử tư tưởng, không dùng làm cơ chế giải thích.</li>
+</ul>
+<p>Tài liệu bên dưới đi theo hướng coi phong thủy là <strong>tri thức sinh thái truyền thống</strong> (traditional ecological knowledge) và <strong>địa lý văn hóa</strong>. Phương pháp chung: đối chiếu từng quy tắc phong thủy với cơ chế vật lý, rồi kiểm định bằng dữ liệu đo được (DEM, ảnh vệ tinh, hồ sơ thiên tai).</p>
+</section>
+<section class="dsec" id="kinh-dien" data-sid="fs_classics">
+<h2>Kinh điển phong thủy Trung Quốc</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_classics">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Các kinh điển chính đều đọc được miễn phí dưới dạng văn bản số. Nhiều nhất nằm trong mục <strong>KR3g 術數類</strong> của Kanseki Repository trên GitHub (bản Tứ khố toàn thư Văn Uyên Các). Niên đại và tác giả phần lớn là «truyền»: Tứ khố đề yếu cho rằng Táng thư chỉ xuất hiện từ đời Tống, không phải do Quách Phác viết (<a href="https://toyo.repo.nii.ac.jp/record/3423/files/eco-philosophy3_079-091.pdf" target="_blank" rel="noopener">Yamada Toshiaki</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tác phẩm</th>
+<th>Thời đại – tác giả (truyền)</th>
+<th>Nội dung cốt lõi</th>
+<th>Đọc ở đâu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>葬書 Táng thư</td>
+<td>Tấn, Quách Phác; Ngô Trừng (Nguyên) san định</td>
+<td>Khí gặp gió thì tán, gặp nước thì dừng — gốc của chữ «phong thủy»; chọn đất mộ</td>
+<td><a href="https://github.com/kanripo/KR3g0020" target="_blank" rel="noopener">Kanripo KR3g0020</a>; bản dịch Anh của Stephen Field và của Juwen Zhang (<a href="https://en.wikipedia.org/wiki/Book_of_Burial" target="_blank" rel="noopener">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td>宅經 / 黃帝宅經 Trạch kinh</td>
+<td>Truyền Hoàng Đế</td>
+<td>Phong thủy nhà ở, âm trạch – dương trạch</td>
+<td><a href="https://github.com/kanripo/KR3g0019" target="_blank" rel="noopener">Kanripo KR3g0019</a>; <a href="https://gutenberg.org/ebooks/27858" target="_blank" rel="noopener">Project Gutenberg #27858</a></td>
+</tr>
+<tr>
+<td>撼龍經 Hám long kinh (kèm 疑龍經 Nghi long kinh, 葬法倒杖)</td>
+<td>Cuối Đường, Dương Quân Tùng</td>
+<td>Mạch núi chia theo cửu tinh; Nghi long kinh bàn thủy khẩu, tìm long, kết huyệt</td>
+<td><a href="https://zh.wikisource.org/zh-hant/%E6%92%BC%E9%BE%8D%E7%B6%93" target="_blank" rel="noopener">Wikisource</a>; <a href="https://github.com/kanripo/KR3g0021" target="_blank" rel="noopener">Kanripo KR3g0021</a>; bản dịch Ý hai chương đầu (<a href="https://edizionicafoscari.unive.it/it/edizioni4/libri/978-88-6969-641-1/come-in-alto-cosi-in-basso-la-corrispondenza-tra-p" target="_blank" rel="noopener">Paolillo 2022</a>)</td>
+</tr>
+<tr>
+<td>青囊序, 青囊奧語, 天玉經</td>
+<td>Đường, Tằng Văn Thiểm / Dương Quân Tùng</td>
+<td>Nền tảng của phái Lý khí</td>
+<td><a href="https://github.com/kanripo/KR3g0022" target="_blank" rel="noopener">KR3g0022</a>, <a href="https://github.com/kanripo/KR3g0023" target="_blank" rel="noopener">KR3g0023</a>, <a href="https://github.com/kanripo/KR3g0024" target="_blank" rel="noopener">KR3g0024</a></td>
+</tr>
+<tr>
+<td>靈城精義 Linh thành tinh nghĩa</td>
+<td>Nam Đường, Hà Phổ</td>
+<td>Hình thế và lý khí kết hợp</td>
+<td><a href="https://github.com/kanripo/KR3g0025" target="_blank" rel="noopener">KR3g0025</a></td>
+</tr>
+<tr>
+<td>催官篇 Thôi quan thiên</td>
+<td>Tống, Lại Văn Tuấn</td>
+<td>Lý khí, chọn hướng</td>
+<td><a href="https://github.com/kanripo/KR3g0026" target="_blank" rel="noopener">KR3g0026</a></td>
+</tr>
+<tr>
+<td>發微論 Phát vi luận</td>
+<td>Tống, Thái Nguyên Định</td>
+<td>Phong thủy dưới ánh sáng lý học Tống Nho</td>
+<td><a href="https://github.com/kanripo/KR3g0027" target="_blank" rel="noopener">KR3g0027</a></td>
+</tr>
+<tr>
+<td>陽宅十書 Dương trạch thập thư</td>
+<td>Minh, Vương Quân Vinh</td>
+<td>Ngoại hình quanh nhà, cây, ao, thoát nước</td>
+<td>Bản dịch chú tiếng Nhật (<a href="https://omu.repo.nii.ac.jp/record/4450/files/2011000067.pdf" target="_blank" rel="noopener">Mizuno &amp; Hiraki 2011</a>)</td>
+</tr>
+<tr>
+<td>地理人子須知 Địa lý nhân tử tu tri</td>
+<td>Minh, 1583, anh em Từ Thiện Kế – Từ Thiện Thuật</td>
+<td>Tổng hợp Hình pháp lớn nhất, nhiều hình vẽ long mạch</td>
+<td>Chưa thấy bản số mở ổn định; tra trong kho Đãi Tri Các (mục GitHub)</td>
+</tr>
+<tr>
+<td>Văn thư Đôn Hoàng về dương trạch</td>
+<td>Cuối Đường – đầu Tống</td>
+<td>16 bản, nối thuật ngũ tính thời Hán với Bát trạch thời Minh – Thanh</td>
+<td><a href="https://libap.nhu.edu.tw:8081/Ejournal/AZ01000104.pdf" target="_blank" rel="noopener">Khâu Bác Thuấn &amp; Thái Minh Chí</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Về lịch sử khái niệm, bài từ khóa «龍脈» của Dương Ngọc Thành cho thấy ý niệm long mạch liền dải chỉ hình thành từ giữa – cuối Đường (<a href="https://www.litphil.sinica.edu.tw/newsletter/113/113-147-168.pdf" target="_blank" rel="noopener">Viện Trung nghiên, số 113</a>). Khi trích kinh điển, nên ghi rõ bản (Tứ khố hay bản dân gian), vì các bản khác nhau đáng kể.</p>
+</section>
+<section class="dsec" id="hoc-thuat" data-sid="fs_scholar">
+<h2>Nghiên cứu học thuật về phong thủy</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_scholar">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Nếu chỉ đọc một cuốn, hãy đọc Paton (2013): sách dịch trọn năm kinh điển và đặt thẳng câu hỏi phong thủy đã đóng vai trò gì trong lịch sử môi trường Trung Quốc. Các công trình dưới đây xếp theo thời gian, từ góc nhìn «khoa học tự nhiên sơ khai» đến nhân học và địa lý văn hóa.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Công trình</th>
+<th>Năm</th>
+<th>Góc nhìn</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eitel, <em>Feng-shui: or, The Rudiments of Natural Science in China</em></td>
+<td>1873</td>
+<td>Người phương Tây đầu tiên coi phong thủy là «khoa học tự nhiên sơ khai»; các chương: quy luật, số lượng, hơi thở, hình thế của tự nhiên</td>
+<td>Bản công cộng: <a href="https://sacred-texts.com/cfu/fs/fs00.htm" target="_blank" rel="noopener">sacred-texts</a>, <a href="https://od1.oregondigital.org/catalog/oregondigital:df72d6556" target="_blank" rel="noopener">Oregon Digital</a></td>
+</tr>
+<tr>
+<td>Feuchtwang, <em>An Anthropological Analysis of Chinese Geomancy</em></td>
+<td>1974</td>
+<td>Nhân học: vũ trụ luận và cấu trúc xã hội sau thuật địa lý</td>
+<td>Trích dẫn trong <a href="https://researchspace.auckland.ac.nz/bitstream/handle/2292/8655/The%20Role%20of%20Pungsu%20(Geomancy)%20in%20Korean%20Culture.pdf?sequence=6" target="_blank" rel="noopener">Yoon</a></td>
+</tr>
+<tr>
+<td>Yoon, <em>Geomantic Relationships between Culture and Nature in Korea</em></td>
+<td>1976</td>
+<td>Địa lý văn hóa: phong thủy là hệ khái niệm hóa môi trường vật lý</td>
+<td><a href="https://pacificaffairs.ubc.ca/?p=12553" target="_blank" rel="noopener">Pacific Affairs</a></td>
+</tr>
+<tr>
+<td>Bruun, <em>Fengshui in China: Geomantic Divination between State Orthodoxy and Popular Religion</em></td>
+<td>2003</td>
+<td>Nhân học thực địa ở hai vùng nông thôn; phong thủy như một truyền thống sống</td>
+<td><a href="https://muse.jhu.edu/article/177065/" target="_blank" rel="noopener">Review trên Project MUSE</a></td>
+</tr>
+<tr>
+<td>Yoon, <em>The Culture of Fengshui in Korea</em></td>
+<td>2006</td>
+<td>Nguyên lý chọn đất nhà, mộ, đô thị; ảnh hưởng tới bản đồ học và quy hoạch</td>
+<td><a href="https://booktopia.com.au/the-culture-of-fengshui-in-korea-hong-key-yoon/book/9780739113493.html" target="_blank" rel="noopener">Booktopia</a></td>
+</tr>
+<tr>
+<td>Paton, «Fengshui: a continuation of the art of swindlers?», <em>Journal of Chinese Philosophy</em></td>
+<td>2007</td>
+<td>Triết học khoa học: phong thủy có phải nghề lừa đảo?</td>
+<td>Nhắc trong <a href="https://indiepubs.com/products/five-classics-of-fengshui-9789004249868" target="_blank" rel="noopener">tiểu sử tác giả</a></td>
+</tr>
+<tr>
+<td>Paton, <em>Five Classics of Fengshui</em> (Brill, Sinica Leidensia 110)</td>
+<td>2013</td>
+<td>Dịch trọn Thanh Ô kinh, Táng thư, Hoàng Đế trạch kinh, Nan giải nhị thập tứ thiên, Thủy long kinh; trả lời «nghịch lý Needham»</td>
+<td><a href="https://www.degruyterbrill.com/document/isbn/9789004251458/html" target="_blank" rel="noopener">De Gruyter Brill</a>; <a href="https://oeaw.ac.at/resources/Record/993583309004498/Description" target="_blank" rel="noopener">OEAW</a></td>
+</tr>
+<tr>
+<td>Yoon (chủ biên), <em>P'ungsu: A Study of Geomancy in Korea</em> (SUNY)</td>
+<td>2017</td>
+<td>Phong thủy và biến động xã hội, sinh thái văn hóa</td>
+<td><a href="https://www.degruyterbrill.com/document/doi/10.1515/9781438468716/html?lang=en" target="_blank" rel="noopener">De Gruyter</a></td>
+</tr>
+<tr>
+<td>Yamada Toshiaki, 『葬書』の思想と環境論</td>
+<td>—</td>
+<td>Tư tưởng môi trường trong Táng thư</td>
+<td><a href="https://toyo.repo.nii.ac.jp/record/3423/files/eco-philosophy3_079-091.pdf" target="_blank" rel="noopener">Toyo Univ. repository</a></td>
+</tr>
+<tr>
+<td>Yú Kǒngjiān (俞孔坚), chuỗi nghiên cứu «phong thủy và cảnh quan lý tưởng»</td>
+<td>1990s–2019</td>
+<td>Sau lớp vỏ tôn giáo, mê tín là một mô hình cảnh quan lý tưởng chung của nền nông canh</td>
+<td><a href="https://journal.hep.com.cn/laf/EN/PDF/10.15302/J-LAF-20180302" target="_blank" rel="noopener">Tổng quan 20 năm, LAF 2018</a>; <a href="https://journal.hep.com.cn/laf/EN/PDF/10.15302/J-LAF-1-010001" target="_blank" rel="noopener">«Từ Đào hoa nguyên», LAF 2019</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>«Nghịch lý Needham» là câu hỏi nền cho cả mảng này: vì sao vị trí các công trình xưa đẹp và hợp lý đến vậy, dù dựa trên một hệ thống bị ông coi là mê tín nặng.</p>
+</section>
+<section class="dsec" id="tam-ly" data-sid="fs_envpsy">
+<h2>Phong thủy và tâm lý học môi trường</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_envpsy">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Mô hình «long tựa núi, mặt nhìn nước, hai bên có tay ôm» trùng khá khít với lý thuyết <em>prospect–refuge</em> của Appleton (1975): con người thấy an toàn và dễ chịu ở nơi vừa nhìn xa được, vừa có chỗ náu. Tuy vậy, một phân tích tổng hợp định lượng kết luận bằng chứng cho lý thuyết này vẫn chưa nhất quán (<a href="https://cityterritoryarchitecture.springeropen.com/track/pdf/10.1186/s40410-016-0033-1" target="_blank" rel="noopener">Dosen &amp; Ostwald 2016</a>), nên đây là giả thuyết cần kiểm định, chưa phải định luật.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lý thuyết tâm lý học môi trường</th>
+<th>Ý chính</th>
+<th>Khái niệm phong thủy tương ứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prospect–refuge (Appleton 1975)</td>
+<td>Ưa nơi vừa quan sát được, vừa được che chắn</td>
+<td>Huyền Vũ (núi sau) = nơi náu; minh đường (khoảng trống phía trước) = tầm nhìn; Thanh Long – Bạch Hổ = vòng bao</td>
+</tr>
+<tr>
+<td>Mô hình thông tin (Kaplan &amp; Kaplan 1989)</td>
+<td>Thích cảnh có tính mạch lạc, dễ đọc, phức tạp vừa đủ và có «bí ẩn»</td>
+<td>Dòng nước uốn khúc, lối đi quanh co thay vì thẳng tuột</td>
+</tr>
+<tr>
+<td>Biophilia, giảm stress (Ulrich), phục hồi chú ý</td>
+<td>Thiên nhiên, nước, cây xanh giúp hồi phục tâm sinh lý</td>
+<td>Sinh khí, rừng phong thủy, ao trước nhà</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tổng quan dễ đọc về ba lý thuyết trên và ứng dụng kiến trúc: <a href="https://is.muni.cz/el/phil/podzim2015/DU2727/Joye_Biophilic_Architecture_2007.pdf" target="_blank" rel="noopener">Joye 2007, <em>Review of General Psychology</em></a>.</p>
+<p><strong>Nghiên cứu nối trực tiếp phong thủy với tâm lý học môi trường:</strong></p>
+<ul>
+<li><strong>Han &amp; Lin 2023, <em>Heliyon</em> — tổng quan hệ thống PRISMA</strong> các nghiên cứu thực nghiệm về phong thủy. Môi trường «có phong thủy» có trường gió dễ chịu hơn, liên quan tới nắng, và rừng phong thủy đa dạng sinh cảnh hơn (<a href="https://doaj.org/article/74621d46f9d44e4cbd31dd7112ec7a4d" target="_blank" rel="noopener">DOAJ</a>; <a href="https://rcastoragev2.blob.core.windows.net/c8a1e486bf8e7ad57ce6ee8fca57ba4d/main.PMC10558748.pdf" target="_blank" rel="noopener">PDF</a>). Đây là điểm xuất phát tốt nhất để lần ra các bài gốc.</li>
+<li><strong>Han 2001, <em>Journal of Cultural Geography</em> 19(1)</strong>: vị trí phong thủy lý tưởng chứa đúng những tín hiệu mà thuyết tiến hóa về chọn nơi cư trú coi là «nơi sống ít rủi ro» (<a href="https://informahealthcare.com/doi/abs/10.1080/08873630109478298" target="_blank" rel="noopener">Taylor &amp; Francis</a>). Cùng tác giả: Han &amp; Sinha 1996, nghiên cứu thực nghiệm phong thủy trong cảnh quan.</li>
+<li><strong>Han 2023, <em>Heliyon</em></strong>: đo độ nhất quán khi các học giả và thầy phong thủy chấm 108 điều kiêng kỵ nhà ở (<a href="https://doaj.org/article/95d1ad8da4754182b378722bfcbf997a" target="_blank" rel="noopener">DOAJ</a>).</li>
+<li><strong>Xu Yuemao 1993 (luận văn Virginia Tech)</strong>: kiểm định prospect–refuge với người Trung Quốc; kết luận đây có vẻ là hệ cảm nhận cảnh quan chung, mang gốc sinh học (<a href="https://vtechworks.lib.vt.edu/bitstreams/61e1bf8d-0655-4a6d-8130-7844586aba38/download" target="_blank" rel="noopener">PDF</a>).</li>
+<li><strong>Mak &amp; Ng 2005, <em>Building and Environment</em> 40(3)</strong>: kiến trúc sư Úc và Hồng Kông không khác nhau đáng kể khi chọn môi trường nhà ở lý tưởng theo năm yếu tố Loan đầu (<a href="https://structurae.net/fr/litterature/article-de-revue/art-and-science-of-feng-shui-a-study-on-architects-perception" target="_blank" rel="noopener">Structurae</a>). Sách cùng hướng: Mak &amp; So, <em>Scientific Feng Shui for the Built Environment</em> (<a href="https://epress.lib.uts.edu.au/journals/index.php/AJCEB/article/view/2312/2507" target="_blank" rel="noopener">review</a>).</li>
+<li><strong>Xu Jun 2003 (luận án Virginia Tech)</strong>: chuyển nguyên lý phong thủy thành yếu tố đo được, dựng khung phân tích khu đất và phần mềm GIS SiteOne, thử ở Reston, Virginia (<a href="https://vtechworks.lib.vt.edu/items/dce1afe1-c057-48c1-b2d9-9efb151c057d" target="_blank" rel="noopener">VTechWorks</a>).</li>
+</ul>
+</section>
+<section class="dsec" id="sinh-thai-gis" data-sid="fs_ecogis">
+<h2>Phong thủy, sinh thái, vi khí hậu, địa mạo và GIS/viễn thám</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_ecogis">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Mảng này có bằng chứng đo đạc rõ nhất: bố cục «có phong thủy» thường cho trường gió mùa đông dễ chịu hơn, nhiều nắng hơn, rừng giữ đa dạng sinh học hơn và ít gặp thiên tai hơn. Phần lớn dùng đúng công cụ của ngành viễn thám – GIS: DEM, Landsat, NDVI, MSPA, Geodetector, CFD.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Nghiên cứu</th>
+<th>Đối tượng</th>
+<th>Dữ liệu – phương pháp</th>
+<th>Kết quả chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.mdpi.com/2073-445X/14/12/2299" target="_blank" rel="noopener">Li et al. 2025, <em>Land</em> 14(12):2299</a></td>
+<td>57 làng truyền thống, núi Tần Ba</td>
+<td>DEM 30 m, Landsat, GlobeLand30, ~30 năm hồ sơ trượt lở – lũ bùn – lũ; MSPA, Geodetector, Local Moran</td>
+<td>Mật độ thiên tai trong vùng lõi 100 m là 0,077 vụ/km², ngoài rìa 0,290 vụ/km²; 68,4% làng trên dốc dưới 15°</td>
+</tr>
+<tr>
+<td><a href="https://www.mdpi.com/2075-5309/15/17/3198" target="_blank" rel="noopener">Wang et al. 2025, <em>Buildings</em> 15(17):3198</a></td>
+<td>Làng Trà Loan, đảo Đông Sơn, Thái Hồ</td>
+<td>16 chỉ tiêu Hình pháp qua Delphi; AHP + GIS + đánh giá mờ; Landsat 8, DEM, NDVI, TWI, LST</td>
+<td>Trọng số cao nhất rơi vào cảnh quan mặt nước và vùng đệm mặt nước</td>
+</tr>
+<tr>
+<td><a href="https://doaj.org/article/74621d46f9d44e4cbd31dd7112ec7a4d" target="_blank" rel="noopener">Han &amp; Lin 2023, <em>Heliyon</em></a></td>
+<td>Tổng quan hệ thống</td>
+<td>PRISMA</td>
+<td>Trường gió dễ chịu hơn, liên hệ với nắng, rừng phong thủy đa dạng sinh cảnh hơn</td>
+</tr>
+<tr>
+<td><a href="https://doaj.org/article/9bafdeee8c85400aa20e3b2e83fef67c" target="_blank" rel="noopener">Chu, Hsu &amp; Hsieh 2017, <em>JAABE</em> 16(3)</a></td>
+<td>Làng Hoa Trại, Đài Loan (vùng nhiều gió)</td>
+<td>CFD, dựng lại quần thể kiến trúc ban đầu</td>
+<td>Phố làng làm hành lang gió, tăng thông gió mùa hè</td>
+</tr>
+<tr>
+<td><a href="https://mdpi.com/2075-5309/13/4/1101" target="_blank" rel="noopener">Bailudong Academy, <em>Buildings</em> 13(4):1101</a></td>
+<td>Thư viện Bạch Lộc Động, Giang Tây</td>
+<td>CFD, so bố cục «Long – Hổ sa» với bố cục không phong thủy</td>
+<td>Bố cục phong thủy cho tốc độ và chênh áp gió mùa đông tốt hơn, ngăn gió lạnh</td>
+</tr>
+<tr>
+<td><a href="https://www.mdpi.com/2227-9717/10/11/2453/htm" target="_blank" rel="noopener">Jinxi, <em>Processes</em> 10(11):2453</a></td>
+<td>Làng truyền thống huyện Kim Khê, Giang Tây</td>
+<td>CFD có đo đạc kiểm chứng</td>
+<td>Địa hình bao quanh làm giảm tốc độ gió trong làng</td>
+</tr>
+<tr>
+<td><a href="https://koreascience.kr/article/JAKO201402148669920.page?lang=en" target="_blank" rel="noopener">Kim &amp; Jang 2014</a></td>
+<td>Làng Yangdong, Hàn Quốc</td>
+<td>Bức xạ mặt trời từ độ dốc, hướng dốc</td>
+<td>Vị trí đất nhà gắn với dốc và hướng nhận nhiều bức xạ nhất</td>
+</tr>
+<tr>
+<td><a href="https://jayna.usfca.edu/asia-pacific-perspectives/pdfs/1-coggins-minor-fengshui-forests.pdf" target="_blank" rel="noopener">Coggins &amp; Minor 2018</a></td>
+<td>Rừng phong thủy, Hoa Nam và Hoa Trung</td>
+<td>7 năm thực địa, hệ sinh thái – xã hội</td>
+<td>Rừng phong thủy bảo vệ lưu vực làng, có vai trò cho đa dạng sinh học và giảm nhẹ biến đổi khí hậu</td>
+</tr>
+<tr>
+<td>Chen &amp; Nakama: <a href="https://u-ryukyu.repo.nii.ac.jp/records/2005506" target="_blank" rel="noopener">Ho:go Tarama</a>, <a href="https://auf.isa-arbor.com/content/37/1/19.full.pdf" target="_blank" rel="noopener">cây Fukugi 2011</a>, <a href="https://u-ryukyu.repo.nii.ac.jp/record/2011256/files/forests-11-00990-v3.pdf" target="_blank" rel="noopener">chắn gió 1845–2017</a></td>
+<td>Làng phong thủy Okinawa</td>
+<td>Thực vật học, bản đồ cảnh quan</td>
+<td>Đai rừng nhiều lớp ôm làng chống gió bão — ví dụ gần nhất với làng ven biển Việt Nam</td>
+</tr>
+<tr>
+<td><a href="https://openscholar.uga.edu/record/16881/files/liang_yiqian_201505_mla.pdf" target="_blank" rel="noopener">Liang 2015, luận văn UGA</a></td>
+<td>Làng Hồng Thôn, An Huy</td>
+<td>So sánh phong thủy với thiết kế sinh thái</td>
+<td>Hai hệ có cả điểm chung lẫn khác biệt về mục tiêu và cách áp dụng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chú ý khi dẫn: phần lớn bài CFD chỉ so một bố cục thật với một bố cục giả định, nên chưa đủ để khái quát. Bài Li et al. 2025 không dùng chữ «phong thủy» mà dùng nguyên tắc «lưng chắn gió, mặt hướng nắng».</p>
+</section>
+<section class="dsec" id="tai-di" data-sid="fs_omens">
+<h2>Thiên tai và dị tượng trong tư tưởng Trung Hoa</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_omens">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Người xưa giải thích thiên tai cực đoan chủ yếu bằng thuyết <strong>thiên nhân cảm ứng – tai dị</strong>, không phải bằng phong thủy. Tai dị trả lời câu «vì sao trời gây họa» (do đạo đức người cầm quyền); phong thủy trả lời câu «ở đâu thì tránh được họa». Hai hệ dùng chung ngôn ngữ khí – âm dương – ngũ hành, nên dễ bị trộn lẫn; tách chúng ra là bước đầu tiên của mọi phân tích.</p>
+<p><strong>Văn bản gốc</strong></p>
+<ul>
+<li><strong>春秋繁露 Xuân Thu phồn lộ (Đổng Trọng Thư, Tây Hán):</strong> biến cố nhỏ gọi là tai, lớn gọi là dị; tai là lời trách của trời, dị là uy của trời (<a href="https://core.ac.uk/download/80559484.pdf" target="_blank" rel="noopener">tóm lược, CORE</a>). Với hạn hán, Đổng cho là do âm dương mất cân bằng, dương thịnh (<a href="https://so05.tci-thaijo.org/index.php/romphruekj/article/view/272755/184348" target="_blank" rel="noopener">Romphruek J.</a>).</li>
+<li><strong>漢書·五行志 Hán thư – Ngũ hành chí (Ban Cố):</strong> ghi thiên tai từ thời Xuân Thu đến Tây Hán kèm lời giải của Đổng Trọng Thư, Lưu Hướng, Lưu Hâm (<a href="https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7027%E4%B8%8A" target="_blank" rel="noopener">Wikisource, quyển 27</a>). Hậu Hán thư viết tiếp phần này (<a href="https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7103" target="_blank" rel="noopener">Wikisource</a>); các chính sử về sau đều có mục Ngũ hành chí.</li>
+<li><strong>洪範五行傳 Hồng Phạm ngũ hành truyện (Lưu Hướng):</strong> hệ thống hóa việc ghép từng loại «cữu trưng» với thiên tai cụ thể (<a href="https://lawdata.com.tw/tw/detail.aspx?no=251262" target="_blank" rel="noopener">tóm tắt bài nghiên cứu</a>).</li>
+</ul>
+<p><strong>Nghiên cứu hiện đại về thuyết tai dị</strong></p>
+<ul>
+<li>Loewe, <em>Dong Zhongshu, a Confucian Heritage and the Chunqiu fanlu</em> (Brill 2011); bài «Hermeneutics of Omens» trên <em>JRAS</em> bàn sự phá sản của vũ trụ luận đạo đức Tây Hán (<a href="https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/hermeneutics-of-omens-the-bankruptcy-of-moral-cosmology-in-western-han-china-206-bce8-ce/B9F1F52D6CE7426A13342E6808E78B05" target="_blank" rel="noopener">Cambridge</a>).</li>
+<li>Yeow &amp; Yam, lời giải thiên tai của Đổng Trọng Thư trong Hán thư Ngũ hành chí (<a href="https://ejournal.um.edu.my/index.php/joss/article/view/34380" target="_blank" rel="noopener">Univ. Malaya</a>).</li>
+<li>Trần Duệ Hoành 2022, Hồng Phạm học ngũ hành hóa và Dịch học thời Hán (<a href="https://chinese.nccu.edu.tw/upload/35/doc/18747/5.%E9%99%B3%E7%9D%BF%E5%AE%8F%20%E6%BC%A2%E4%BB%A3%E3%80%8A%E6%B4%AA%E7%AF%84%E3%80%8B%E5%AD%B8%E4%BA%94%E8%A1%8C%E5%8C%96%E8%88%87%E3%80%8A%E6%98%93%E3%80%8B%E5%AD%B8%E6%9C%83%E9%80%9A%E8%81%AF%E7%B9%AB%E6%9E%90%E8%AB%96.pdf" target="_blank" rel="noopener">NCCU</a>).</li>
+</ul>
+<p><strong>Từ ghi chép tai dị thành dữ liệu khoa học</strong> — đây là cầu nối hữu ích nhất cho người làm viễn thám:</p>
+<ul>
+<li><strong>REACHES</strong> (Wang et al. 2018, <em>Scientific Data</em>): số hóa ghi chép thời tiết trong sử liệu, quy về lịch Gregory và tọa độ; bản 1368–1911 tải tại NOAA (<a href="https://reaches.rcec.sinica.edu.tw/" target="_blank" rel="noopener">trang dự án</a>; <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6298253/" target="_blank" rel="noopener">bài báo</a>). Nguồn gốc là <em>Compendium of Chinese Meteorological Records in the Last 3,000 Years</em> (Trương Đức Nhị chủ biên, 2013).</li>
+<li>Lưu Nghị &amp; Dương Vũ 2012, <em>Địa lý học báo</em> 67(3): phân bố không – thời gian của thiên tai lớn từ năm 180 TCN đến 1911 (<a href="https://www.geog.com.cn/CN/abstract/article/0375-5444/21601" target="_blank" rel="noopener">geog.com.cn</a>).</li>
+<li>Thống kê 2000 năm thiên tai do thời tiết cực đoan và hoạt động mặt trời (<a href="https://link.springer.com/doi/10.1186/s40562-021-00210-x" target="_blank" rel="noopener"><em>Geoscience Letters</em> 2021</a>).</li>
+<li>Tống Chính Hải bàn về giá trị khoa học hiện đại của sử liệu tự nhiên cổ đại, kể cả cho dự báo thiên tai (<a href="https://castjournals.cast.org.cn/joweb/kjdb/CN/PDF/1242123586232717796" target="_blank" rel="noopener">CAST</a>).</li>
+</ul>
+</section>
+<section class="dsec" id="khung-giai-thich" data-sid="fs_extreme">
+<h2>Khung giải thích hiện tượng tự nhiên cực đoan qua góc nhìn phong thủy</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_extreme">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Cách đọc đứng vững nhất: mỗi quy tắc Hình pháp là một <strong>giả thuyết né tránh hiểm họa</strong> được mã hóa bằng ngôn ngữ khí. Ta dịch nó sang cơ chế vật lý, rồi đo bằng chỉ số viễn thám – GIS và đối chiếu với hồ sơ thiên tai. Câu nền trong Táng thư: «氣乘風則散，界水則止» — khí gặp gió thì tán, gặp nước thì dừng.</p>
+<figure class="diagram"><svg viewBox="0 0 760 470" role="img" aria-label="Mỗi thành phần của đất tốt ứng với một cơ chế né hiểm họa" font-size="13" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="fs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-3)"/></marker>
+<marker id="fs-water-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--water)"/></marker>
+</defs>
+<text x="24" y="32" font-size="15" font-weight="700" fill="var(--ink)">Mỗi thành phần của «đất tốt» ứng với một cơ chế né hiểm họa</text>
+<text x="24" y="52" font-size="11.5" fill="var(--ink-2)">Sơ đồ mặt bằng lý tưởng theo Hình pháp, phía bắc ở trên</text>
+<text x="240" y="84" font-size="11.5" fill="var(--ink-2)">Bắc ↑</text>
+<g>
+<path d="M262 300L262 180Q262 92 380 92Q498 92 498 180L498 290" fill="none" stroke="var(--contour)" stroke-opacity="0.45" stroke-width="20" stroke-linecap="round"/>
+<path d="M350 434Q380 404 410 434Z" fill="var(--contour)" fill-opacity="0.45"/>
+<text x="380" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Huyền Vũ</text>
+<text x="280" y="262" font-size="11.5" font-weight="700" fill="var(--ink)">Bạch Hổ</text>
+<text x="480" y="262" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)">Thanh Long</text>
+<text x="380" y="452" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">Án sơn</text>
+</g>
+<g>
+<path d="M512 64L458 90" fill="none" stroke="var(--ink-3)" stroke-width="1.25" marker-end="url(#fs-arrow)"/>
+<text x="516" y="66" font-size="11.5" fill="var(--ink-2)">gió mùa đông bắc</text>
+</g>
+<g>
+<circle cx="380" cy="210" r="9" fill="var(--forest)" fill-opacity="0.18" stroke="var(--forest)" stroke-width="2"/>
+<text x="380" y="238" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Huyệt</text>
+<ellipse cx="380" cy="292" rx="72" ry="24" fill="none" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="380" y="296" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">Minh đường</text>
+</g>
+<g>
+<path d="M236 330Q380 420 524 330L530 324" fill="none" stroke="var(--water)" stroke-width="5" stroke-linecap="round" marker-end="url(#fs-water-arrow)"/>
+<text x="380" y="396" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">Sông uốn khúc ôm trước làng</text>
+</g>
+<g fill="none" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2 3">
+<path d="M546 116L484 113"/><path d="M546 232L510 232"/><path d="M546 376L530 332"/>
+<path d="M214 186L369 208"/><path d="M214 282L307 291"/><path d="M214 380L270 358"/>
+</g>
+<g font-size="11.5">
+<rect x="546" y="80" width="190" height="72" rx="8" fill="var(--paper-3)" stroke="var(--ink-3)" stroke-width="1.25"/>
+<text x="558" y="104" font-size="13" font-weight="700" fill="var(--ink)">Huyền Vũ – núi sau</text>
+<text x="558" y="124" fill="var(--ink)">Chắn gió mùa đông bắc</text>
+<text x="558" y="140" fill="var(--ink-2)">→ tàng phong, giảm gió</text>
+<rect x="546" y="196" width="190" height="72" rx="8" fill="var(--paper-3)" stroke="var(--ink-3)" stroke-width="1.25"/>
+<text x="558" y="220" font-size="13" font-weight="700" fill="var(--ink)">Thanh Long, Bạch Hổ</text>
+<text x="558" y="240" fill="var(--ink)">Hai tay núi ôm hai bên</text>
+<text x="558" y="256" fill="var(--ink-2)">→ che gió ngang, kín gió</text>
+<rect x="546" y="340" width="190" height="72" rx="8" fill="var(--paper-3)" stroke="var(--ink-3)" stroke-width="1.25"/>
+<text x="558" y="364" font-size="13" font-weight="700" fill="var(--ink)">Thủy khẩu – cửa nước</text>
+<text x="558" y="384" fill="var(--ink)">Cửa ra hẹp, có rừng giữ</text>
+<text x="558" y="400" fill="var(--ink-2)">→ chậm lũ, giữ nước khô</text>
+<rect x="24" y="150" width="190" height="72" rx="8" fill="var(--paper-3)" stroke="var(--ink-3)" stroke-width="1.25"/>
+<text x="36" y="174" font-size="13" font-weight="700" fill="var(--ink)">Huyệt – nơi đặt làng</text>
+<text x="36" y="194" fill="var(--ink)">Sườn thoải, quay về nam</text>
+<text x="36" y="210" fill="var(--ink-2)">→ nhiều nắng, thoát nước</text>
+<rect x="24" y="246" width="190" height="72" rx="8" fill="var(--paper-3)" stroke="var(--ink-3)" stroke-width="1.25"/>
+<text x="36" y="270" font-size="13" font-weight="700" fill="var(--ink)">Minh đường, án sơn</text>
+<text x="36" y="290" fill="var(--ink)">Khoảng mở trước mặt</text>
+<text x="36" y="306" fill="var(--ink-2)">→ tầm nhìn, ao điều tiết</text>
+<rect x="24" y="344" width="190" height="72" rx="8" fill="var(--paper-3)" stroke="var(--ink-3)" stroke-width="1.25"/>
+<text x="36" y="368" font-size="13" font-weight="700" fill="var(--ink)">Yêu đới thủy</text>
+<text x="36" y="388" fill="var(--ink)">Làng ở bờ lồi khúc sông</text>
+<text x="36" y="404" fill="var(--ink-2)">→ bờ lồi bồi, bờ lõm xói</text>
+</g>
+</svg>
+<figcaption>Mô hình «đất tốt» theo Hình pháp: sáu thành phần và cơ chế vật lý tương ứng.</figcaption></figure>
+<p>Làng nằm trong vòng núi hình móng ngựa, quay về nam, có sông ôm phía trước ở bờ lồi. Mỗi ô ghi cơ chế vật lý tương ứng; bảng dưới cho cách đo.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Khái niệm phong thủy</th>
+<th>Hiểm họa liên quan</th>
+<th>Cơ chế khoa học tương ứng</th>
+<th>Cách đo – kiểm định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tàng phong (藏風): nơi kín gió, có núi và cây bao</td>
+<td>Bão, gió mạnh, gió mùa đông lạnh</td>
+<td>Địa hình và đai cây làm giảm tốc độ gió nhờ che khuất và độ nhám bề mặt</td>
+<td>Chỉ số phơi gió địa hình từ DEM; CFD; đai rừng Ho:go ở Okinawa</td>
+</tr>
+<tr>
+<td>Tọa bắc hướng nam, Huyền Vũ sau lưng</td>
+<td>Rét đậm, thiếu nắng mùa đông</td>
+<td>Ở Bắc bán cầu, sườn nam nhận nhiều bức xạ hơn; núi phía bắc chắn gió mùa đông bắc</td>
+<td>Bức xạ mặt trời từ độ dốc – hướng dốc (như nghiên cứu làng Yangdong)</td>
+</tr>
+<tr>
+<td>Đắc thủy, giới thủy (界水): gần nước nhưng không ngập</td>
+<td>Hạn hán và lũ lụt</td>
+<td>Nguồn nước ổn định nhưng đủ cao so với mực nước lũ</td>
+<td>Khoảng cách tới sông; độ cao so với mạng dòng chảy gần nhất (HAND); bản đồ ngập từ Sentinel-1</td>
+</tr>
+<tr>
+<td>Yêu đới thủy (腰帶水, nước ôm như đai lưng) là tốt; phản cung thủy (反弓水, nước cong ngược như lưng cung) là xấu</td>
+<td>Xói lở bờ sông, mất đất</td>
+<td>Khúc sông uốn: phía ngoài chảy nhanh nên bờ lõm bị xói ngang (<a href="https://www.yjes.tc.edu.tw/images/organiz/knowledge/960304/science.doc" target="_blank" rel="noopener">giải thích</a>); bờ lồi được bồi</td>
+<td>Chuỗi Landsat đường bờ sông (DSAS), độ cong lòng sông; làng cổ chọn bờ lồi (<a href="https://www.mdpi.com/2073-445X/14/12/2299" target="_blank" rel="noopener">Li et al. 2025</a>)</td>
+</tr>
+<tr>
+<td>Long mạch, kiêng «trảm long» (đào cắt chân núi)</td>
+<td>Sạt lở, lũ bùn đá</td>
+<td>Cắt chân mái dốc và phá rừng làm mất ổn định sườn</td>
+<td>Bản đồ nhạy cảm trượt lở: độ dốc, biến động NDVI, đường mới mở; InSAR</td>
+</tr>
+<tr>
+<td>Thủy khẩu (水口): cửa nước ra phải hẹp, có núi và rừng giữ</td>
+<td>Lũ quét, mất nước mùa khô</td>
+<td>Cửa lưu vực hẹp và có thực vật làm chậm dòng, giữ nước</td>
+<td>Phân chia lưu vực từ DEM; rừng phong thủy ở cửa lưu vực (<a href="https://jayna.usfca.edu/asia-pacific-perspectives/pdfs/1-coggins-minor-fengshui-forests.pdf" target="_blank" rel="noopener">Coggins &amp; Minor</a>)</td>
+</tr>
+<tr>
+<td>Minh đường tụ thủy: ao hồ trước làng</td>
+<td>Mưa lớn úng ngập, hạn</td>
+<td>Ao làng điều tiết hạn – úng; Yú Kǒngjiān coi đây là gốc ý tưởng «thành phố bọt biển» (<a href="https://img1.xinmin.cn/xmzk/2023-11-06/431106.pdf" target="_blank" rel="noopener">Tân Dân chu san</a>)</td>
+<td>Mật độ mặt nước (NDWI, MNDWI) và ngập đô thị theo thời gian</td>
+</tr>
+<tr>
+<td>Sát: phong sát, lộ xùng (đường hay dòng nước đâm thẳng vào nhà)</td>
+<td>Gió giật cục bộ, dòng lũ tập trung</td>
+<td>Hiệu ứng hẻm gió, dòng chảy mặt dồn theo trục thẳng</td>
+<td>Mô hình gió đô thị; đường tập trung dòng chảy (flow accumulation)</td>
+</tr>
+<tr>
+<td>Đai cây, cồn cát ôm làng ven biển</td>
+<td>Bão, nước dâng, cát bay</td>
+<td>Rừng chắn gió cát giảm năng lượng gió và sóng</td>
+<td>Biến động đai rừng ven biển qua ảnh vệ tinh (<a href="https://u-ryukyu.repo.nii.ac.jp/record/2011256/files/forests-11-00990-v3.pdf" target="_blank" rel="noopener">Okinawa 1845–2017</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Những gì phong thủy không giải thích được.</strong> Nguồn gốc động đất, sự hình thành bão, ENSO, biến đổi khí hậu nằm ngoài phạm vi của nó. Các dự đoán thiên tai theo lưu niên, phi tinh của phái Lý khí không có cơ sở kiểm chứng. Thời xưa, các biến cố này được giải bằng thuyết tai dị (mục trên), không phải phong thủy.</p>
+<p><strong>Quy trình bốn bước để biến một quy tắc thành nghiên cứu:</strong></p>
+<ol>
+<li>Trích quy tắc từ kinh điển (ghi rõ bản), ví dụ «phản cung thủy là hung».</li>
+<li>Dịch thành giả thuyết vật lý: «công trình ở bờ lõm bị xói lở nhiều hơn bờ lồi».</li>
+<li>Định lượng bằng chỉ số viễn thám – GIS: độ cong, tốc độ dịch chuyển bờ từ chuỗi Landsat.</li>
+<li>Kiểm định với hồ sơ thiên tai: so mật độ thiên tai giữa nhóm «đúng phong thủy» và «trái phong thủy», như cách Li et al. 2025 so vùng lõi với vùng rìa.</li>
+</ol>
+</section>
+<section class="dsec" id="github" data-sid="fs_github">
+<h2>Thư viện sách và mã nguồn phong thủy trên GitHub</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_github">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Kho đáng giá nhất là <strong>殆知閣 (daizhigev20)</strong>: thư mục <code>易藏/术数</code> có 155 tệp, trong đó khoảng 30 tệp là sách phong thủy, gồm cả Địa lý nhân tử tu tri mà các kho khác thiếu. <strong>Kanripo</strong> cho bản Tứ khố chuẩn hơn, dùng khi cần trích dẫn. Mình đã kiểm tra từng kho dưới đây còn truy cập được vào ngày 29/11/2026.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kho GitHub</th>
+<th>Loại</th>
+<th>Nội dung liên quan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/garychowcmu/daizhigev20" target="_blank" rel="noopener">garychowcmu/daizhigev20</a></td>
+<td>Kho cổ tịch TXT, ~15.700 tệp, ~2 GB</td>
+<td>Phong thủy: 葬书, 宅经, 撼龙经, 疑龙经, 青乌经, 青囊序, 青囊奥语, 天玉经, 灵城精义, 催官篇, 发微论, 人子须知, 地理辨正, 地理辨惑, 地理醒心录, 山洋指迷, 平砂玉尺经, 入地眼全书, 阳宅指南, 宅法举隅, 二十四山八卦罗经图, 钦定协纪辨方书. Chiêm thời tiết: 乙巳占, 开元占经, 灵台秘苑, 五行大义, 马王堆帛书五星占. Thêm 黄帝宅经 trong 道藏</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mahavivo/scripta-sinica" target="_blank" rel="noopener">mahavivo/scripta-sinica</a></td>
+<td>Bản sao của Đãi Tri Các, ~13.000 văn bản</td>
+<td>Cùng nội dung; README thừa nhận văn bản còn nhiều lỗi (<a href="https://gitee.com/w1893/scripta-sinica" target="_blank" rel="noopener">giới thiệu</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kanripo/KR3g0020" target="_blank" rel="noopener">kanripo</a> — KR3g0019 đến KR3g0027</td>
+<td>Mỗi sách một repo, bản Tứ khố Văn Uyên Các</td>
+<td>Trạch kinh, Táng thư, Hám long kinh, Thanh nang tự, Thanh nang áo ngữ, Thiên ngọc kinh, Linh thành tinh nghĩa, Thôi quan thiên, Phát vi luận. Máy chủ kanripo.org đang hỏng từ 05/02/2026 nhưng repo GitHub vẫn dùng bình thường (<a href="https://kanripo.org/" target="_blank" rel="noopener">kanripo.org</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kanripo/KR-Catalog" target="_blank" rel="noopener">kanripo/KR-Catalog</a></td>
+<td>Mục lục</td>
+<td>Tra mã KR của bất kỳ sách nào; tệp <code>KR/KR3g.txt</code> là mục 術數類</td>
+</tr>
+<tr>
+<td><a href="https://www.github.com/michiboo/Classical_Chinese_Wikisource" target="_blank" rel="noopener">michiboo/Classical_Chinese_Wikisource</a></td>
+<td>Chính sử và điển tịch cào từ Wikisource</td>
+<td>Lấy các mục Ngũ hành chí để lập bảng thiên tai</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kentang2017/kintaiyi" target="_blank" rel="noopener">kentang2017/kintaiyi</a></td>
+<td>Thư viện Python Thái Ất thần số</td>
+<td>Hệ này tự nhận đoán được thủy hạn, dịch bệnh (<a href="https://libraries.io/pypi/kintaiyi" target="_blank" rel="noopener">PyPI</a>) — có thể đem kiểm định với REACHES</td>
+</tr>
+<tr>
+<td><a href="https://github.com/minagawah/mikaboshi" target="_blank" rel="noopener">minagawah/mikaboshi</a></td>
+<td>Thư viện Rust tính toán phong thủy</td>
+<td>Bát quái, cửu tinh, 24 sơn (phái Lý khí)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/6tail/lunar-javascript" target="_blank" rel="noopener">6tail/lunar-javascript</a>, <a href="https://github.com/6tail/lunar-python" target="_blank" rel="noopener">6tail/lunar-python</a></td>
+<td>Thư viện lịch</td>
+<td>Âm lịch, tiết khí, can chi — cần khi quy ngày tháng trong sử liệu về dương lịch</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ngoài GitHub: gói Python <a href="https://pypi.org/project/ctext/" target="_blank" rel="noopener">ctext</a> lấy văn bản từ Chinese Text Project qua API; bộ dữ liệu <a href="https://huggingface.co/datasets/hugfaceguy0001/ClassicChineseTexts" target="_blank" rel="noopener">ClassicChineseTexts</a> trên Hugging Face đóng gói Đãi Tri Các theo đúng các «tàng».</p>
+<p>Kho Đãi Tri Các nặng ~2 GB; chỉ tải riêng thư mục thuật số:</p>
+<pre><code class="language-bash">git clone --filter=blob:none --sparse https://github.com/garychowcmu/daizhigev20.git
+cd daizhigev20
+git sparse-checkout set &quot;易藏/术数&quot;
+</code></pre>
+<p>Các thư viện tính toán (Thái Ất, phi tinh) chỉ nên dùng để mô tả hoặc kiểm định niềm tin truyền thống, không dùng làm công cụ dự báo.</p>
+</section>
+<section class="dsec" id="kho-so" data-sid="fs_archives">
+<h2>Các kho số khác ngoài GitHub</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_archives">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Dùng khi cần đối chiếu bản, xem ảnh chụp sách gốc hoặc tải dữ liệu thiên tai lịch sử.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kho</th>
+<th>Có gì</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ctext.org/post-han/zh" target="_blank" rel="noopener">Chinese Text Project (ctext.org)</a></td>
+<td>Kho văn bản tiền hiện đại có API, nhiều bản có ảnh chụp</td>
+<td>Truy xuất bằng gói Python <code>ctext</code></td>
+</tr>
+<tr>
+<td><a href="https://zh.wikisource.org/zh-hant/%E6%92%BC%E9%BE%8D%E7%B6%93" target="_blank" rel="noopener">Wikisource tiếng Trung</a></td>
+<td>Hám long kinh, chính sử có Ngũ hành chí, nhiều sách bản Tứ khố</td>
+<td>Có lời đề yếu của Tứ khố, tiện để khảo tác giả</td>
+</tr>
+<tr>
+<td><a href="https://gutenberg.org/ebooks/27858" target="_blank" rel="noopener">Project Gutenberg #27858</a></td>
+<td>黃帝宅經</td>
+<td>Bản công cộng</td>
+</tr>
+<tr>
+<td><a href="https://digital.soas.ac.uk/LOAC000018/00001" target="_blank" rel="noopener">SOAS Digital Collections</a></td>
+<td>地理尋源 (Lão Đồng soạn, khắc in 1813)</td>
+<td>Ảnh chụp sách gốc, bản công cộng</td>
+</tr>
+<tr>
+<td><a href="https://download.osmand.net/wiki/File:NLC416-13jh002744-47302_%E5%9C%B0%E7%90%86%E6%AD%A3%E5%AE%97.pdf" target="_blank" rel="noopener">Wikimedia Commons – Thư viện Quốc gia TQ</a></td>
+<td>地理正宗 (1926), có phần Thủy long, Minh đường, Bình sa ngọc xích biện ngụy</td>
+<td>PDF quét</td>
+</tr>
+<tr>
+<td><a href="https://sacred-texts.com/cfu/fs/fs00.htm" target="_blank" rel="noopener">sacred-texts</a>, <a href="https://od1.oregondigital.org/catalog/oregondigital:df72d6556" target="_blank" rel="noopener">Oregon Digital</a></td>
+<td>Eitel 1873</td>
+<td>Bản công cộng</td>
+</tr>
+<tr>
+<td><a href="https://reaches.rcec.sinica.edu.tw/" target="_blank" rel="noopener">REACHES</a> → NOAA</td>
+<td>Ghi chép khí hậu – thiên tai 1368–1911 đã số hóa, có tọa độ</td>
+<td>Dùng cho kiểm định định lượng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kanripo gợi ý thêm nền tảng 识典古籍 trong lúc máy chủ của họ ngừng hoạt động (<a href="https://kanripo.org/" target="_blank" rel="noopener">kanripo.org</a>).</p>
+</section>
+<section class="dsec" id="viet-nam" data-sid="fs_vietnam">
+<h2>Nguồn tiếng Việt và về Việt Nam</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_vietnam">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Nghiên cứu trong nước về phong thủy chủ yếu thuộc kiến trúc – quy hoạch (Kinh thành Huế, Thăng Long, làng cổ) và Hán Nôm – văn học. Mảng «phong thủy – thiên tai – viễn thám» hầu như còn trống, đó là khoảng trống mà một NCS viễn thám có thể lấp.</p>
+<p><strong>Thầy địa lý và văn bản Hán Nôm</strong></p>
+<ul>
+<li><strong>Tả Ao (左幼)</strong>, thầy địa lý người Nghệ An – Hà Tĩnh, sống khoảng thế kỷ XV hoặc XVII tùy tài liệu. Các sách mang tên ông lưu ở Viện Nghiên cứu Hán Nôm, nơi ghi Tả Ao là tên hiệu của Hoàng Chiêm (<a href="https://wikiwand.com/vi/articles/T%E1%BA%A3_Ao" target="_blank" rel="noopener">Wikiwand</a>). Thư viện ĐH Quản lý và Công nghệ Hải Phòng có một tài liệu 84 trang về địa lý Tả Ao (<a href="https://lib.hpu.edu.vn/jspui/handle/123456789/23972?mode=full" target="_blank" rel="noopener">HPU</a>).</li>
+<li>Nguyễn Quốc Khánh 2025, «Yếu tố phong thủy trong văn xuôi Hán văn Việt Nam», <em>Tạp chí Hán Nôm</em> 4(191) (<a href="https://vjol.info.vn/hannom/article/download/139953/114460/" target="_blank" rel="noopener">PDF</a>).</li>
+<li>Trần Thanh Nhị 2017, nhân vật thầy địa lý trong văn xuôi tự sự trung đại, <em>Tạp chí Khoa học ĐH Huế</em> 126(6A) (<a href="https://jos.hueuni.edu.vn/index.php/hujos-ssh/article/download/3743/131/11046" target="_blank" rel="noopener">PDF</a>).</li>
+<li>Kelley 2016, tri thức địa lý tiền hiện đại và «địa thể» Việt Nam, có dẫn nghiên cứu của Momoki Shiro qua nguồn tư liệu phong thủy (<a href="https://escholarship.org/content/qt654285mn/qt654285mn.pdf?t=rgvcaa" target="_blank" rel="noopener">eScholarship</a>).</li>
+</ul>
+<p><strong>Kinh đô, lăng tẩm, đô thị</strong></p>
+<ul>
+<li>Phan Thuận An: tư tưởng chủ đạo của quy hoạch Kinh thành Huế là Dịch lý và phong thủy; việc đào Ngự Hà, Hộ Thành Hà đã thay đổi hệ thủy đạo bờ bắc sông Hương (<a href="https://vjol.info.vn/ncpt-hue/article/view/26729" target="_blank" rel="noopener">VJOL</a>).</li>
+<li>Võ Ngọc Đức &amp; Nguyễn Ngọc Tùng 2014, cấu trúc không gian Kinh thành Huế (<a href="https://jos.husc.edu.vn/UPLOADS/numbers/1/15_fulltext_8.1.Ktruc%20-%20Vo%20Ngoc%20Duc.pdf" target="_blank" rel="noopener">PDF</a>); Võ Tuấn Anh 2024, vai trò không gian mặt nước (<a href="https://csdlkhoahoc.hueuni.edu.vn/data/2025/7/Vo_Tuan_Anh_Khoa_KT_dieu_chinh_cuoi.pdf" target="_blank" rel="noopener">PDF</a>).</li>
+<li>Lê Vĩnh An và cộng sự: nguyên tắc quy hoạch lăng Minh Mạng, gồm cả yếu tố phong thủy và địa lý thủy văn (<a href="https://duytan.edu.vn/upload/file/1(54).-Discovery-on-the-designing-principles-of-the-mausoleum-of-Emperor-Minh-Mang-(1791-1841),-Nguyen-dynasty,-Vietnam-(Le-Vinh-An)-83.pdf" target="_blank" rel="noopener">ĐH Duy Tân</a>).</li>
+<li>Đinh Thế Anh &amp; Ren Xiaogeng 2022, <em>Frontiers of Architectural Research</em>: Hoàng thành Thăng Long được định hướng bằng phép ngắm thẳng hàng tới hai đỉnh núi Tản Viên (<a href="https://doaj.org/article/2157776bc17447b58568050c45573e0a" target="_blank" rel="noopener">DOAJ</a>).</li>
+<li>Whitmore 2013, «Transformations of Thăng Long», <em>International Journal of Asian Studies</em> — phong thủy và quyền lực trong lịch sử kinh đô (<a href="https://doi.org/10.1017/S1479591412000216" target="_blank" rel="noopener">Cambridge</a>).</li>
+</ul>
+<p><strong>Làng truyền thống và thích ứng thiên tai</strong> — gần nhất với câu hỏi của bạn:</p>
+<ul>
+<li>Trần Hữu Sơn 2026, vai trò không gian làng truyền thống của người Hà Nhì trong giảm nhẹ thiên tai, Bát Xát, Lào Cai (<a href="https://vjol.vista.gov.vn/tcdantochocvatongiaohoc/en/article/view/189537" target="_blank" rel="noopener">VJOL</a>); một bài 2025 so sánh làng Dao và làng Hà Nhì trước lũ quét (<a href="https://vjol.info.vn/tapchiviendantochoc/article/view/104317" target="_blank" rel="noopener">VJOL</a>).</li>
+<li>Trần Công Danh &amp; Lê Thị Hồng Na 2025: nhà cổ Đông Hòa Hiệp trước nắng nóng, mưa lớn sạt lở bờ sông, hạn mặn (<a href="https://vjol.vista.gov.vn/jomc/article/view/123988" target="_blank" rel="noopener">VJOL</a>); cùng làng này, bài «Phong thủy linh hoạt trong kiến trúc nhà ở truyền thống Tây Nam Bộ», <em>Tạp chí Kiến trúc</em> số 255 (<a href="https://vjol.info.vn/VIENKIENTRUCVN/article/download/111607/93549" target="_blank" rel="noopener">PDF</a>).</li>
+<li>Trần Mai Phương &amp; Hồ Việt Hoàng 2025, giá trị truyền thống của cư dân đầm phá Tam Giang – Cầu Hai trong thích ứng môi trường (<a href="https://vjol.vista.gov.vn/tapchiviendantochoc/article/view/103146" target="_blank" rel="noopener">VJOL</a>).</li>
+</ul>
+</section>
+<section class="dsec" id="huong-nghien-cuu" data-sid="fs_research">
+<h2>Hướng nghiên cứu khả thi và lộ trình đọc</h2>
+<p class="dsec-tools"><a href="../index.html#/track/fs/fs_research">Mở môn này trên trang học</a> · <a href="#top">Lên đầu</a></p>
+
+<p>Hướng có khả năng đăng bài cao nhất là kiểm định một quy tắc Hình pháp cụ thể bằng dữ liệu viễn thám và hồ sơ thiên tai, theo khuôn của Li et al. 2025. Nên đặt tên đề tài theo hướng «tri thức bản địa về chọn đất cư trú» thay vì «phong thủy khoa học», vì phản biện VAK và quốc tế dễ chấp nhận hơn.</p>
+<p><strong>Bốn ý tưởng, xếp theo mức sẵn dữ liệu:</strong></p>
+<ol>
+<li><strong>Bờ lồi – bờ lõm (yêu đới thủy – phản cung thủy).</strong> Lấy vị trí đình, chùa, làng cổ ven sông (sông Cấm, Bạch Đằng, sông Mã). So tốc độ dịch chuyển bờ từ chuỗi Landsat 1986–2025 giữa điểm nằm bờ lồi và bờ lõm. Có thể làm ngay trên GEE.</li>
+<li><strong>Làng cổ và ngập lụt.</strong> So mật độ ngập (Sentinel-1) và độ cao HAND giữa làng cổ được xếp hạng di tích với khu dân cư mới mở rộng sau 1990. Khuôn phương pháp: vùng lõi so với vùng rìa.</li>
+<li><strong>Tàng phong ven biển.</strong> Tính chỉ số phơi gió từ DEM và biến động đai rừng chắn gió (NDVI) cho làng ven biển, rồi đối chiếu với mức thiệt hại sau một cơn bão lớn.</li>
+<li><strong>Số hóa tai dị trong sử Việt.</strong> Làm một bảng kiểu REACHES từ các ghi chép lũ, hạn, bão trong chính sử Việt Nam. Bảng này vừa phục vụ khí hậu lịch sử, vừa cho phép kiểm định các hệ dự đoán truyền thống như Thái Ất. Đây là việc lớn nhất, cần người đọc Hán văn.</li>
+</ol>
+<p><strong>Lộ trình đọc đề xuất (khoảng hai tuần):</strong></p>
+<ul>
+<li class="task"><label><input type="checkbox" data-k="read-1"> <span>Han &amp; Lin 2023 — nắm toàn cảnh bằng chứng thực nghiệm</span></label></li>
+<li class="task"><label><input type="checkbox" data-k="read-2"> <span>Han 2001 và Dosen &amp; Ostwald 2016 — một bài ủng hộ, một bài phê phán về góc tâm lý học môi trường</span></label></li>
+<li class="task"><label><input type="checkbox" data-k="read-3"> <span>Li et al. 2025 và Wang et al. 2025 — phương pháp GIS – viễn thám có thể lặp lại</span></label></li>
+<li class="task"><label><input type="checkbox" data-k="read-4"> <span>Táng thư và Hám long kinh (Kanripo hoặc Đãi Tri Các), đọc kèm bản dịch Paton 2013</span></label></li>
+<li class="task"><label><input type="checkbox" data-k="read-5"> <span>Coggins &amp; Minor 2018, Chen &amp; Nakama — rừng phong thủy, đai chắn gió</span></label></li>
+<li class="task"><label><input type="checkbox" data-k="read-6"> <span>Phan Thuận An về Kinh thành Huế và Trần Hữu Sơn 2026 về làng Hà Nhì — bối cảnh Việt Nam</span></label></li>
+</ul></section>
+
+    <p class="dfoot">Nguồn: các liên kết trong bài, kiểm tra truy cập được ngày 29/11/2026. Liên kết có thể đổi theo thời gian; nếu hỏng, dùng ô «Tìm thêm» trong môn tương ứng trên trang học.</p>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var KEY = 'ktt-fs-doc-v1';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  // ô đánh dấu lộ trình đọc
+  document.querySelectorAll('li.task input').forEach(function(b){
+    b.checked = !!st[b.dataset.k];
+    b.addEventListener('change', function(){ st[b.dataset.k] = b.checked ? 1 : 0; save(); });
+  });
+  // sáng/tối, dùng chung khoá với trang chính
+  document.getElementById('dtheme').addEventListener('click', function(){
+    var s = {}; try { s = JSON.parse(localStorage.getItem('ktt-state-v1') || '{}'); } catch (e) {}
+    var order = ['auto', 'dark', 'light'];
+    var cur = s.theme || 'auto';
+    var next = order[(order.indexOf(cur) + 1) % 3];
+    s.theme = next;
+    try { localStorage.setItem('ktt-state-v1', JSON.stringify(s)); } catch (e) {}
+    if (next === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', next);
+    this.textContent = {auto: 'Theo hệ thống', dark: 'Tối', light: 'Sáng'}[next];
+  });
+  // mục lục: tô mục đang đọc
+  var links = {}; document.querySelectorAll('#tocList a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { Object.keys(links).forEach(function(k){ links[k].classList.toggle('on', k === e.target.id); }); } });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    document.querySelectorAll('.dsec').forEach(function(s){ io.observe(s); });
+  }
+  // tìm trong bài
+  var art = document.getElementById('art'), q = document.getElementById('dq'), cnt = document.getElementById('dcnt');
+  var hits = [], cur = -1;
+  function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  // bỏ dấu từng ký tự, giữ bảng ánh xạ vị trí để tô đúng chỗ
+  function fold(txt){ var s = '', map = []; for (var i = 0; i < txt.length; i++) { var c = norm(txt[i]); for (var j = 0; j < c.length; j++) { s += c[j]; map.push(i); } } map.push(txt.length); return { s: s, map: map }; }
+  function clear(){
+    art.querySelectorAll('mark.hit').forEach(function(m){ var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+    hits = []; cur = -1;
+  }
+  function run(){
+    clear();
+    var term = q.value.trim(); if (term.length < 2) { cnt.textContent = ''; return; }
+    var nt = norm(term);
+    var w = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, { acceptNode: function(n){ return n.parentNode.closest('svg,script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      var txt = n.nodeValue, f = fold(txt), nn = f.s;
+      var idx = nn.indexOf(nt); if (idx < 0) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      while (idx >= 0) {
+        var a = f.map[idx], b = f.map[idx + nt.length - 1] + 1;
+        frag.appendChild(document.createTextNode(txt.slice(last, a)));
+        var m = document.createElement('mark'); m.className = 'hit'; m.textContent = txt.slice(a, b);
+        frag.appendChild(m); hits.push(m);
+        last = b; idx = nn.indexOf(nt, idx + nt.length);
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+    cnt.textContent = hits.length ? hits.length + ' kết quả' : 'Không thấy';
+    if (hits.length) go(0);
+  }
+  function go(i){
+    if (!hits.length) return;
+    if (cur >= 0 && hits[cur]) hits[cur].classList.remove('cur');
+    cur = (i + hits.length) % hits.length;
+    hits[cur].classList.add('cur');
+    hits[cur].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    cnt.textContent = (cur + 1) + '/' + hits.length;
+  }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 250); });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go(cur + (e.shiftKey ? -1 : 1)); } if (e.key === 'Escape') { q.value = ''; run(); } });
+  document.getElementById('dnext').addEventListener('click', function(){ go(cur + 1); });
+  document.getElementById('dprev').addEventListener('click', function(){ go(cur - 1); });
+  document.addEventListener('keydown', function(e){ if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+  // mở thẳng ?q=... từ trang chính
+  var m = location.search.match(/[?&]q=([^&]+)/); if (m) { q.value = decodeURIComponent(m[1]); run(); }
+})();
+</script>
+</body>
+</html>
