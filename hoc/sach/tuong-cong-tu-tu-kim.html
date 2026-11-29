@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蔣公字字金 Tưởng công tự tự kim · Tủ sách phong thủy · Kết nối tri thức</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+  (function(){try{var s=JSON.parse(localStorage.getItem('ktt-state-v1')||'{}');if(s.theme&&s.theme!=='auto')document.documentElement.setAttribute('data-theme',s.theme);}catch(e){}})();
+</script>
+<style>
+  .btop{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .btop-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btop a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+  .btop a:hover{color:var(--water)}
+  .btop .sep{color:var(--ink-3)}
+  .bsearch{flex:1;min-width:180px;display:flex;gap:6px;align-items:center}
+  .bsearch input{flex:1;font:inherit;font-size:.95rem;padding:.35em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink)}
+  .bsearch .cnt{font-size:.85rem;color:var(--ink-3)}
+  .bbtn{font:inherit;font-size:.85rem;padding:.3em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink);cursor:pointer}
+  .bbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .bwrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
+  .baside{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.9rem}
+  .baside h2{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+  .btoc{margin:0;padding-left:1.9em}
+  .btoc li{margin:2px 0}
+  .btoc a{color:var(--ink-2);text-decoration:none;font-family:var(--f-cjk)}
+  .btoc a:hover{color:var(--t-fs)}
+  .bhead h1{font:800 2.1rem/1.2 var(--f-serif);margin:0;color:var(--ink)}
+  .bhead h1 .zh{font-family:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU","SimSun",serif;margin-right:.35em}
+  .bhead .meta{color:var(--ink-2);margin:6px 0 4px}
+  .bhead .desc{color:var(--ink-2);margin:0 0 10px}
+  .bhead .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+  .bhead label.read{font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+  .vtabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:6px 0 14px}
+  .vtabs button{font:inherit;font-size:.92rem;padding:.45em .8em;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink-2);cursor:pointer}
+  .vtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--t-fs);font-weight:700}
+  .src{font-size:.85rem;color:var(--ink-3);margin:0 0 14px}
+  .src a{color:var(--water)}
+  .btext{--bfs:1.2rem;font-family:"Noto Serif SC","Noto Serif TC","Songti SC","SimSun","PMingLiU",serif;font-size:var(--bfs);line-height:1.95;color:var(--ink)}
+  .btext p{margin:0 0 .75em;max-width:42em}
+  .btext p.kinh{font-weight:600}
+  .btext p.chu{font-size:.88em;color:var(--ink-2);padding-left:1.6em;border-left:2px solid var(--rule-2);margin-left:.3em}
+  .btext.nochu p.chu{display:none}
+  .btext h3{font:700 1.1em/1.4 inherit;font-family:inherit;color:var(--t-fs);margin:1.4em 0 .5em;scroll-margin-top:70px}
+  .btext .nt{font-size:.72em;color:var(--ink-3);margin:0 .15em}
+  .btext details.tiyao{border:1px solid var(--rule);border-radius:var(--radius-m);padding:8px 14px;margin:0 0 18px;font-size:.9em;background:var(--paper-3)}
+  .btext details.tiyao summary{cursor:pointer;font-family:var(--f-sans);font-size:.9rem;color:var(--ink-2)}
+  .vibox{border:1px solid var(--rule);border-left:4px solid var(--t-fs);border-radius:var(--radius-m);background:var(--paper-3);padding:10px 14px;margin:8px 0 12px;font-size:.93rem}
+  .vibox h2{font:700 1rem/1.3 var(--f-sans);margin:0 0 4px;color:var(--ink)}
+  .vibox .vist{margin:0 0 6px;color:var(--ink-2)}
+  .vibox ul{margin:0;padding-left:1.1em}
+  .vibox li{margin:5px 0;color:var(--ink-2)}
+  .vibox li a{font-weight:700;color:var(--water)}
+  .vibox .vk{display:inline-block;font-size:.75rem;padding:0 .45em;border-radius:4px;background:var(--paper-2);color:var(--ink-2);margin-right:2px}
+  .vibox .vk-vi,.vibox .vk-vin{background:var(--t-fs);color:#fff}
+  .vibox .vs{color:var(--ink-3);font-size:.85rem}
+  .vibox .vimore{margin:8px 0 0;font-size:.85rem;color:var(--ink-3)}
+  .vibox .vimore a,.vi-none a{color:var(--water)}
+  .vi-none{border-left-color:var(--rule-2);color:var(--ink-2)}
+  .vi-chua{border-left-color:var(--rule-2)}
+  mark.hit{background:#F5D76E;color:#1C2530;border-radius:2px}
+  mark.hit.cur{background:#E8A33D;outline:2px solid #B0611F}
+  @media (max-width:860px){
+    .bwrap{grid-template-columns:1fr;gap:12px}
+    .baside{position:static;max-height:260px;border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3)}
+    .bsearch{order:3;flex:1 1 100%}
+    .bhead h1{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+<header class="btop">
+  <div class="btop-in">
+    <a href="index.html">← Tủ sách</a><span class="sep">·</span>
+    <a href="../phong-thuy.html">Bài tổng hợp</a><span class="sep">·</span>
+    <a href="../../index.html#/track/fs/fs_classics">Trang học</a>
+    <div class="bsearch" role="search">
+      <label class="sr" for="bq">Tìm trong sách</label>
+      <input id="bq" type="search" placeholder="Tìm trong sách: 生氣, 水口, 龍…" autocomplete="off">
+      <span class="cnt" id="bcnt"></span>
+      <button type="button" class="bbtn" id="bprev" aria-label="Kết quả trước">↑</button>
+      <button type="button" class="bbtn" id="bnext" aria-label="Kết quả sau">↓</button>
+    </div>
+  </div>
+</header>
+<div class="bwrap">
+  <nav class="baside" aria-label="Mục lục sách">
+    <h2>Mục lục</h2>
+    <ol class="btoc" data-v="dz"><li><a href="#a-1">蒋公字字金 清 蒋平阶大鸿</a></li>
+<li><a href="#a-2">《蒋公字字金》</a></li>
+<li><a href="#a-3">字字金第一</a></li>
+<li><a href="#a-4">戒学者遵律第二</a></li>
+<li><a href="#a-5">山水配合第三</a></li>
+<li><a href="#a-6">格龙卦第四</a></li>
+<li><a href="#a-7">论宫行度第五</a></li>
+<li><a href="#a-8">入首卦第六</a></li>
+<li><a href="#a-9">依龙立向第七</a></li>
+<li><a href="#a-10">水口卦第八</a></li>
+<li><a href="#a-11">明堂三局第九</a></li>
+<li><a href="#a-12">九宫挨星第十</a></li>
+<li><a href="#a-13">三元气运第十一</a></li>
+<li><a href="#a-14">寻龙认穴第十二</a></li>
+<li><a href="#a-15">山洋别法第十三</a></li>
+<li><a href="#a-16">纳气吉凶第十四</a></li>
+<li><a href="#a-17">蒋公字字金 清 蒋平阶大鸿</a></li>
+<li><a href="#a-18">《蒋公字字金》</a></li>
+<li><a href="#a-19">字字金第一</a></li>
+<li><a href="#a-20">戒学者遵律第二</a></li>
+<li><a href="#a-21">山水配合第三</a></li>
+<li><a href="#a-22">格龙卦第四</a></li>
+<li><a href="#a-23">论宫行度第五</a></li>
+<li><a href="#a-24">入首卦第六</a></li>
+<li><a href="#a-25">依龙立向第七</a></li>
+<li><a href="#a-26">水口卦第八</a></li>
+<li><a href="#a-27">明堂三局第九</a></li>
+<li><a href="#a-28">九宫挨星第十</a></li>
+<li><a href="#a-29">三元气运第十一</a></li>
+<li><a href="#a-30">寻龙认穴第十二</a></li>
+<li><a href="#a-31">山洋别法第十三</a></li>
+<li><a href="#a-32">纳气吉凶第十四</a></li></ol>
+  </nav>
+  <main>
+    <div class="bhead">
+      <h1><span class="zh" lang="zh-Hant">蔣公字字金</span>Tưởng công tự tự kim</h1>
+      <p class="meta">Tưởng Đại Hồng (truyền) · Kinh điển Lý khí (la bàn, huyền không) · khoảng 5.450 chữ Hán</p>
+      <p class="desc"></p>
+      <p class="vibox vi-none"><b>Bản tiếng Việt:</b> chưa tìm thấy bản dịch đã xuất bản (tra tháng 11/2026). Xem <a href="index.html#tieng-viet">thư viện và sách tiếng Việt khác</a>.</p>
+      <div class="tools">
+        <button type="button" class="bbtn" id="fsm" aria-label="Chữ nhỏ hơn">A−</button>
+        <button type="button" class="bbtn" id="fbg" aria-label="Chữ to hơn">A+</button>
+        <button type="button" class="bbtn" id="chu" aria-pressed="false" hidden>Ẩn lời chú</button>
+        <label class="read"><input type="checkbox" id="readbox"> Đã đọc xong cuốn này</label>
+      </div>
+      
+    </div>
+    <div class="btext" id="btext" lang="zh">
+      <section class="ver" data-v="dz"><p class="src">Nguồn: Kho 殆知閣 (garychowcmu/daizhigev20), tệp 易藏/术数/蒋公字字金.txt · <a href="https://github.com/garychowcmu/daizhigev20/blob/master/%E6%98%93%E8%97%8F/%E6%9C%AF%E6%95%B0/%E8%92%8B%E5%85%AC%E5%AD%97%E5%AD%97%E9%87%91.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><h3 id="a-1">蒋公字字金 清 蒋平阶大鸿</h3>
+<h3 id="a-2">《蒋公字字金》</h3>
+<h3 id="a-3">字字金第一</h3>
+<p>盖言此书，先贤编出，其中理气，条分缕晰，辨正原文，有言责无，今传与后，切勿轻泄。</p>
+<p>邪书肆起，地学不明，各宗师授，莫辨渭泾，我作此书，暗室一灯，楷模后学，字字万金。</p>
+<h3 id="a-4">戒学者遵律第二</h3>
+<p>要求真诀，盟神受戒，毋为财动，毋为仇害，择主以交，惟德是赖，求之不诚，留福以特。</p>
+<p>轻指好地，造物所忌，于天之怒，遭雷击死，福善祸淫，乃天之理，如觅住城，栽培心地。</p>
+<h3 id="a-5">山水配合第三</h3>
+<p>玄空妙诀，惟看雌雄，山与水对，阴与阳通，九星流转，彼此相逢，坎离交媾，一气浑融。</p>
+<p>先看金龙，坎离定位，乾坤父母，锺毓最贵，一雌一雄，相为经纬，空中体认，心神领会。</p>
+<p>真龙归藏，其气内聚，动则气生，不动乃死，随元变方，随方变气，舍此求之，岂合玄机。</p>
+<p>阴阳差错，其祸无穷，审龙如此，观水亦同，配合无谬，运到兴隆，阳顺阴逆，以窥化工。</p>
+<p>坎离水火，实具五行，阴施阳受，万物始生，取以看地，锺毓可凭，泄天之密，鬼神亦惊。</p>
+<h3 id="a-6">格龙卦第四</h3>
+<p>阴阳得配，相见为难，八神四个，其一宜攀，得以配合，毓贵锺贤，是秘妙诀，切宜细研。</p>
+<p>子午卯酉，乾坤艮巽，为父为母，宁不相见，此真配合，精力旺健，四个之一，虽微亦显。</p>
+<p>甲庚壬丙，辰戍丑未，阴阳相见，此为一类，依龙立向，亦堪消水，旁通一路，父母之位。</p>
+<p>乙辛丁癸，寅申巳亥，阴与阳见，配定二类，龙固合向，向亦合龙，父母可兼，莫寻别位。</p>
+<p>节节清纯，三元不替，预知福力，一节一代，祸福颠倒，杂山杂水，其辨入微，其灵如鬼。</p>
+<p>玄空之妙，四个取一，阴与阳交，阳与阴合，阴阳文媾，二气浑合，生生不穷，允推良法。</p>
+<p>四偶四正，谓之父母，其余子息，左右夹辅，父母力大，统涵诸子，区而别之，一山一水。</p>
+<p>山自管山，水自管水，不相为谋，山水异路，立眷成家，各宗父母，倘有差错，如仇嫉妒。</p>
+<h3 id="a-7">论宫行度第五</h3>
+<p>子午卯酉，是为天元，乙辛丁癸，乃其所生，同共行路，有合无嫌，四隅立向，配偶宜然。</p>
+<p>乾坤艮巽，天元之宫，辰戍丑未，乃其所锺，携带同行，情谊自融，立向论配，四正乃从。</p>
+<p>辰戍丑未，地元宫起，与谁同行，父母而巳，甲庚壬丙，夫妇相比，阴阳配合，立向所取。</p>
+<p>甲庚壬丙，亦是地元，倘其出脉，不可有兼，左右皆杂，只爱单行，辰戍丑未，觅配为缘。</p>
+<p>寅申巳亥，人元独步，骑龙走出，不受人辅，兼来便杂，世罕能悟，乙辛丁癸，配向一路。</p>
+<p>乙辛丁癸，人元是水，傍母同行，独行不美，巳亥可向，寅申亦配，一雌一雄，两情交会。</p>
+<p>量山之法，在于审脉，观其行度，随其曲折，男女可分，微茫亲切，地元人元，不宜有杂。</p>
+<h3 id="a-8">入首卦第六</h3>
+<p>次察血脉，以审来龙，到头八尺，真气内充，气止水交，堂聚其中，揣摩穴法，以窥化工。</p>
+<p>共路两神，疑忌有杂，只论到头，审清来脉，阴错阳差，其神带煞，水亦可救，认水立穴。</p>
+<p>剖别山水，先看到头，乘气之法，细细推求，此处不错，富贵可谋，此处若错，喜变为忧。</p>
+<p>千嘱万嘱，到头括目，罗经照定，或兼或独，山龙水龙，各有眷属，分清水路，自然发福。</p>
+<h3 id="a-9">依龙立向第七</h3>
+<p>支神出脉，干神立向，有兼无兼，亦从脉辨，脉从干出，向以支上，从支从干，审脉决断。</p>
+<p>前兼后兼，天玉宗旨，审龙立向，辨山辨水，连珠不放，四正而已，其余山向，配合为美。</p>
+<p>挨星秘诀，阴阳两路，阴阳顺逆，入首起数，以视入穴，是何星主，随元管局，谁能解悟。</p>
+<h3 id="a-10">水口卦第八</h3>
+<p>要看城门，真龙驻足，众水交会，真气内畜，狮象龟蛇，禽星特出，无此贵格，不须寓目。</p>
+<p>城门一诀，岂待外来，龙水交会，内气兜收，锁得元精，不至旁流，合得三般，一段尽搜。</p>
+<p>城门妙诀，原论挨星，阳顺阴逆，九宫飞临，四个之一，遂位流行，四吉四凶，以辨水神。</p>
+<p>又看流神，不可差分，去路固重，来路亦论，一毫有杂，祸悲踵门，龙水坐向，厥重惟均。</p>
+<p>流神利害，元气为之，有吉有凶，乃其所司，特朝一点，招摄灵奇，凝聚局内，速发何疑。</p>
+<p>步水之法，与山不同，专论卦气，测其吉凶，倒看元运，别有化工，山静水动，一西一东。</p>
+<p>山静水动，从地从天，一覆一仰，相反照然，倒水步云，其理非偏，参透此旨，可以探玄。</p>
+<p>来宜衰方，去宜从死，衰即是旺，死亦非死，上元八九，下元一二，四吉四凶，倒用玄机。</p>
+<p>只看本运，不参局堂，审定八方，以察水路，克入为吉，曲折相顾，去来不清，定遭嫉妒。</p>
+<h3 id="a-11">明堂三局第九</h3>
+<p>卦立三般，筠松妙诀，一共四七，二连五八，三九与六，永为定格，两路相交，颠倒顺逆。</p>
+<p>是用九宫，分定厥位，求端于天，妙乎对待，用以倒排，其序莫昧，左旋右旋，玄空最贵。</p>
+<p>北斗七星，如何打劫，九宫定位，七星跋涉，破军所临，巧取其穴，环而布之，坎与离合。</p>
+<p>先天倒排，七星顺挨，倒须隔位，顺由宫推，以求坎离，三卦与偕，同宫山水，须要分开。</p>
+<p>七星顺序，本宫推起，每宫三位，有山有水，相见不宁，打劫争忌，高人分用，契合玄机。</p>
+<p>玄空大卦，不外三般，天心已合，立向何难，水来归水，山来归山，一家眷属，允契玄机。</p>
+<p>局管初年，祸福立见，消息堂气，观其出面，只要纯净，不宜交战，暗流亦同，明流愈显。</p>
+<h3 id="a-12">九宫挨星第十</h3>
+<p>来山来水，挨星最贵，此处一差，宁不为累，今人审运，殊属愦愦，泄漏玄机，惊神泣鬼。</p>
+<p>零神正神，亦观所遇，装正扒零，审运而已，四吉装正，扒零则忌，四凶扒零，装正不喜。</p>
+<p>来山去水，原分两局，不同而同，一气连属，知此运用，始能造福，造化在手，功效神速。</p>
+<p>五行生克，取用贵明，流神克入，来脉要生，凭运分别，生克始清，一有混杂，如行败荆。</p>
+<p>挨星不到，其位即空，流神冲破，衰败无穷，阳卦损男，阴卦损女，先天卦断，后天参用。</p>
+<p>向中放水，亦取克入，流神之通，倒看乃的，克即是生，生入不吉，欲知方位，四个之一。</p>
+<h3 id="a-13">三元气运第十一</h3>
+<p>三元气运，分别衰旺，衰死莫修，生旺宜速，逢时知士，随元安放，运若未到，空劳梦想。</p>
+<p>衰运之坟，千万莫修，煞气惊动，一门立休，百祸相侵，神尽难救，勿动为吉，寻吉补助。</p>
+<p>得运之地，如种及时，速种速发，特理之宜，人生在世，七十古稀，得运灌荫，乃沐荣施。</p>
+<p>运分三元，一元六十，山上排龙，入首勿失，审气分元，以窥入穴，顺逆挨定，须叶三吉。</p>
+<p>主运固明，余运不衰，四吉四凶，就安去危，若合玄空，运发如雷，阴阳得配，一例同推。</p>
+<p>九星双起，其法甚秘，来山去水，雌雄互异，阳顺阴逆，山水一理，水辨来源，山辨入气。</p>
+<p>到头一节，须论生旺，上元一白，二三同党，四巽一宫，中元所管，并作四吉，上元同看。</p>
+<p>元卦三位，一二同坠，四卦生旺，九十年内，山脉值此，定然富贵，四卦所值，分定年位。</p>
+<p>值年之卦，其力愈显，同队之卦，亦堪欣羡，阴阳两度，取用活变，精而求之，其义非浅。</p>
+<h3 id="a-14">寻龙认穴第十二</h3>
+<p>峡前峡后，亦可寻龙，干身分出，数节气锺，借干缠护，巧夺天工，自成堂局，福力攸荣。</p>
+<p>凡为凹缺，为祸最烈，不拘方位，逢之即灭，不拘元运，逢之即绝，阴基阳居，都怕此撃。</p>
+<p>砂法之秘，在于化曜，要在盘内，十干探讨，荫贵权印，刑囚难保，向上分经，串出乃好。</p>
+<p>理法己明，期势宜辨，一言蔽之，特来开面，凡目所见，不离这件，观形察势，团聚可羡。</p>
+<p>形家之言，汗牛冲栋，形止气蓄，一言足诵，砂水交会，由远而近，主仆分明，太极有晕。</p>
+<p>贵贱认龙，吉凶辨砂，不正恶状，煞身忘家，返背迫压，破碎磋跎，皆指凶祸，勿见为佳。</p>
+<p>贫富论局，亦论得水，局圆水抱，朝拱亦美，最怕刈脚，冲射尤忌，反背倾斜，不见为贵。</p>
+<h3 id="a-15">山洋别法第十三</h3>
+<p>山法洋法，各有专家，比而用之，其乱如麻，量山步水，宗旨毋差，我今区别，造福无涯。</p>
+<p>洋法坐空，水绕归后，不用砂关，只要水抱，以水为龙，水绕独厚，堂宽势高，渐高乃妙。</p>
+<p>洋贵得水，勿贪秀峰，前高后低，高要双容，后低非漕，灵秀所锺，左右平抱，高迫则凶。</p>
+<p>又有平陆，非洋非山，法宜详究，扦穴尤难，高处之穴，阳极阴生，此为交媾，妙理可参。</p>
+<p>束气包裹，与山相同，坐空朝满，与洋同诀，浅深凭界，左右凭夹，逆朝用案，横龙贴脊。</p>
+<p>分元辨运，乃与洋同，倒用玄机，推算有功，倒看方位，以西作东，上元下元，四吉四凶。</p>
+<h3 id="a-16">纳气吉凶第十四</h3>
+<p>墓气从地，宅气从门，门旺路吉，出入亨通，财丁两盛，其乐融融，门旺宅衰，亦不为凶。</p>
+<p>宅旺门旺，连发可决，宅旺门衰，其法乃歇，若见水光，救败亦捷，水位宜哀，元机尽泄。</p>
+<p>人烟稠密，巷路宜详，巷冲不吉，况在衰方，急宜隔截，隔蔽不妨，若受冲煞，人口必伤。</p>
+<p>平原旷野，四山远隔，不怕风吹，只怕阴煞，田垄水圳，切忌冲脉，不拘方位，总归凶烈。</p>
+<p>乃有峤星，高楼峻阁，回风通气，随方反扑，百步之内，毋执常说，精求元运，知旺知煞。</p>
+<p>山营之宅，四山皆近，固要开阳，又分动静，动则出头，静乃平顶，回风通气，出头处认。</p>
+<p>以上诸篇，务宜细研，潜心究穷，先天后天，道明理达，始是真缘，可以无罪，可以为贤。</p>
+<h3 id="a-17">蒋公字字金 清 蒋平阶大鸿</h3>
+<h3 id="a-18">《蒋公字字金》</h3>
+<h3 id="a-19">字字金第一</h3>
+<p>盖言此书，先贤编出，其中理气，条分缕晰，辨正原文，有言责无，今传与后，切勿轻泄。</p>
+<p>邪书肆起，地学不明，各宗师授，莫辨渭泾，我作此书，暗室一灯，楷模后学，字字万金。</p>
+<h3 id="a-20">戒学者遵律第二</h3>
+<p>要求真诀，盟神受戒，毋为财动，毋为仇害，择主以交，惟德是赖，求之不诚，留福以特。</p>
+<p>轻指好地，造物所忌，于天之怒，遭雷击死，福善祸淫，乃天之理，如觅住城，栽培心地。</p>
+<h3 id="a-21">山水配合第三</h3>
+<p>玄空妙诀，惟看雌雄，山与水对，阴与阳通，九星流转，彼此相逢，坎离交媾，一气浑融。</p>
+<p>先看金龙，坎离定位，乾坤父母，钟毓最贵，一雌一雄，相为经纬，空中体认，心神领会。</p>
+<p>真龙归藏，其气内聚，动则气生，不动乃死，随元变方，随方变气，舍此求之，岂合玄机。</p>
+<p>阴阳差错，其祸无穷，审龙如此，观水亦同，配合无谬，运到兴隆，阳顺阴逆，以窥化工。</p>
+<p>坎离水火，实具五行，阴施阳受，万物始生，取以看地，钟毓可凭，泄天之密，鬼神亦惊。</p>
+<h3 id="a-22">格龙卦第四</h3>
+<p>阴阳得配，相见为难，八神四个，其一宜攀，得以配合，毓贵钟贤，是秘妙诀，切宜细研。</p>
+<p>子午卯酉，乾坤艮巽，为父为母，宁不相见，此真配合，精力旺健，四个之一，虽微亦显。</p>
+<p>甲庚壬丙，辰戍丑未，阴阳相见，此为一类，依龙立向，亦堪消水，旁通一路，父母之位。</p>
+<p>乙辛丁癸，寅申巳亥，阴与阳见，配定二类，龙固合向，向亦合龙，父母可兼，莫寻别位。</p>
+<p>节节清纯，三元不替，预知福力，一节一代，祸福颠倒，杂山杂水，其辨入微，其灵如鬼。</p>
+<p>玄空之妙，四个取一，阴与阳交，阳与阴合，阴阳文媾，二气浑合，生生不穷，允推良法。</p>
+<p>四偶四正，谓之父母，其余子息，左右夹辅，父母力大，统涵诸子，区而别之，一山一水。</p>
+<p>山自管山，水自管水，不相为谋，山水异路，立眷成家，各宗父母，倘有差错，如仇嫉妒。</p>
+<h3 id="a-23">论宫行度第五</h3>
+<p>子午卯酉，是为天元，乙辛丁癸，乃其所生，同共行路，有合无嫌，四隅立向，配偶宜然。</p>
+<p>乾坤艮巽，天元之宫，辰戍丑未，乃其所钟，携带同行，情谊自融，立向论配，四正乃从。</p>
+<p>辰戍丑未，地元宫起，与谁同行，父母而巳，甲庚壬丙，夫妇相比，阴阳配合，立向所取。</p>
+<p>甲庚壬丙，亦是地元，倘其出脉，不可有兼，左右皆杂，只爱单行，辰戍丑未，觅配为缘。</p>
+<p>寅申巳亥，人元独步，骑龙走出，不受人辅，兼来便杂，世罕能悟，乙辛丁癸，配向一路。</p>
+<p>乙辛丁癸，人元是水，傍母同行，独行不美，巳亥可向，寅申亦配，一雌一雄，两情交会。</p>
+<p>量山之法，在于审脉，观其行度，随其曲折，男女可分，微茫亲切，地元人元，不宜有杂。</p>
+<h3 id="a-24">入首卦第六</h3>
+<p>次察血脉，以审来龙，到头八尺，真气内充，气止水交，堂聚其中，揣摩穴法，以窥化工。</p>
+<p>共路两神，疑忌有杂，只论到头，审清来脉，阴错阳差，其神带煞，水亦可救，认水立穴。</p>
+<p>剖别山水，先看到头，乘气之法，细细推求，此处不错，富贵可谋，此处若错，喜变为忧。</p>
+<p>千嘱万嘱，到头括目，罗经照定，或兼或独，山龙水龙，各有眷属，分清水路，自然发福。</p>
+<h3 id="a-25">依龙立向第七</h3>
+<p>支神出脉，干神立向，有兼无兼，亦从脉辨，脉从干出，向以支上，从支从干，审脉决断。</p>
+<p>前兼后兼，天玉宗旨，审龙立向，辨山辨水，连珠不放，四正而已，其余山向，配合为美。</p>
+<p>挨星秘诀，阴阳两路，阴阳顺逆，入首起数，以视入穴，是何星主，随元管局，谁能解悟。</p>
+<h3 id="a-26">水口卦第八</h3>
+<p>要看城门，真龙驻足，众水交会，真气内畜，狮象龟蛇，禽星特出，无此贵格，不须寓目。</p>
+<p>城门一诀，岂待外来，龙水交会，内气兜收，锁得元精，不至旁流，合得三般，一段尽搜。</p>
+<p>城门妙诀，原论挨星，阳顺阴逆，九宫飞临，四个之一，遂位流行，四吉四凶，以辨水神。</p>
+<p>又看流神，不可差分，去路固重，来路亦论，一毫有杂，祸悲踵门，龙水坐向，厥重惟均。</p>
+<p>流神利害，元气为之，有吉有凶，乃其所司，特朝一点，招摄灵奇，凝聚局内，速发何疑。</p>
+<p>步水之法，与山不同，专论卦气，测其吉凶，倒看元运，别有化工，山静水动，一西一东。</p>
+<p>山静水动，从地从天，一覆一仰，相反照然，倒水步云，其理非偏，参透此旨，可以探玄。</p>
+<p>来宜衰方，去宜从死，衰即是旺，死亦非死，上元八九，下元一二，四吉四凶，倒用玄机。</p>
+<p>只看本运，不参局堂，审定八方，以察水路，克入为吉，曲折相顾，去来不清，定遭嫉妒。</p>
+<h3 id="a-27">明堂三局第九</h3>
+<p>卦立三般，筠松妙诀，一共四七，二连五八，三九与六，永为定格，两路相交，颠倒顺逆。</p>
+<p>是用九宫，分定厥位，求端于天，妙乎对待，用以倒排，其序莫昧，左旋右旋，玄空最贵。</p>
+<p>北斗七星，如何打劫，九宫定位，七星跋涉，破军所临，巧取其穴，环而布之，坎与离合。</p>
+<p>先天倒排，七星顺挨，倒须隔位，顺由宫推，以求坎离，三卦与偕，同宫山水，须要分开。</p>
+<p>七星顺序，本宫推起，每宫三位，有山有水，相见不宁，打劫争忌，高人分用，契合玄机。</p>
+<p>玄空大卦，不外三般，天心已合，立向何难，水来归水，山来归山，一家眷属，允契玄机。</p>
+<p>局管初年，祸福立见，消息堂气，观其出面，只要纯净，不宜交战，暗流亦同，明流愈显。</p>
+<h3 id="a-28">九宫挨星第十</h3>
+<p>来山来水，挨星最贵，此处一差，宁不为累，今人审运，殊属愦愦，泄漏玄机，惊神泣鬼。</p>
+<p>零神正神，亦观所遇，装正扒零，审运而已，四吉装正，扒零则忌，四凶扒零，装正不喜。</p>
+<p>来山去水，原分两局，不同而同，一气连属，知此运用，始能造福，造化在手，功效神速。</p>
+<p>五行生克，取用贵明，流神克入，来脉要生，凭运分别，生克始清，一有混杂，如行败荆。</p>
+<p>挨星不到，其位即空，流神冲破，衰败无穷，阳卦损男，阴卦损女，先天卦断，后天参用。</p>
+<p>向中放水，亦取克入，流神之通，倒看乃的，克即是生，生入不吉，欲知方位，四个之一。</p>
+<h3 id="a-29">三元气运第十一</h3>
+<p>三元气运，分别衰旺，衰死莫修，生旺宜速，逢时知士，随元安放，运若未到，空劳梦想。</p>
+<p>衰运之坟，千万莫修，煞气惊动，一门立休，百祸相侵，神尽难救，勿动为吉，寻吉补助。</p>
+<p>得运之地，如种及时，速种速发，特理之宜，人生在世，七十古稀，得运灌荫，乃沐荣施。</p>
+<p>运分三元，一元六十，山上排龙，入首勿失，审气分元，以窥入穴，顺逆挨定，须叶三吉。</p>
+<p>主运固明，余运不衰，四吉四凶，就安去危，若合玄空，运发如雷，阴阳得配，一例同推。</p>
+<p>九星双起，其法甚秘，来山去水，雌雄互异，阳顺阴逆，山水一理，水辨来源，山辨入气。</p>
+<p>到头一节，须论生旺，上元一白，二三同党，四巽一宫，中元所管，并作四吉，上元同看。</p>
+<p>元卦三位，一二同坠，四卦生旺，九十年内，山脉值此，定然富贵，四卦所值，分定年位。</p>
+<p>值年之卦，其力愈显，同队之卦，亦堪欣羡，阴阳两度，取用活变，精而求之，其义非浅。</p>
+<h3 id="a-30">寻龙认穴第十二</h3>
+<p>峡前峡后，亦可寻龙，干身分出，数节气钟，借干缠护，巧夺天工，自成堂局，福力攸荣。</p>
+<p>凡为凹缺，为祸最烈，不拘方位，逢之即灭，不拘元运，逢之即绝，阴基阳居，都怕此撃。</p>
+<p>砂法之秘，在于化曜，要在盘内，十干探讨，荫贵权印，刑囚难保，向上分经，串出乃好。</p>
+<p>理法己明，期势宜辨，一言蔽之，特来开面，凡目所见，不离这件，观形察势，团聚可羡。</p>
+<p>形家之言，汗牛冲栋，形止气蓄，一言足诵，砂水交会，由远而近，主仆分明，太极有晕。</p>
+<p>贵贱认龙，吉凶辨砂，不正恶状，煞身忘家，返背迫压，破碎磋跎，皆指凶祸，勿见为佳。</p>
+<p>贫富论局，亦论得水，局圆水抱，朝拱亦美，最怕刈脚，冲射尤忌，反背倾斜，不见为贵。</p>
+<h3 id="a-31">山洋别法第十三</h3>
+<p>山法洋法，各有专家，比而用之，其乱如麻，量山步水，宗旨毋差，我今区别，造福无涯。</p>
+<p>洋法坐空，水绕归后，不用砂关，只要水抱，以水为龙，水绕独厚，堂宽势高，渐高乃妙。</p>
+<p>洋贵得水，勿贪秀峰，前高后低，高要双容，后低非漕，灵秀所钟，左右平抱，高迫则凶。</p>
+<p>又有平陆，非洋非山，法宜详究，扦穴尤难，高处之穴，阳极阴生，此为交媾，妙理可参。</p>
+<p>束气包裹，与山相同，坐空朝满，与洋同诀，浅深凭界，左右凭夹，逆朝用案，横龙贴脊。</p>
+<p>分元辨运，乃与洋同，倒用玄机，推算有功，倒看方位，以西作东，上元下元，四吉四凶。</p>
+<h3 id="a-32">纳气吉凶第十四</h3>
+<p>墓气从地，宅气从门，门旺路吉，出入亨通，财丁两盛，其乐融融，门旺宅衰，亦不为凶。</p>
+<p>宅旺门旺，连发可决，宅旺门衰，其法乃歇，若见水光，救败亦捷，水位宜哀，元机尽泄。</p>
+<p>人烟稠密，巷路宜详，巷冲不吉，况在衰方，急宜隔截，隔蔽不妨，若受冲煞，人口必伤。</p>
+<p>平原旷野，四山远隔，不怕风吹，只怕阴煞，田垄水圳，切忌冲脉，不拘方位，总归凶烈。</p>
+<p>乃有峤星，高楼峻阁，回风通气，随方反扑，百步之内，毋执常说，精求元运，知旺知煞。</p>
+<p>山营之宅，四山皆近，固要开阳，又分动静，动则出头，静乃平顶，回风通气，出头处认。</p>
+<p>以上诸篇，务宜细研，潜心究穷，先天后天，道明理达，始是真缘，可以无罪，可以为贤。</p></section>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var SLUG = 'tuong-cong-tu-tu-kim', KEY = 'ktt-fs-books-v1';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  st.read = st.read || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var box = document.getElementById('btext');
+  // cỡ chữ
+  function setSize(v){ v = Math.max(0.9, Math.min(2, v)); st.size = v; box.style.setProperty('--bfs', v + 'rem'); save(); }
+  setSize(st.size || 1.2);
+  document.getElementById('fsm').onclick = function(){ setSize((st.size || 1.2) - 0.1); };
+  document.getElementById('fbg').onclick = function(){ setSize((st.size || 1.2) + 0.1); };
+  // đã đọc
+  var rb = document.getElementById('readbox'); rb.checked = !!st.read[SLUG];
+  rb.onchange = function(){ st.read[SLUG] = rb.checked ? 1 : 0; save(); };
+  // chọn bản
+  var cur = 'dz';
+  function hasChu(){ return !!document.querySelector('.ver[data-v="' + cur + '"] p.chu'); }
+  var chuBtn = document.getElementById('chu');
+  function syncChu(){ chuBtn.hidden = !hasChu(); }
+  chuBtn.onclick = function(){ var on = box.classList.toggle('nochu'); chuBtn.setAttribute('aria-pressed', String(on)); chuBtn.textContent = on ? 'Hiện lời chú' : 'Ẩn lời chú'; };
+  document.querySelectorAll('.vtabs button').forEach(function(b){
+    b.onclick = function(){
+      cur = b.dataset.v;
+      document.querySelectorAll('.vtabs button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
+      document.querySelectorAll('.ver').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      document.querySelectorAll('.btoc').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      syncChu(); if (q.value.trim()) run();
+    };
+  });
+  syncChu();
+  // tìm trong sách
+  var q = document.getElementById('bq'), cnt = document.getElementById('bcnt'), hits = [], ci = -1;
+  function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  function fold(txt){ var s = '', map = []; for (var i = 0; i < txt.length; i++) { var c = norm(txt[i]); for (var j = 0; j < c.length; j++) { s += c[j]; map.push(i); } } map.push(txt.length); return { s: s, map: map }; }
+  function clear(){ box.querySelectorAll('mark.hit').forEach(function(m){ var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); hits = []; ci = -1; }
+  function run(){
+    clear(); var term = q.value.trim(); if (!term) { cnt.textContent = ''; return; }
+    var nt = norm(term), root = document.querySelector('.ver[data-v="' + cur + '"]');
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      var txt = n.nodeValue, f = fold(txt), idx = f.s.indexOf(nt); if (idx < 0) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      while (idx >= 0) {
+        var a = f.map[idx], b = f.map[idx + nt.length - 1] + 1;
+        frag.appendChild(document.createTextNode(txt.slice(last, a)));
+        var m = document.createElement('mark'); m.className = 'hit'; m.textContent = txt.slice(a, b); frag.appendChild(m); hits.push(m);
+        last = b; idx = f.s.indexOf(nt, idx + nt.length);
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag, n);
+    });
+    cnt.textContent = hits.length ? hits.length + ' chỗ' : 'Không thấy'; if (hits.length) go(0);
+  }
+  function go(i){ if (!hits.length) return; if (ci >= 0 && hits[ci]) hits[ci].classList.remove('cur'); ci = (i + hits.length) % hits.length; hits[ci].classList.add('cur'); var d = hits[ci].closest('details'); if (d) d.open = true; hits[ci].scrollIntoView({ block: 'center', behavior: 'smooth' }); cnt.textContent = (ci + 1) + '/' + hits.length; }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 300); });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go(ci + (e.shiftKey ? -1 : 1)); } if (e.key === 'Escape') { q.value = ''; run(); } });
+  document.getElementById('bnext').onclick = function(){ go(ci + 1); };
+  document.getElementById('bprev').onclick = function(){ go(ci - 1); };
+  document.addEventListener('keydown', function(e){ if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+  var m = location.search.match(/[?&]q=([^&]+)/); if (m) { q.value = decodeURIComponent(m[1]); run(); }
+})();
+</script>
+</body>
+</html>

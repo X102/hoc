@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>發微論 Phát vi luận · Tủ sách phong thủy · Kết nối tri thức</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+  (function(){try{var s=JSON.parse(localStorage.getItem('ktt-state-v1')||'{}');if(s.theme&&s.theme!=='auto')document.documentElement.setAttribute('data-theme',s.theme);}catch(e){}})();
+</script>
+<style>
+  .btop{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .btop-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btop a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+  .btop a:hover{color:var(--water)}
+  .btop .sep{color:var(--ink-3)}
+  .bsearch{flex:1;min-width:180px;display:flex;gap:6px;align-items:center}
+  .bsearch input{flex:1;font:inherit;font-size:.95rem;padding:.35em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink)}
+  .bsearch .cnt{font-size:.85rem;color:var(--ink-3)}
+  .bbtn{font:inherit;font-size:.85rem;padding:.3em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink);cursor:pointer}
+  .bbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .bwrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
+  .baside{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.9rem}
+  .baside h2{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+  .btoc{margin:0;padding-left:1.9em}
+  .btoc li{margin:2px 0}
+  .btoc a{color:var(--ink-2);text-decoration:none;font-family:var(--f-cjk)}
+  .btoc a:hover{color:var(--t-fs)}
+  .bhead h1{font:800 2.1rem/1.2 var(--f-serif);margin:0;color:var(--ink)}
+  .bhead h1 .zh{font-family:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU","SimSun",serif;margin-right:.35em}
+  .bhead .meta{color:var(--ink-2);margin:6px 0 4px}
+  .bhead .desc{color:var(--ink-2);margin:0 0 10px}
+  .bhead .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+  .bhead label.read{font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+  .vtabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:6px 0 14px}
+  .vtabs button{font:inherit;font-size:.92rem;padding:.45em .8em;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink-2);cursor:pointer}
+  .vtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--t-fs);font-weight:700}
+  .src{font-size:.85rem;color:var(--ink-3);margin:0 0 14px}
+  .src a{color:var(--water)}
+  .btext{--bfs:1.2rem;font-family:"Noto Serif SC","Noto Serif TC","Songti SC","SimSun","PMingLiU",serif;font-size:var(--bfs);line-height:1.95;color:var(--ink)}
+  .btext p{margin:0 0 .75em;max-width:42em}
+  .btext p.kinh{font-weight:600}
+  .btext p.chu{font-size:.88em;color:var(--ink-2);padding-left:1.6em;border-left:2px solid var(--rule-2);margin-left:.3em}
+  .btext.nochu p.chu{display:none}
+  .btext h3{font:700 1.1em/1.4 inherit;font-family:inherit;color:var(--t-fs);margin:1.4em 0 .5em;scroll-margin-top:70px}
+  .btext .nt{font-size:.72em;color:var(--ink-3);margin:0 .15em}
+  .btext details.tiyao{border:1px solid var(--rule);border-radius:var(--radius-m);padding:8px 14px;margin:0 0 18px;font-size:.9em;background:var(--paper-3)}
+  .btext details.tiyao summary{cursor:pointer;font-family:var(--f-sans);font-size:.9rem;color:var(--ink-2)}
+  .vibox{border:1px solid var(--rule);border-left:4px solid var(--t-fs);border-radius:var(--radius-m);background:var(--paper-3);padding:10px 14px;margin:8px 0 12px;font-size:.93rem}
+  .vibox h2{font:700 1rem/1.3 var(--f-sans);margin:0 0 4px;color:var(--ink)}
+  .vibox .vist{margin:0 0 6px;color:var(--ink-2)}
+  .vibox ul{margin:0;padding-left:1.1em}
+  .vibox li{margin:5px 0;color:var(--ink-2)}
+  .vibox li a{font-weight:700;color:var(--water)}
+  .vibox .vk{display:inline-block;font-size:.75rem;padding:0 .45em;border-radius:4px;background:var(--paper-2);color:var(--ink-2);margin-right:2px}
+  .vibox .vk-vi,.vibox .vk-vin{background:var(--t-fs);color:#fff}
+  .vibox .vs{color:var(--ink-3);font-size:.85rem}
+  .vibox .vimore{margin:8px 0 0;font-size:.85rem;color:var(--ink-3)}
+  .vibox .vimore a,.vi-none a{color:var(--water)}
+  .vi-none{border-left-color:var(--rule-2);color:var(--ink-2)}
+  .vi-chua{border-left-color:var(--rule-2)}
+  mark.hit{background:#F5D76E;color:#1C2530;border-radius:2px}
+  mark.hit.cur{background:#E8A33D;outline:2px solid #B0611F}
+  @media (max-width:860px){
+    .bwrap{grid-template-columns:1fr;gap:12px}
+    .baside{position:static;max-height:260px;border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3)}
+    .bsearch{order:3;flex:1 1 100%}
+    .bhead h1{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+<header class="btop">
+  <div class="btop-in">
+    <a href="index.html">← Tủ sách</a><span class="sep">·</span>
+    <a href="../phong-thuy.html">Bài tổng hợp</a><span class="sep">·</span>
+    <a href="../../index.html#/track/fs/fs_classics">Trang học</a>
+    <div class="bsearch" role="search">
+      <label class="sr" for="bq">Tìm trong sách</label>
+      <input id="bq" type="search" placeholder="Tìm trong sách: 生氣, 水口, 龍…" autocomplete="off">
+      <span class="cnt" id="bcnt"></span>
+      <button type="button" class="bbtn" id="bprev" aria-label="Kết quả trước">↑</button>
+      <button type="button" class="bbtn" id="bnext" aria-label="Kết quả sau">↓</button>
+    </div>
+  </div>
+</header>
+<div class="bwrap">
+  <nav class="baside" aria-label="Mục lục sách">
+    <h2>Mục lục</h2>
+    <ol class="btoc" data-v="dz"><li><a href="#a-1">发微论 宋 蔡元定 撰刚柔篇</a></li>
+<li><a href="#a-2">动静篇</a></li>
+<li><a href="#a-3">聚散篇</a></li>
+<li><a href="#a-4">向背篇</a></li>
+<li><a href="#a-5">雌雄篇</a></li>
+<li><a href="#a-6">强弱篇</a></li>
+<li><a href="#a-7">顺逆篇</a></li>
+<li><a href="#a-8">生死篇</a></li>
+<li><a href="#a-9">微着篇</a></li>
+<li><a href="#a-10">分合篇</a></li>
+<li><a href="#a-11">浅深篇</a></li>
+<li><a href="#a-12">饶减篇</a></li>
+<li><a href="#a-13">趋避篇</a></li>
+<li><a href="#a-14">裁成篇</a></li>
+<li><a href="#a-15">感应篇</a></li></ol><ol class="btoc" data-v="kr" hidden><li><a href="#k1-1">剛柔篇</a></li>
+<li><a href="#k1-2">動静篇</a></li>
+<li><a href="#k1-3">聚散篇</a></li>
+<li><a href="#k1-4">向背篇</a></li>
+<li><a href="#k1-5">雌雄篇</a></li>
+<li><a href="#k1-6">强弱篇</a></li>
+<li><a href="#k1-7">順逆篇</a></li>
+<li><a href="#k1-8">生死篇</a></li>
+<li><a href="#k1-9">微著篇</a></li>
+<li><a href="#k1-10">分合篇</a></li>
+<li><a href="#k1-11">浮沉論</a></li>
+<li><a href="#k1-12">淺深篇</a></li>
+<li><a href="#k1-13">饒減篇</a></li>
+<li><a href="#k1-14">趨避篇</a></li>
+<li><a href="#k1-15">裁成篇</a></li>
+<li><a href="#k1-16">感應篇</a></li></ol>
+  </nav>
+  <main>
+    <div class="bhead">
+      <h1><span class="zh" lang="zh-Hant">發微論</span>Phát vi luận</h1>
+      <p class="meta">Thái Nguyên Định (Tống) · Tổng hợp và luận giải (Minh – Thanh) · khoảng 3.778 chữ Hán</p>
+      <p class="desc">Phong thủy dưới ánh sáng lý học Tống Nho.</p>
+      <p class="vibox vi-none"><b>Bản tiếng Việt:</b> chưa tìm thấy bản dịch đã xuất bản (tra tháng 11/2026). Xem <a href="index.html#tieng-viet">thư viện và sách tiếng Việt khác</a>.</p>
+      <div class="tools">
+        <button type="button" class="bbtn" id="fsm" aria-label="Chữ nhỏ hơn">A−</button>
+        <button type="button" class="bbtn" id="fbg" aria-label="Chữ to hơn">A+</button>
+        <button type="button" class="bbtn" id="chu" aria-pressed="false" hidden>Ẩn lời chú</button>
+        <label class="read"><input type="checkbox" id="readbox"> Đã đọc xong cuốn này</label>
+      </div>
+      <div class="vtabs" role="tablist"><button type="button" role="tab" data-v="dz" aria-selected="true">Bản 殆知閣 (giản thể)</button><button type="button" role="tab" data-v="kr" aria-selected="false">Bản Tứ khố (phồn thể, Kanripo KR3g0027)</button></div>
+    </div>
+    <div class="btext" id="btext" lang="zh">
+      <section class="ver" data-v="dz"><p class="src">Nguồn: Kho 殆知閣 (garychowcmu/daizhigev20), tệp 易藏/术数/发微论.txt · <a href="https://github.com/garychowcmu/daizhigev20/blob/master/%E6%98%93%E8%97%8F/%E6%9C%AF%E6%95%B0/%E5%8F%91%E5%BE%AE%E8%AE%BA.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><p>发微论 · 术数类三<span class="nt">相宅相墓之属</span>提要</p>
+<p><span class="nt">臣</span>等谨按发微论一卷宋蔡元定撰元定字季通建阳人游于朱子之门庆元中伪学禁起坐党籍窜道州卒于谪所后韩侂胄败追赠廸功郎赐諡文节事迹具宋史儒林元定之学旁渉术数而尤究心于地理是篇即其相地之书大防主于地道一刚一柔以明动静观聚散审向背观雌雄辨强弱分顺逆识生死察微着究分合别浮沉定浅深正饶减详趋避知裁成凡十有四例逓为推阐而以原感应一篇明福善祸之理终焉葢术家惟论其数元定则推究以儒理故其説能不悖于道如云水本动欲其静山本静欲其动聚散言乎其大势向背言乎其性情知山川之大势黙定于数里之外而后能推顺逆于咫尺微茫之间善观者以有形察无形不善观者以无形蔽有形皆能抉摘精奥非方技之士支离诞漫之比也地理大全亦载此书题曰蔡牧堂撰考元定父发自号牧堂老人则其书当出自发手或后人误属之元定亦未可知然勘核诸本题元定者为多今故以元定之名著于録焉乾隆四十六年十月恭校上</p>
+<p>总纂官<span class="nt">臣</span>纪昀<span class="nt">臣</span>陆锡熊<span class="nt">臣</span>孙士毅</p>
+<p>总　校　官　<span class="nt">臣</span>　陆　费　墀</p>
+<h3 id="a-1">发微论 · 宋　蔡元定　撰刚柔篇</h3>
+<p>易曰立天之道曰隂与阳邵氏曰立地之道刚柔尽之矣故地理之要莫尚于刚柔刚柔者言乎其体质也天地之初固若漾沙之势未有山川之可言也既而风气相摩水土相荡则刚者屹而独存柔者淘而渐去于是乎山川形焉山体刚而用柔故髙耸而凝定水体柔而用刚故卑下而流行此又刚中有柔柔中有刚也邵氏以水为太柔火为太刚土为少柔石为少刚所谓地之四象也水则人身之血故为太柔火则人身之气故为太刚土则人身之肉故为少柔石则人身之骨故为少刚合水火土石而为地犹合血气骨肉而为人近取诸身逺取诸物无二理也若细推之凡涸燥者皆刚夷坦者皆柔然涸燥之中有夷坦夷坦之中有涸燥则是刚中有柔柔中有刚也凡强急者皆刚缓弱者皆柔然强急之中有缓弱缓弱之中有强急则是柔中有刚刚中有柔也自此以往尽推无穷知者观之思过半矣</p>
+<h3 id="a-2">动静篇</h3>
+<p>其次莫若明动静动静者言乎其变通也夫槩天下之理欲向动中求静静中求动不欲静愈静动愈动古语云水本动欲其静山本静欲其动此逹理之言也故山以静为常是谓无动动则成龙矣水以动为常是为无静静则结地矣故成龙之山必踊跃翔舞结地之水必湾环悠扬若其偃硬侧勒冲激牵射则动不离动静不离静山水之不融结者也然一动一静互相循环山亦有动极而静水亦有静极而动不可执一而论又在人融化之为妙也</p>
+<h3 id="a-3">聚散篇</h3>
+<p>其次莫若观聚散聚散者言乎其大势也歴观古人之葬大抵穴多竒怪非好怪也良由得山水之正则怪穴所为常也今人于大聚之中或乃拘于形穴而不葬矣然有大势之聚散有穴中之聚散大势之聚散见乎逺穴中之聚散见乎近是二者有相须之道焉</p>
+<h3 id="a-4">向背篇</h3>
+<p>其次莫若审向背向背者言乎其情性也夫地理与人事不逺人之情性不一而向背之道可见其向我者必有周旋相与之意其背我者必有厌弃不顾之状虽或暂焉矫饰而真态自然不可揜也故观地者必观其情之向背向者不难见凡相对如君臣相待如賔主相亲相爱如兄弟骨肉此皆向之情也背者亦不难见凡相视如讐敌相抛如路人相忌如嫉寃逆寇此皆背之情也观形貌者得其伪观情性者得其真向背之理明而吉凶祸福之机灼然故尝谓地理之要不过山水向背而已矣</p>
+<h3 id="a-5">雌雄篇</h3>
+<p>其次又当防雌雄雌雄者言乎其配合也夫孤隂不生独阳不成天下之物莫不要相配对地理家以雌雄言之大槩不过相对待之理何以言之山属隂水属阳故山水相对有雌雄而山之与水各有雌雄阳龙取隂穴隂龙取阳穴此龙穴相对有雌雄阳山取隂为对隂山取阳为对此主客相对有雌雄也其地融结则雌雄必合龙穴砂水左右主客必相登对若单雌单雄不相登对虽或结地必非真造化也经曰雌雄相喜天地交通又曰雌雄不顾不劳防古人多以此为要妙然亦天地自然之理也</p>
+<h3 id="a-6">强弱篇</h3>
+<p>其次又当辩强弱强弱者言乎其禀气也夫天下之理中而已矣太刚则折故须济之以柔太柔则弱故须济之以刚刚柔相济中道得矣论地理者必须察其禀气禀偏于柔故其性缓禀偏于刚故其性急禀刚性急此宜穴于缓处若复穴于强急之处则必有絶宗之祸禀柔性缓此宜穴于急处若复穴于弱缓之处则必有冷退之患强来强下则伤龙弱来弱下则脱脉故立穴之法大概欲得酌中恰好底道理不得倚于一偏才偏便生出病来然非权衡有定则亦未易语也</p>
+<h3 id="a-7">顺逆篇</h3>
+<p>其次又当分顺逆顺逆者言乎其去来也其来者何水之所发山之所起是也其去者何水之所趋山之所止是也知来去而知顺逆者有矣不知来去而知顺逆者未之有也夫顺逆二路如盲如聋自非灼然有见鲜不以逆为顺以顺为逆者矣要知顺山顺水者顺也所谓来处来者是也逆山逆水者逆也所谓去处去者是也立穴之法要顺中取逆逆中取顺此一定之理不可改易若又推而广之则脉有顺逆龙有顺逆顺龙之穴结必逆逆龙之穴结必顺此亦山川自然之势也大抵论逆顺者要知山川之大势黙定于数里之外而后能推顺逆于咫尺微茫之间否则黒白混淆以逆为顺以顺为逆者多矣</p>
+<h3 id="a-8">生死篇</h3>
+<p>其次又当识生死生死者言乎其取舍也夫千里来龙不过一席之地倘非以生死别之则何所决择哉生死之説非一端大槩有气者为生无气者为死脉活动者为生粗硬者为死龙势推左则左为生右为死龙势推右则右为生左为死又有瘦中取肉则瘦处死而肉处生饱中取饥则饥处生而饱处死如此之类在人细推之生则在所取死则在所舍取舍明而后穴法定穴法定而后祸福应若生死难辨取舍何当则非逹造化矣</p>
+<h3 id="a-9">微着篇</h3>
+<p>其次又当察微着微著者言乎其气脉也夫气无形者也属乎阳脉有形者也属乎隂阳清隂浊故气微而脉着然气不自成必依脉而立脉不自为必因气而成葢有脉而无气者有矣未有无脉而有气者也经曰气乗风散脉遇水止无脉无气者水害之也有脉无气者风乗之也善观气脉者以有形察无形不善观者以无形蔽有形葢无形只在有形之内但知者所见实故于粗浅而得精微愚者所见昏故于荒忽茫昧而不晓岂知四水交流则有脉八风不动则有气此有目者所共见有心者所共知而术之至要初不外是也</p>
+<h3 id="a-10">分合篇</h3>
+<p>其次又当究分合分合者言乎其出没也夫脉之为脉非徒然而生顿然而有其出也必有自然之来则有分水以导之其没也必有所止则有合水以界之郭氏云地有吉气随土而起支有止气随水而比又曰支之所起气随而始支之所发气随而钟此古人论气脉之源流也气随土而起故脉行必有脊气随水而比故送脉必有水气起于支之始故上有分脉钟于支之终故下有合有合无分则其来不真为其内无生气之可接也有分无合则其止不明为外无堂气之可受也有分有合则有来有止有出有没则龙穴融结的定无疑然后为全气之地也然有大分合小分合真地融结则有三分三合穴前后一分合起主龙虎所交二分合祖龙至山水大会三分合也小合则为小明堂大合则为大明堂合于龙虎内则为内明堂合于龙虎外则为外明堂各不相乱如此是又不可不知也</p>
+<p>浮沉论</p>
+<p>其次又当别浮沉浮沉者言乎其表里也夫脉有隂阳故有浮沉隂脉常见乎表所谓浮也阳脉常收乎里所谓沉也大抵地理家察脉与医家察脉无异善医者察脉之隂阳而用药善地理者察脉之浮沉而立穴其理一也夫三隂从天生以其隂根于阳也故隂脉必上小而下大其出口也必尖三阳从地出以其阳根于隂也故阳脉必上大而下小其出口也必圆后之观脉者不必问其何如但口尖者皆隂□其脉浮于表口圆者皆阳□其脉沉于里此一定不易之法若又推而广之则凸者脉浮凹者脉沉微细者脉浮粗重者脉沉众髙一低者脉浮众低一髙者脉沉以此相乗除则隂阳之理得矣</p>
+<h3 id="a-11">浅深篇</h3>
+<p>其次又当定浅深浅深者言乎其凖的也夫浅深得乗风水自成故卜地者必以浅深为凖的宜浅而深则气从上过宜深而浅则气从下过虽得吉地而效不应者为此故也大概先观来脉之隂阳次防四山之从佐且如脉入首强作穴凹出口圆此皆脉浮而穴阳宜浅来脉入首弱作穴凸出口尖此皆脉沉而穴隂宜深故曰浅深得乗风水自成深浅之法多端至理莫过于是也切要辨认入首隂阳虾须界合明白若当深而浅当浅而深差于咫尺之间反吉为凶矣经曰地吉葬凶与弃尸同正此义也世俗装卦例论九星白法以定寸尺者大谬也</p>
+<h3 id="a-12">饶减篇</h3>
+<p>其次又当正饶减饶减者言乎其消长也夫龙虎左右各有饶减然饶减龙虎者何哉此消长隂阳之义也饶减之法大槩以先到为主龙山先到则减龙而饶虎其穴必居左虎山先到则减虎而饶龙其穴必居右葢山水闗鎻必须交固然后气全穴左则取左山为闗须右边水过宫鎻断所谓隂鎻阳闗也穴右则取右山为闗须左边水过宫鎻断所谓阳鎻隂闗也惟有朝山朝水则顺闗顺鎻不妨若横水过宫则逆闗逆鎻方善断不可改易也毫厘差谬祸福大逺可不审哉</p>
+<h3 id="a-13">趋避篇</h3>
+<p>其次又当详趋避趋避者言乎其决择也夫天下之道二吉凶善恶常相半不能皆吉也而必有凶不能皆善也而必有恶故人之所遭有不齐也既所遭之不齐则必有以处趋吉避凶去恶从善是也地理亦然夫山川之所钟不能皆全纯粹之气不能无所驳杂既不能无所驳杂则妍媸丑好纷然前陈亦其宜耳然而山川之变态不一咫尺之移转顿殊或低视而丑或髙视而好或左视而妍或右视而媸或秀气聚下而髙则否或情意偏右而左则亏</p>
+<h3 id="a-14">裁成篇</h3>
+<p>其次又当知裁成裁成者言乎其人事也夫人不天不因天不人不成自有宇宙即有山川数不加多用不加少必天生自然而后定则天地之造化亦有限矣是故山川之融结在天而山水之裁成在人或过焉吾则裁其过或不及焉吾则益其不及使适于中截长补短损髙益下莫不有当然之理其始也不过目力之巧工力之具其终也夺神功改天命而人与天无间矣故善者尽其当然而不害其为自然不善者泥乎自然卒不知其所当然所以道不虚行存乎其人也</p>
+<h3 id="a-15">感应篇</h3>
+<p>其次又当原感应感应者言乎其天道也夫天道不言而响应福善祸淫皆是物也谚云隂地好不如心地好此善言感应之理也是故求地者必以积徳为本若其徳果厚天必以吉地应之是所以福其子孙者心也而地之吉亦将以符之也其恶果盈天必以凶地应之是所以祸其子孙者亦本于心也而地之凶亦将以符之也葢心者气之主气者徳之符天未尝有心于人而人之一心一气感应自相符合耳郭氏云吉凶感应鬼神及人人于先骸固不可不择其所而安厝之然不修其本惟末是图则不累祖宗者寡矣况欲有以福其子孙哉地理之微吾既发明之故述此于篇末以明天道之不可诬人心之所当谨噫观是书者其知所戒哉</p>
+<p>发微论</p></section><section class="ver" data-v="kr" hidden><p class="src">Nguồn: Kanseki Repository, bản Tứ khố toàn thư Văn Uyên Các, KR3g0027 · <a href="https://github.com/kanripo/KR3g0027/blob/master/KR3g0027_001.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><details class="tiyao"><summary>Đề yếu của Tứ khố toàn thư (提要)</summary><p class="chu">發微論 · 術數類三<span class="nt">相宅相墓之屬</span></p>
+<h3 id="k0-1">提要</h3>
+<h3 id="k0-2"><span class="nt">臣</span>等謹按發微論一卷宋蔡元定撰元定字</h3>
+<h3 id="k0-3">季通建陽人遊於朱子之門慶元中偽學禁</h3>
+<h3 id="k0-4">起坐黨籍竄道州卒於謫所後韓侂胄敗追</h3>
+<h3 id="k0-5">贈廸功郎賜諡文節事蹟具宋史儒林𫝊元</h3>
+<h3 id="k0-6">定之學旁渉術數而尤究心於地理是篇即</h3>
+<h3 id="k0-7">其相地之書大㫖主於地道一剛一柔以明</h3>
+<h3 id="k0-8">動静觀聚散審向背觀雌雄辨強弱分順逆</h3>
+<h3 id="k0-9">識生死察微著究分合别浮沉定淺深正饒</h3>
+<h3 id="k0-10">減詳趨避知裁成凡十有四例逓為推闡而</h3>
+<h3 id="k0-11">以原感應一篇明福善禍淫之理終焉葢術</h3>
+<h3 id="k0-12">家惟論其數元定則推究以儒理故其説能</h3>
+<h3 id="k0-13">不悖於道如云水本動欲其静山本静欲其</h3>
+<h3 id="k0-14">動聚散言乎其大勢向背言乎其性情知山</h3>
+<h3 id="k0-15">川之大勢黙定於數里之外而後能推順逆</h3>
+<h3 id="k0-16">於咫尺微茫之間善觀者以有形察無形不</h3>
+<h3 id="k0-17">善觀者以無形蔽有形皆能抉摘精奥非方</h3>
+<h3 id="k0-18">技之士支離誕漫之比也地理大全亦載此</h3>
+<h3 id="k0-19">書題曰蔡牧堂撰考元定父發自號牧堂老</h3>
+<h3 id="k0-20">人則其書當出自發手或後人誤属之元定</h3>
+<h3 id="k0-21">亦未可知然勘核諸本題元定者為多今故</h3>
+<h3 id="k0-22">以元定之名著於録焉乾隆四十六年十月</h3>
+<h3 id="k0-23">恭校上</h3>
+<h3 id="k0-24">總纂官<span class="nt">臣</span>紀昀<span class="nt">臣</span>陸錫熊<span class="nt">臣</span>孫士毅</h3>
+<h3 id="k0-25">總　校　官　<span class="nt">臣</span>　陸　費　墀</h3></details>
+<p class="chu">發微論 · 宋　蔡元定　撰</p>
+<h3 id="k1-1">剛柔篇</h3>
+<p class="kinh">易曰立天之道曰隂與陽邵氏曰立地之道剛柔盡之矣故地理之要莫尚於剛柔剛柔者言乎其體質也天地之初固若漾沙之勢未有山川之可言也既而風氣相摩水土相盪則剛者屹而獨存柔者淘而漸去於是乎山川形焉山體剛而用柔故髙聳而凝定水體柔而用剛故卑下而流行此又剛中有柔柔中有剛也邵氏以水為太柔火為太剛土為少柔石為少剛所謂地之四象也水則人身之血故為太柔火則人身之氣故為太剛土則人身之肉故為少柔石則人身之骨故為少剛合水火土石而為地猶合血氣骨肉而為人近取諸身逺取諸物無二理也若細推之凡涸燥者皆剛夷坦者皆柔然涸燥之中有夷坦夷坦之中有涸燥則是剛中有柔柔中有剛也凡强急者皆剛緩弱者皆柔然强急之中有緩弱緩弱之中有强急則是柔中有剛剛中有柔也自此以往儘推無窮知者觀之思過半矣</p>
+<h3 id="k1-2">動静篇</h3>
+<p class="kinh">其次莫若明動静動静者言乎其變通也夫槩天下之理欲向動中求静静中求動不欲静愈静動愈動古語云水本動欲其静山本静欲其動此逹理之言也故山以静為常是謂無動動則成龍矣水以動為常是為無静静則結地矣故成龍之山必踴躍翔舞結地之水必灣環悠揚若其偃硬側勒衝激牽射則動不離動静不離静山水之不融結者也然一動一静互相循環山亦有動極而静水亦有静極而動不可執一而論又在人融化之為妙也</p>
+<h3 id="k1-3">聚散篇</h3>
+<p class="kinh">其次莫若觀聚散聚散者言乎其大勢也歴觀古人之葬大抵穴多竒怪非好怪也良由得山水之正則怪穴所為常也今人於大聚之中或乃拘于形穴而不葬矣然有大勢之聚散有穴中之聚散大勢之聚散見乎逺穴中之聚散見乎近是二者有相須之道焉</p>
+<h3 id="k1-4">向背篇</h3>
+<p class="kinh">其次莫若審向背向背者言乎其情性也夫地理與人事不逺人之情性不一而向背之道可見其向我者必有周旋相與之意其背我者必有厭棄不顧之狀雖或暫焉矯飾而真態自然不可揜也故觀地者必觀其情之向背向者不難見凡相對如君臣相待如賔主相親相愛如兄弟骨肉此皆向之情也背者亦不難見凡相視如讐敵相抛如路人相忌如嫉寃逆寇此皆背之情也觀形貌者得其偽觀情性者得其真向背之理明而吉凶禍福之機灼然故嘗謂地理之要不過山水向背而已矣</p>
+<h3 id="k1-5">雌雄篇</h3>
+<p class="kinh">其次又當㸔雌雄雌雄者言乎其配合也夫孤隂不生獨陽不成天下之物莫不要相配對地理家以雌雄言之大槩不過相對待之理何以言之山屬隂水屬陽故山水相對有雌雄而山之與水各有雌雄陽龍取隂穴隂龍取陽穴此龍穴相對有雌雄陽山取隂為對隂山取陽為對此主客相對有雌雄也其地融結則雌雄必合龍穴砂水左右主客必相登對若單雌單雄不相登對雖或結地必非真造化也經曰雌雄相喜天地交通又曰雌雄不顧不勞㸔古人多以此為要妙然亦天地自然之理也</p>
+<h3 id="k1-6">强弱篇</h3>
+<p class="kinh">其次又當辯强弱强弱者言乎其禀氣也夫天下之理中而已矣太剛則折故須濟之以柔太柔則弱故須濟之以剛剛柔相濟中道得矣論地理者必須察其禀氣禀偏於柔故其性緩禀偏於剛故其性急禀剛性急此宜穴於緩處若復穴於强急之處則必有絶宗之禍禀柔性緩此宜穴於急處若復穴於弱緩之處則必有冷退之患强來强下則傷龍弱來弱下則脱脉故立穴之法大概欲得酌中恰好底道理不得倚於一偏纔偏便生出病來然非權衡有定則亦未易語也</p>
+<h3 id="k1-7">順逆篇</h3>
+<p class="kinh">其次又當分順逆順逆者言乎其去來也其來者何水之所發山之所起是也其去者何水之所趨山之所止是也知來去而知順逆者有矣不知來去而知順逆者未之有也夫順逆二路如盲如聾自非灼然有見鮮不以逆為順以順為逆者矣要知順山順水者順也所謂來處來者是也逆山逆水者逆也所謂去處去者是也立穴之法要順中取逆逆中取順此一定之理不可改易若又推而廣之則脉有順逆龍有順逆順龍之穴結必逆逆龍之穴結必順此亦山川自然之勢也大抵論逆順者要知山川之大勢黙定于數里之外而後能推順逆於咫尺微茫之間否則黒白混淆以逆為順以順為逆者多矣</p>
+<h3 id="k1-8">生死篇</h3>
+<p class="kinh">其次又當識生死生死者言乎其取舍也夫千里來龍不過一席之地倘非以生死别之則何所决擇哉生死之説非一端大槩有氣者為生無氣者為死脉活動者為生粗硬者為死龍勢推左則左為生右為死龍勢推右則右為生左為死又有瘦中取肉則瘦處死而肉處生飽中取饑則饑處生而飽處死如此之類在人細推之生則在所取死則在所舍取舍明而後穴法定穴法定而後禍福應若生死難辨取舍何當則非逹造化矣</p>
+<h3 id="k1-9">微著篇</h3>
+<p class="kinh">其次又當察微著微著者言乎其氣脉也夫氣無形者也屬乎陽脉有形者也屬乎隂陽清隂濁故氣微而脉著然氣不自成必依脉而立脉不自為必因氣而成葢有脉而無氣者有矣未有無脉而有氣者也經曰氣乗風散脉遇水止無脉無氣者水害之也有脉無氣者風乗之也善觀氣脉者以有形察無形不善觀者以無形蔽有形葢無形只在有形之内但知者所見實故於粗淺而得精微愚者所見昏故於荒忽茫昧而不曉豈知四水交流則有脉八風不動則有氣此有目者所共見有心者所共知而術之至要初不外是也</p>
+<h3 id="k1-10">分合篇</h3>
+<p class="kinh">其次又當究分合分合者言乎其出没也夫脉之為脉非徒然而生頓然而有其出也必有自然之來則有分水以導之其没也必有所止則有合水以界之郭氏云地有吉氣隨土而起支有止氣隨水而比又曰支之所起氣隨而始支之所發氣隨而鍾此古人論氣脉之源流也氣隨土而起故脉行必有脊氣隨水而比故送脉必有水氣起于支之始故上有分脉鍾于支之終故下有合有合無分則其來不真為其内無生氣之可接也有分無合則其止不明為外無堂氣之可受也有分有合則有來有止有出有沒則龍穴融結的定無疑然後為全氣之地也然有大分合小分合真地融結則有三分三合穴前後一分合起主龍虎所交二分合祖龍至山水大會三分合也小合則為小明堂大合則為大明堂合於龍虎内則為内明堂合於龍虎外則為外明堂各不相亂如此是又不可不知也</p>
+<h3 id="k1-11">浮沉論</h3>
+<p class="kinh">其次又當别浮沉浮沉者言乎其表裏也夫脉有隂陽故有浮沉隂脉常見乎表所謂浮也陽脉常收乎裏所謂沉也大抵地理家察脉與醫家察脉無異善醫者察脉之隂陽而用藥善地理者察脉之浮沉而立穴其理一也夫三隂從天生以其隂根于陽也故隂脉必上小而下大其出口也必尖三陽從地出以其陽根於隂也故陽脉必上大而下小其出口也必圓後之觀脉者不必問其何如但口尖者皆隂□其脉浮於表口圓者皆陽□其脉沉于裏此一定不易之法若又推而廣之則凸者脉浮凹者脉沉微細者脉浮粗重者脉沉衆髙一低者脉浮衆低一髙者脉沉以此相乗除則隂陽之理得矣</p>
+<h3 id="k1-12">淺深篇</h3>
+<p class="kinh">其次又當定淺深淺深者言乎其凖的也夫淺深得乗風水自成故卜地者必以淺深為凖的宜淺而深則氣從上過宜深而淺則氣從下過雖得吉地而效不應者為此故也大概先觀來脉之隂陽次㸔四山之從佐且如脉入首强作穴凹出口圓此皆脉浮而穴陽宜淺來脉入首弱作穴凸出口尖此皆脉沉而穴隂宜深故曰淺深得乗風水自成深淺之法多端至理莫過於是也切要辨認入首隂陽蝦鬚界合明白若當深而淺當淺而深差於咫尺之間反吉為凶矣經曰地吉葬凶與棄屍同正此義也世俗裝卦例論九星白法以定寸尺者大謬也</p>
+<h3 id="k1-13">饒減篇</h3>
+<p class="kinh">其次又當正饒減饒減者言乎其消長也夫龍虎左右各有饒減然饒減龍虎者何哉此消長隂陽之義也饒減之法大槩以先到為主龍山先到則減龍而饒虎其穴必居左虎山先到則減虎而饒龍其穴必居右葢山水闗鎻必須交固然後氣全穴左則取左山為闗須右邊水過宫鎻斷所謂隂鎻陽闗也穴右則取右山為闗須左邊水過宮鎻斷所謂陽鎻隂闗也惟有朝山朝水則順闗順鎻不妨若横水過宫則逆闗逆鎻方善斷不可改易也毫釐差謬禍福大逺可不審哉</p>
+<h3 id="k1-14">趨避篇</h3>
+<p class="kinh">其次又當詳趨避趨避者言乎其决擇也夫天下之道二吉凶善惡常相半不能皆吉也而必有凶不能皆善也而必有惡故人之所遭有不齊也既所遭之不齊則必有以處趨吉避凶去惡從善是也地理亦然夫山川之所鍾不能皆全純粹之氣不能無所駁雜既不能無所駁雜則妍媸醜好紛然前陳亦其宜耳然而山川之變態不一咫尺之移轉頓殊或低視而醜或髙視而好或左視而妍或右視而媸或秀氣聚下而髙則否或情意偏右而左則虧</p>
+<h3 id="k1-15">裁成篇</h3>
+<p class="kinh">其次又當知裁成裁成者言乎其人事也夫人不天不因天不人不成自有宇宙即有山川數不加多用不加少必天生自然而後定則天地之造化亦有限矣是故山川之融結在天而山水之裁成在人或過焉吾則裁其過或不及焉吾則益其不及使適於中截長補短損髙益下莫不有當然之理其始也不過目力之巧工力之具其終也奪神功改天命而人與天無間矣故善者盡其當然而不害其為自然不善者泥乎自然卒不知其所當然所以道不虚行存乎其人也</p>
+<h3 id="k1-16">感應篇</h3>
+<p class="kinh">其次又當原感應感應者言乎其天道也夫天道不言而響應福善禍淫皆是物也諺云隂地好不如心地好此善言感應之理也是故求地者必以積徳為本若其徳果厚天必以吉地應之是所以福其子孫者心也而地之吉亦將以符之也其惡果盈天必以凶地應之是所以禍其子孫者亦本於心也而地之凶亦將以符之也葢心者氣之主氣者徳之符天未嘗有心於人而人之一心一氣感應自相符合耳郭氏云吉凶感應鬼神及人人於先骸固不可不擇其所而安厝之然不修其本惟末是圖則不累祖宗者寡矣况欲有以福其子孫哉地理之微吾既發明之故述此於篇末以明天道之不可誣人心之所當謹噫觀是書者其知所戒哉</p>
+<p class="chu">發微論</p></section>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var SLUG = 'phat-vi-luan', KEY = 'ktt-fs-books-v1';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  st.read = st.read || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var box = document.getElementById('btext');
+  // cỡ chữ
+  function setSize(v){ v = Math.max(0.9, Math.min(2, v)); st.size = v; box.style.setProperty('--bfs', v + 'rem'); save(); }
+  setSize(st.size || 1.2);
+  document.getElementById('fsm').onclick = function(){ setSize((st.size || 1.2) - 0.1); };
+  document.getElementById('fbg').onclick = function(){ setSize((st.size || 1.2) + 0.1); };
+  // đã đọc
+  var rb = document.getElementById('readbox'); rb.checked = !!st.read[SLUG];
+  rb.onchange = function(){ st.read[SLUG] = rb.checked ? 1 : 0; save(); };
+  // chọn bản
+  var cur = 'dz';
+  function hasChu(){ return !!document.querySelector('.ver[data-v="' + cur + '"] p.chu'); }
+  var chuBtn = document.getElementById('chu');
+  function syncChu(){ chuBtn.hidden = !hasChu(); }
+  chuBtn.onclick = function(){ var on = box.classList.toggle('nochu'); chuBtn.setAttribute('aria-pressed', String(on)); chuBtn.textContent = on ? 'Hiện lời chú' : 'Ẩn lời chú'; };
+  document.querySelectorAll('.vtabs button').forEach(function(b){
+    b.onclick = function(){
+      cur = b.dataset.v;
+      document.querySelectorAll('.vtabs button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
+      document.querySelectorAll('.ver').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      document.querySelectorAll('.btoc').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      syncChu(); if (q.value.trim()) run();
+    };
+  });
+  syncChu();
+  // tìm trong sách
+  var q = document.getElementById('bq'), cnt = document.getElementById('bcnt'), hits = [], ci = -1;
+  function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  function fold(txt){ var s = '', map = []; for (var i = 0; i < txt.length; i++) { var c = norm(txt[i]); for (var j = 0; j < c.length; j++) { s += c[j]; map.push(i); } } map.push(txt.length); return { s: s, map: map }; }
+  function clear(){ box.querySelectorAll('mark.hit').forEach(function(m){ var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); hits = []; ci = -1; }
+  function run(){
+    clear(); var term = q.value.trim(); if (!term) { cnt.textContent = ''; return; }
+    var nt = norm(term), root = document.querySelector('.ver[data-v="' + cur + '"]');
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      var txt = n.nodeValue, f = fold(txt), idx = f.s.indexOf(nt); if (idx < 0) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      while (idx >= 0) {
+        var a = f.map[idx], b = f.map[idx + nt.length - 1] + 1;
+        frag.appendChild(document.createTextNode(txt.slice(last, a)));
+        var m = document.createElement('mark'); m.className = 'hit'; m.textContent = txt.slice(a, b); frag.appendChild(m); hits.push(m);
+        last = b; idx = f.s.indexOf(nt, idx + nt.length);
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag, n);
+    });
+    cnt.textContent = hits.length ? hits.length + ' chỗ' : 'Không thấy'; if (hits.length) go(0);
+  }
+  function go(i){ if (!hits.length) return; if (ci >= 0 && hits[ci]) hits[ci].classList.remove('cur'); ci = (i + hits.length) % hits.length; hits[ci].classList.add('cur'); var d = hits[ci].closest('details'); if (d) d.open = true; hits[ci].scrollIntoView({ block: 'center', behavior: 'smooth' }); cnt.textContent = (ci + 1) + '/' + hits.length; }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 300); });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go(ci + (e.shiftKey ? -1 : 1)); } if (e.key === 'Escape') { q.value = ''; run(); } });
+  document.getElementById('bnext').onclick = function(){ go(ci + 1); };
+  document.getElementById('bprev').onclick = function(){ go(ci - 1); };
+  document.addEventListener('keydown', function(e){ if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+  var m = location.search.match(/[?&]q=([^&]+)/); if (m) { q.value = decodeURIComponent(m[1]); run(); }
+})();
+</script>
+</body>
+</html>

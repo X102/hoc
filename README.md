@@ -20,6 +20,7 @@ Hướng học thứ tám, nằm ngoài lộ trình phỏng vấn, để học v
 
 - **11 môn** chia thành Nền tảng, Nâng cao, Nghiên cứu, Thư viện: phạm vi khoa học và hai trường phái; kinh điển Trung Quốc (Táng thư, Trạch kinh, Hám long kinh…); nghiên cứu học thuật; tâm lý học môi trường; sinh thái, vi khí hậu, GIS – viễn thám; thuyết tai dị; khung giải thích hiện tượng tự nhiên cực đoan; hướng nghiên cứu; nguồn tiếng Việt; thư viện GitHub; kho số khác.
 - **Khoảng 120 tài liệu** có liên kết, kiểm tra truy cập được ngày 29/11/2026.
+- **Tủ sách nguyên văn** ở `hoc/sach/index.html`: 31 cuốn (Táng thư, Trạch kinh, Hám long kinh, Nghi long kinh, Thanh nang, Thiên ngọc kinh, Nhân tử tu tri, Sơn dương chỉ mê, Địa lý biện chính, Ất Tị chiêm…), khoảng 930 000 chữ Hán. Bản giản thể đã chấm câu lấy từ kho 殆知閣; 9 cuốn kèm bản Tứ khố (phồn thể) của Kanripo. Mỗi cuốn có mục lục, ô tìm chữ, chỉnh cỡ chữ, ẩn/hiện lời chú, ô «đã đọc xong».
 - **Bài tổng hợp đầy đủ** ở `hoc/phong-thuy.html`: mục lục, ô tìm trong bài (gõ không dấu cũng được), sơ đồ mô hình «đất tốt», bảng đối chiếu khái niệm phong thủy với cơ chế khoa học, danh sách đọc có ô đánh dấu. Mỗi môn có nút «Đọc phần này trong bài tổng hợp».
 - **24 thẻ ôn tiếng Việt**. Thẻ của hướng này không trộn vào phần ôn phỏng vấn: vào «Ôn phỏng vấn», bấm chip «Phong thủy» để ôn riêng.
 - Hướng này mặc định tắt trong Lộ trình; bật ở trang Lộ trình nếu muốn xếp vào lịch tuần.
@@ -49,6 +50,7 @@ assets/data-extra.js  link video, khoá học đã kiểm chứng
 assets/cards.js       thẻ câu hỏi phỏng vấn
 assets/data-phongthuy.js  chuyên đề Phong thủy: hướng học, môn, tài liệu, thẻ ôn
 hoc/phong-thuy.html   bài tổng hợp chuyên đề Phong thủy
+hoc/sach/             tủ sách nguyên văn (index.html + mỗi cuốn một trang)
 assets/favicon.svg    biểu tượng
 ```
 

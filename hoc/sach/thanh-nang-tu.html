@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青囊序 Thanh nang tự · Tủ sách phong thủy · Kết nối tri thức</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+  (function(){try{var s=JSON.parse(localStorage.getItem('ktt-state-v1')||'{}');if(s.theme&&s.theme!=='auto')document.documentElement.setAttribute('data-theme',s.theme);}catch(e){}})();
+</script>
+<style>
+  .btop{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .btop-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btop a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+  .btop a:hover{color:var(--water)}
+  .btop .sep{color:var(--ink-3)}
+  .bsearch{flex:1;min-width:180px;display:flex;gap:6px;align-items:center}
+  .bsearch input{flex:1;font:inherit;font-size:.95rem;padding:.35em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink)}
+  .bsearch .cnt{font-size:.85rem;color:var(--ink-3)}
+  .bbtn{font:inherit;font-size:.85rem;padding:.3em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink);cursor:pointer}
+  .bbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .bwrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
+  .baside{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.9rem}
+  .baside h2{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+  .btoc{margin:0;padding-left:1.9em}
+  .btoc li{margin:2px 0}
+  .btoc a{color:var(--ink-2);text-decoration:none;font-family:var(--f-cjk)}
+  .btoc a:hover{color:var(--t-fs)}
+  .bhead h1{font:800 2.1rem/1.2 var(--f-serif);margin:0;color:var(--ink)}
+  .bhead h1 .zh{font-family:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU","SimSun",serif;margin-right:.35em}
+  .bhead .meta{color:var(--ink-2);margin:6px 0 4px}
+  .bhead .desc{color:var(--ink-2);margin:0 0 10px}
+  .bhead .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+  .bhead label.read{font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+  .vtabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:6px 0 14px}
+  .vtabs button{font:inherit;font-size:.92rem;padding:.45em .8em;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink-2);cursor:pointer}
+  .vtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--t-fs);font-weight:700}
+  .src{font-size:.85rem;color:var(--ink-3);margin:0 0 14px}
+  .src a{color:var(--water)}
+  .btext{--bfs:1.2rem;font-family:"Noto Serif SC","Noto Serif TC","Songti SC","SimSun","PMingLiU",serif;font-size:var(--bfs);line-height:1.95;color:var(--ink)}
+  .btext p{margin:0 0 .75em;max-width:42em}
+  .btext p.kinh{font-weight:600}
+  .btext p.chu{font-size:.88em;color:var(--ink-2);padding-left:1.6em;border-left:2px solid var(--rule-2);margin-left:.3em}
+  .btext.nochu p.chu{display:none}
+  .btext h3{font:700 1.1em/1.4 inherit;font-family:inherit;color:var(--t-fs);margin:1.4em 0 .5em;scroll-margin-top:70px}
+  .btext .nt{font-size:.72em;color:var(--ink-3);margin:0 .15em}
+  .btext details.tiyao{border:1px solid var(--rule);border-radius:var(--radius-m);padding:8px 14px;margin:0 0 18px;font-size:.9em;background:var(--paper-3)}
+  .btext details.tiyao summary{cursor:pointer;font-family:var(--f-sans);font-size:.9rem;color:var(--ink-2)}
+  .vibox{border:1px solid var(--rule);border-left:4px solid var(--t-fs);border-radius:var(--radius-m);background:var(--paper-3);padding:10px 14px;margin:8px 0 12px;font-size:.93rem}
+  .vibox h2{font:700 1rem/1.3 var(--f-sans);margin:0 0 4px;color:var(--ink)}
+  .vibox .vist{margin:0 0 6px;color:var(--ink-2)}
+  .vibox ul{margin:0;padding-left:1.1em}
+  .vibox li{margin:5px 0;color:var(--ink-2)}
+  .vibox li a{font-weight:700;color:var(--water)}
+  .vibox .vk{display:inline-block;font-size:.75rem;padding:0 .45em;border-radius:4px;background:var(--paper-2);color:var(--ink-2);margin-right:2px}
+  .vibox .vk-vi,.vibox .vk-vin{background:var(--t-fs);color:#fff}
+  .vibox .vs{color:var(--ink-3);font-size:.85rem}
+  .vibox .vimore{margin:8px 0 0;font-size:.85rem;color:var(--ink-3)}
+  .vibox .vimore a,.vi-none a{color:var(--water)}
+  .vi-none{border-left-color:var(--rule-2);color:var(--ink-2)}
+  .vi-chua{border-left-color:var(--rule-2)}
+  mark.hit{background:#F5D76E;color:#1C2530;border-radius:2px}
+  mark.hit.cur{background:#E8A33D;outline:2px solid #B0611F}
+  @media (max-width:860px){
+    .bwrap{grid-template-columns:1fr;gap:12px}
+    .baside{position:static;max-height:260px;border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3)}
+    .bsearch{order:3;flex:1 1 100%}
+    .bhead h1{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+<header class="btop">
+  <div class="btop-in">
+    <a href="index.html">← Tủ sách</a><span class="sep">·</span>
+    <a href="../phong-thuy.html">Bài tổng hợp</a><span class="sep">·</span>
+    <a href="../../index.html#/track/fs/fs_classics">Trang học</a>
+    <div class="bsearch" role="search">
+      <label class="sr" for="bq">Tìm trong sách</label>
+      <input id="bq" type="search" placeholder="Tìm trong sách: 生氣, 水口, 龍…" autocomplete="off">
+      <span class="cnt" id="bcnt"></span>
+      <button type="button" class="bbtn" id="bprev" aria-label="Kết quả trước">↑</button>
+      <button type="button" class="bbtn" id="bnext" aria-label="Kết quả sau">↓</button>
+    </div>
+  </div>
+</header>
+<div class="bwrap">
+  <nav class="baside" aria-label="Mục lục sách">
+    <h2>Mục lục</h2>
+    <ol class="btoc" data-v="dz"><li><a href="#a-1">提要</a></li></ol><ol class="btoc" data-v="kr" hidden><li><a href="#k1-1">青嚢序</a></li></ol>
+  </nav>
+  <main>
+    <div class="bhead">
+      <h1><span class="zh" lang="zh-Hant">青囊序</span>Thanh nang tự</h1>
+      <p class="meta">Tằng Văn Thiểm (Đường) · Kinh điển Lý khí (la bàn, huyền không) · khoảng 2.020 chữ Hán</p>
+      <p class="desc">Nền tảng phái Lý khí.</p>
+      <p class="vibox vi-none"><b>Bản tiếng Việt:</b> chưa tìm thấy bản dịch đã xuất bản (tra tháng 11/2026). Xem <a href="index.html#tieng-viet">thư viện và sách tiếng Việt khác</a>.</p>
+      <div class="tools">
+        <button type="button" class="bbtn" id="fsm" aria-label="Chữ nhỏ hơn">A−</button>
+        <button type="button" class="bbtn" id="fbg" aria-label="Chữ to hơn">A+</button>
+        <button type="button" class="bbtn" id="chu" aria-pressed="false" hidden>Ẩn lời chú</button>
+        <label class="read"><input type="checkbox" id="readbox"> Đã đọc xong cuốn này</label>
+      </div>
+      <div class="vtabs" role="tablist"><button type="button" role="tab" data-v="dz" aria-selected="true">Bản 殆知閣 (giản thể)</button><button type="button" role="tab" data-v="kr" aria-selected="false">Bản Tứ khố (phồn thể, Kanripo KR3g0022)</button></div>
+    </div>
+    <div class="btext" id="btext" lang="zh">
+      <section class="ver" data-v="dz"><p class="src">Nguồn: Kho 殆知閣 (garychowcmu/daizhigev20), tệp 易藏/术数/青囊序.txt · <a href="https://github.com/garychowcmu/daizhigev20/blob/master/%E6%98%93%E8%97%8F/%E6%9C%AF%E6%95%B0/%E9%9D%92%E5%9B%8A%E5%BA%8F.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><h3 id="a-1">提要</h3>
+<p>青囊序 · 术数类三<span class="nt">相宅相墓之属</span>青囊奥语</p>
+<p><span class="nt">臣</span>等谨案青囊序一卷青囊奥语一卷青囊奥语旧本题唐杨筠松撰其序则题筠松弟子曽文辿所作相传文辿赣水人其父求已先奔江南节制李司空辟行南康军事文辿因得筠松之术后于陈搏是书即其所授师説也案赵希弁读书后志有青囊本防一卷云不记撰人演郭璞相墓经陈氏书録解题有杨公遗诀曜金歌并三十六图象一卷注云杨即筠松也今是书以隂阳顺逆九星化曜辨山水之贵贱吉凶未审与曜金歌为一为二惟郑樵通志艺文略别载有曽氏青囊子歌一巻又曽杨二家青囊经一卷或即是书之原名欤其中多引而不发之语如坤壬乙巨门从头出一节歴来注家罕能详其起例至序内二十四山分顺逆一条则大防以木火金水分属甲丙庚壬乙丁辛癸丑起长生如甲木生于亥库于未乙木生于午库于戌之类因以亥卯未寅午戌巳酉丑申子辰为四局反覆衍之得四十八局阳用左旋隂从右转盖本之説卦阳顺隂逆之例为地学理气家之权舆明人伪造之呉公教子书刘秉忠玉尺经盖即窃其绪余衍为图局逮僧彻莹作直指元真専以三元水口随地可以定向于是谈地学者舍形法而言理气剽窃防俱以是编为口实然不以流派多岐并咎其剏法之始也旧本有注托名刘基李国本复加润色芜蔓殊甚又妄据伪玉尺经窜改原文尤为诞妄今据旧本更正并削去其注以无滋淆惑焉</p>
+<p>天玉经 · 术数类三<span class="nt">相宅相墓之属臣</span>等谨案天玉经内三卷外编一卷旧本题唐杨筠松撰考郑樵通志艺文略陈振孙书録解题载杨曽二家书无天玉经之名相杨氏师弟秘之不行于世至宋呉见诚遇异人始授以此经其子景鸾乃发明其义然则是书亦至宋始出其为筠松所撰与否更在影响之间矣特其流稍逺词防亦颇有义意故言理气者至今宗之其真伪可置勿论也内首言江东一卦江西一卦南北八神一卦术者罕通其説近时潘思榘作天玉近笺许清奇作天玉经注始推绎下文有天母三般卦又有天卦江东掌上寻之语疑所谓江东者即天卦所谓江西者即地卦所谓南北者即父母卦大抵以甲丙庚壬四阳干左旋起长生者为东卦阳数奇故曰天卦曰八神四一以乙丁辛癸四隂干右旋起长生者为西卦隂数耦故曰地卦曰八神四二又以山家之坐向为南北一卦由天地而及人故曰父母卦盖自神其説故为奥之词使人惝恍迷离骤不得其指要方技家之谲智往往如斯不独此书为然也外篇専言四经五行其以子寅辰干丙乙为金午申戌坤壬辛为木卯巳丑庚艮丁为水酉亥未巽甲癸为火又谓之天空卦亦莫能名其所以然旧有天谷散人注未详其名词意尚属明显今并録之以备考证焉乾隆四十六年十月恭校上</p>
+<p>总纂官<span class="nt">臣</span>纪昀<span class="nt">臣</span>陆锡熊<span class="nt">臣</span>孙士毅</p>
+<p>总　校　官　<span class="nt">臣</span>　陆　费　墀</p>
+<p>青囊序 · 唐　曽文辿　撰</p>
+<p>杨公养老看雌雄天下诸书对不同先看金龙动不动次察血脉认来龙龙分两片隂阳取水对三义细认踪江南龙来江北望江西龙去望江东是以圣人卜河洛瀍涧二水交华嵩相其隂阳流水位卜年卜宅世都宫晋世景纯传此术演经立义出元空朱雀发源生旺气一一讲説开愚一生二兮二生三三生万物是元闗山管山兮水管水此是隂阳不待言识得隂阳元妙理知其衰旺生与死不问坐山与来水但逢死气皆无取先天罗经十二支后天再用干与维八干四维辅正位子母公孙同此推二十四山分顺逆共成四十有八局五行即在此中分祖宗却从隂阳出阳从左边团团转隂从右路转相通有人识得隂阳者何从大地不相逢阳山阳向水流阳执定此説甚荒唐隂山隂向水流隂笑杀拘泥都一般若能勘破个中理妙用本来向一体隂阳相见两为难一山一水何足言二十四山双双起少有时师通此义五行分布二十四时师此诀何曽记山上龙神不下水水里龙神不上山用此量山与歩水百里江山一饷间更有净隂净阳法前后八尺不宜杂斜正受来隂阳取气乗生旺方无煞来处起顶须要知三节四节不须拘只要龙神得生旺隂阳却与穴中殊天上星辰似织罗水交三八要相过水发城门须要防却如湖里雁交鹅穴上明堂并朝水文库大小俱得位截定生旺莫教流直射直流家业退射破生方定少亾冲破旺位财狼文若来时男女乱库方来到定为殃生出克出名为退生入克入名为进退水宜流千百歩进水须教庭户迎进退得位出公卿家资巨富旺人丁旺方帯煞来不宜库中蔵煞去亦非更看诸位髙峰起尖秀方圆须得位生方髙耸旺人丁官旺起峰官禄生水中消息少知音却向元空里面寻坐向须明生克化进退水路总非轻四金四木竝八水四火四土少五行大小尽在元空里二十四山有水神十个退神灵如鬼十四进神如鬼灵生入克入为进神生出克出为退神进神宜进家资旺若还退时家不兴退神宜退亦同旺若还进时主官刑沟壑明堂定方隅便从品折自萦纡四尺八寸为一歩折取须交向所宜小神须要入中神中神流入大神位三折更上御街去一举登科名冠世竒贵贪狼并禄马三合聨珠贵无价凶神流短吉神长富贵声名满天下子午卯酉号衙防神坛寺观亦能兴内有旗鎗红门水雷公馆位使人惊水神祸福原非细更须一一查公位乾坤艮防长男兴寅申巳亥长伶仃甲庚丙壬中男发子午卯酉中男杀乙辛丁癸小男强辰戌丑未小男殃富贵贫贱在水神水是山家血脉精山静水动昼夜定水主财禄山人丁乾坤艮防号御街四大尊神在内排生克须慿五行布要识天机元妙处乾坤艮防水长流吉神先入家豪富请騐一家旧日坟十坟埋下九坟贫惟有一坟能发福去水来山尽合情宗庙本是隂阳元得四失六难为全三才六建虽为妙得三失五尽为偏葢因一行扰外国遂把五行颠倒徧以讹传讹竟不明所以祸福为错乱</p>
+<p>青嚢序</p></section><section class="ver" data-v="kr" hidden><p class="src">Nguồn: Kanseki Repository, bản Tứ khố toàn thư Văn Uyên Các, KR3g0022 · <a href="https://github.com/kanripo/KR3g0022/blob/master/KR3g0022_001.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><details class="tiyao"><summary>Đề yếu của Tứ khố toàn thư (提要)</summary><h3 id="k0-1">提要</h3>
+<h3 id="k0-2">青囊序 · 術數類三<span class="nt">相宅相墓之屬</span></h3>
+<h3 id="k0-3">青囊奥語</h3>
+<h3 id="k0-4"><span class="nt">臣</span>等謹案青囊序一卷青囊奥語一卷青囊</h3>
+<h3 id="k0-5">奥語舊本題唐楊筠松撰其序則題筠松弟</h3>
+<h3 id="k0-6">子曽文辿所作相傳文辿贛水人其父求已</h3>
+<h3 id="k0-7">先奔江南節制李司空辟行南康軍事文辿</h3>
+<h3 id="k0-8">因得筠松之術後𫝊於陳搏是書即其所授</h3>
+<h3 id="k0-9">師説也案趙希弁讀書後志有青囊本㫖一</h3>
+<h3 id="k0-10">卷云不記撰人演郭璞相墓經陳氏書録解</h3>
+<h3 id="k0-11">題有楊公遺訣曜金歌并三十六圖象一卷</h3>
+<h3 id="k0-12">注云楊即筠松也今是書以隂陽順逆九星</h3>
+<h3 id="k0-13">化曜辨山水之貴賤吉凶未審與曜金歌為</h3>
+<h3 id="k0-14">一為二惟鄭樵通志藝文略别載有曽氏青</h3>
+<h3 id="k0-15">囊子歌一巻又曽楊二家青囊經一卷或即</h3>
+<h3 id="k0-16">是書之原名歟其中多引而不發之語如坤</h3>
+<h3 id="k0-17">壬乙巨門從頭出一節歴來注家罕能詳其</h3>
+<h3 id="k0-18">起例至序内二十四山分順逆一條則大㫖</h3>
+<h3 id="k0-19">以木火金水分屬甲丙庚壬乙丁辛癸丑起</h3>
+<h3 id="k0-20">長生如甲木生於亥庫於未乙木生於午庫</h3>
+<h3 id="k0-21">於戌之類因以亥卯未寅午戌巳酉丑申子</h3>
+<h3 id="k0-22">辰為四局反覆衍之得四十八局陽用左旋</h3>
+<h3 id="k0-23">隂從右轉蓋本之説卦陽順隂逆之例為地</h3>
+<h3 id="k0-24">學理氣家之權輿明人偽造之呉公教子書</h3>
+<h3 id="k0-25">劉秉忠玉尺經蓋即竊其緒餘衍為圖局逮</h3>
+<h3 id="k0-26">僧徹瑩作直指元真専以三元水口隨地可</h3>
+<h3 id="k0-27">以定向於是談地學者舍形法而言理氣剽</h3>
+<h3 id="k0-28">竊𫝊㑹俱以是編為口實然不以流派多岐</h3>
+<h3 id="k0-29">併咎其剏法之始也舊本有注託名劉基李</h3>
+<h3 id="k0-30">國本復加潤色蕪蔓殊甚又妄據偽玉尺經</h3>
+<h3 id="k0-31">竄改原文尤為誕妄今據舊本更正併削去</h3>
+<h3 id="k0-32">其注以無滋淆惑焉</h3>
+<h3 id="k0-33">天玉經 · 術數類三<span class="nt">相宅相墓之屬</span></h3>
+<h3 id="k0-34"><span class="nt">臣</span>等謹案天玉經内𫝊三卷外編一卷舊本</h3>
+<h3 id="k0-35">題唐楊筠松撰考鄭樵通志藝文略陳振孫</h3>
+<h3 id="k0-36">書録解題載楊曽二家書無天玉經之名相</h3>
+<h3 id="k0-37">𫝊楊氏師弟秘之不行於世至宋呉見誠遇</h3>
+<h3 id="k0-38">異人始授以此經其子景鸞乃發明其義然</h3>
+<h3 id="k0-39">則是書亦至宋始出其為筠松所撰與否更</h3>
+<h3 id="k0-40">在影響之間矣特其流𫝊稍逺詞㫖亦頗有</h3>
+<h3 id="k0-41">義意故言理氣者至今宗之其真偽可置勿</h3>
+<h3 id="k0-42">論也内𫝊首言江東一卦江西一卦南北八</h3>
+<h3 id="k0-43">神一卦術者罕通其説近時潘思榘作天玉</h3>
+<h3 id="k0-44">近箋許清奇作天玉經注始推繹下文有天</h3>
+<h3 id="k0-45">母三般卦又有天卦江東掌上尋之語疑所</h3>
+<h3 id="k0-46">謂江東者即天卦所謂江西者即地卦所謂</h3>
+<h3 id="k0-47">南北者即父母卦大抵以甲丙庚壬四陽干</h3>
+<h3 id="k0-48">左旋起長生者為東卦陽數奇故曰天卦曰</h3>
+<h3 id="k0-49">八神四一以乙丁辛癸四隂干右旋起長生</h3>
+<h3 id="k0-50">者為西卦隂數耦故曰地卦曰八神四二又</h3>
+<h3 id="k0-51">以山家之坐向為南北一卦由天地而及人</h3>
+<h3 id="k0-52">故曰父母卦蓋自神其説故為𨼆奥之詞使</h3>
+<h3 id="k0-53">人惝恍迷離驟不得其指要方技家之譎智</h3>
+<h3 id="k0-54">往往如斯不獨此書為然也外篇専言四經</h3>
+<h3 id="k0-55">五行其以子寅辰乾丙乙為金午申戌坤壬</h3>
+<h3 id="k0-56">辛為木卯巳丑庚艮丁為水酉亥未巽甲癸</h3>
+<h3 id="k0-57">為火又謂之天空卦亦莫能名其所以然舊</h3>
+<h3 id="k0-58">有天谷散人注未詳其名詞意尚屬明顯今</h3>
+<h3 id="k0-59">併録之以備考證焉乾隆四十六年十月恭</h3>
+<h3 id="k0-60">校上</h3>
+<h3 id="k0-61">總纂官<span class="nt">臣</span>紀昀<span class="nt">臣</span>陸錫熊<span class="nt">臣</span>孫士毅</h3>
+<h3 id="k0-62">總　校　官　<span class="nt">臣</span>　陸　費　墀</h3></details>
+<p>山管山兮水管水此是隂陽不待言識得隂陽元妙理知其衰旺生與死不問坐山與來水但逢死氣皆無取先天羅經十二支後天再用干與維八干四維輔正位子母公孫同此推二十四山分順逆共成四十有八局五行即在此中分祖宗却從隂陽出陽從左邊團團轉隂從右路轉相通有人識得隂陽者何從大地不相逢陽山陽向水流陽執定此説甚荒唐隂山隂向水流隂笑殺拘泥都一般若能勘破個中理妙用本來向一體</p>
+<p>隂陽相見兩為難一山一水何足言二十四山雙雙起少有時師通此義五行分布二十四時師此訣何曽記山上龍神不下水水裏龍神不上山用此量山與歩水百里江山一餉間更有淨隂淨陽法前後八尺不宜雜斜正受來隂陽取氣乗生旺方無煞來處起頂須要知三節四節不須拘只要龍神得生旺隂陽却與穴中殊天上星辰似織羅水交三八要相過水發城門須要㑹却如湖裏雁交鵝穴上明堂并朝水文庫大小俱得位</p>
+<p>截定生旺莫教流直射直流家業退射破生方定少亾冲破旺位財狼&amp;KR0008;文若來時男女亂庫方來到定為殃生出剋出名為退生入剋入名為進退水宜流千百歩進水須教庭户迎進退得位出公卿家資巨富旺人丁旺方帯煞來不宜庫中蔵煞去亦非更看諸位髙峰起尖秀方圓須得位生方髙聳旺人丁官旺起峰官禄生水中消息少知音却向元空裏面尋坐向須明生剋化進退水路總非輕四金四木竝八水四火四土少五行</p>
+<p>大小盡在元空裏二十四山有水神十個退神靈如鬼十四進神如鬼靈生入剋入為進神生出剋出為退神進神宜進家資旺若還退時家不興退神宜退亦同旺若還進時主官刑溝壑明堂定方隅便從品折自縈紆四尺八寸為一歩折取須交向所宜小神須要入中神中神流入大神位三折更上御街去一舉登科名冠世竒貴貪狼并禄馬三合聨珠貴無價凶神流短吉神長富貴聲名滿天下子午卯酉號衙㕔神壇寺觀亦能興</p>
+<p>内有旗鎗紅門水雷公館位使人驚水神禍福原非細更須一一查公位乾坤艮㢲長男興寅申巳亥長伶仃甲庚丙壬中男發子午卯酉中男殺乙辛丁癸小男强辰戌丑未小男殃富貴貧賤在水神水是山家血脉精山静水動晝夜定水主財禄山人丁乾坤艮㢲號御街四大尊神在内排生剋須慿五行布要識天機元妙處乾坤艮㢲水長流吉神先入家豪富請騐一家舊日墳十墳埋下九墳貧惟有一墳能發福去水來山盡合情</p>
+<p>宗廟本是隂陽元得四失六難為全三才六建雖為妙得三失五盡為偏葢因一行擾外國遂把五行顛倒徧以訛傳訛竟不明所以禍福為錯亂</p>
+<h3 id="k1-1">青嚢序</h3></section>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var SLUG = 'thanh-nang-tu', KEY = 'ktt-fs-books-v1';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  st.read = st.read || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var box = document.getElementById('btext');
+  // cỡ chữ
+  function setSize(v){ v = Math.max(0.9, Math.min(2, v)); st.size = v; box.style.setProperty('--bfs', v + 'rem'); save(); }
+  setSize(st.size || 1.2);
+  document.getElementById('fsm').onclick = function(){ setSize((st.size || 1.2) - 0.1); };
+  document.getElementById('fbg').onclick = function(){ setSize((st.size || 1.2) + 0.1); };
+  // đã đọc
+  var rb = document.getElementById('readbox'); rb.checked = !!st.read[SLUG];
+  rb.onchange = function(){ st.read[SLUG] = rb.checked ? 1 : 0; save(); };
+  // chọn bản
+  var cur = 'dz';
+  function hasChu(){ return !!document.querySelector('.ver[data-v="' + cur + '"] p.chu'); }
+  var chuBtn = document.getElementById('chu');
+  function syncChu(){ chuBtn.hidden = !hasChu(); }
+  chuBtn.onclick = function(){ var on = box.classList.toggle('nochu'); chuBtn.setAttribute('aria-pressed', String(on)); chuBtn.textContent = on ? 'Hiện lời chú' : 'Ẩn lời chú'; };
+  document.querySelectorAll('.vtabs button').forEach(function(b){
+    b.onclick = function(){
+      cur = b.dataset.v;
+      document.querySelectorAll('.vtabs button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
+      document.querySelectorAll('.ver').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      document.querySelectorAll('.btoc').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      syncChu(); if (q.value.trim()) run();
+    };
+  });
+  syncChu();
+  // tìm trong sách
+  var q = document.getElementById('bq'), cnt = document.getElementById('bcnt'), hits = [], ci = -1;
+  function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  function fold(txt){ var s = '', map = []; for (var i = 0; i < txt.length; i++) { var c = norm(txt[i]); for (var j = 0; j < c.length; j++) { s += c[j]; map.push(i); } } map.push(txt.length); return { s: s, map: map }; }
+  function clear(){ box.querySelectorAll('mark.hit').forEach(function(m){ var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); hits = []; ci = -1; }
+  function run(){
+    clear(); var term = q.value.trim(); if (!term) { cnt.textContent = ''; return; }
+    var nt = norm(term), root = document.querySelector('.ver[data-v="' + cur + '"]');
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      var txt = n.nodeValue, f = fold(txt), idx = f.s.indexOf(nt); if (idx < 0) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      while (idx >= 0) {
+        var a = f.map[idx], b = f.map[idx + nt.length - 1] + 1;
+        frag.appendChild(document.createTextNode(txt.slice(last, a)));
+        var m = document.createElement('mark'); m.className = 'hit'; m.textContent = txt.slice(a, b); frag.appendChild(m); hits.push(m);
+        last = b; idx = f.s.indexOf(nt, idx + nt.length);
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag, n);
+    });
+    cnt.textContent = hits.length ? hits.length + ' chỗ' : 'Không thấy'; if (hits.length) go(0);
+  }
+  function go(i){ if (!hits.length) return; if (ci >= 0 && hits[ci]) hits[ci].classList.remove('cur'); ci = (i + hits.length) % hits.length; hits[ci].classList.add('cur'); var d = hits[ci].closest('details'); if (d) d.open = true; hits[ci].scrollIntoView({ block: 'center', behavior: 'smooth' }); cnt.textContent = (ci + 1) + '/' + hits.length; }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 300); });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go(ci + (e.shiftKey ? -1 : 1)); } if (e.key === 'Escape') { q.value = ''; run(); } });
+  document.getElementById('bnext').onclick = function(){ go(ci + 1); };
+  document.getElementById('bprev').onclick = function(){ go(ci - 1); };
+  document.addEventListener('keydown', function(e){ if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+  var m = location.search.match(/[?&]q=([^&]+)/); if (m) { q.value = decodeURIComponent(m[1]); run(); }
+})();
+</script>
+</body>
+</html>

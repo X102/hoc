@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二十四山八卦羅經圖 Nhị thập tứ sơn bát quái la kinh đồ · Tủ sách phong thủy · Kết nối tri thức</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+  (function(){try{var s=JSON.parse(localStorage.getItem('ktt-state-v1')||'{}');if(s.theme&&s.theme!=='auto')document.documentElement.setAttribute('data-theme',s.theme);}catch(e){}})();
+</script>
+<style>
+  .btop{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .btop-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btop a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+  .btop a:hover{color:var(--water)}
+  .btop .sep{color:var(--ink-3)}
+  .bsearch{flex:1;min-width:180px;display:flex;gap:6px;align-items:center}
+  .bsearch input{flex:1;font:inherit;font-size:.95rem;padding:.35em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink)}
+  .bsearch .cnt{font-size:.85rem;color:var(--ink-3)}
+  .bbtn{font:inherit;font-size:.85rem;padding:.3em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink);cursor:pointer}
+  .bbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .bwrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
+  .baside{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.9rem}
+  .baside h2{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+  .btoc{margin:0;padding-left:1.9em}
+  .btoc li{margin:2px 0}
+  .btoc a{color:var(--ink-2);text-decoration:none;font-family:var(--f-cjk)}
+  .btoc a:hover{color:var(--t-fs)}
+  .bhead h1{font:800 2.1rem/1.2 var(--f-serif);margin:0;color:var(--ink)}
+  .bhead h1 .zh{font-family:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU","SimSun",serif;margin-right:.35em}
+  .bhead .meta{color:var(--ink-2);margin:6px 0 4px}
+  .bhead .desc{color:var(--ink-2);margin:0 0 10px}
+  .bhead .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+  .bhead label.read{font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+  .vtabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:6px 0 14px}
+  .vtabs button{font:inherit;font-size:.92rem;padding:.45em .8em;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink-2);cursor:pointer}
+  .vtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--t-fs);font-weight:700}
+  .src{font-size:.85rem;color:var(--ink-3);margin:0 0 14px}
+  .src a{color:var(--water)}
+  .btext{--bfs:1.2rem;font-family:"Noto Serif SC","Noto Serif TC","Songti SC","SimSun","PMingLiU",serif;font-size:var(--bfs);line-height:1.95;color:var(--ink)}
+  .btext p{margin:0 0 .75em;max-width:42em}
+  .btext p.kinh{font-weight:600}
+  .btext p.chu{font-size:.88em;color:var(--ink-2);padding-left:1.6em;border-left:2px solid var(--rule-2);margin-left:.3em}
+  .btext.nochu p.chu{display:none}
+  .btext h3{font:700 1.1em/1.4 inherit;font-family:inherit;color:var(--t-fs);margin:1.4em 0 .5em;scroll-margin-top:70px}
+  .btext .nt{font-size:.72em;color:var(--ink-3);margin:0 .15em}
+  .btext details.tiyao{border:1px solid var(--rule);border-radius:var(--radius-m);padding:8px 14px;margin:0 0 18px;font-size:.9em;background:var(--paper-3)}
+  .btext details.tiyao summary{cursor:pointer;font-family:var(--f-sans);font-size:.9rem;color:var(--ink-2)}
+  .vibox{border:1px solid var(--rule);border-left:4px solid var(--t-fs);border-radius:var(--radius-m);background:var(--paper-3);padding:10px 14px;margin:8px 0 12px;font-size:.93rem}
+  .vibox h2{font:700 1rem/1.3 var(--f-sans);margin:0 0 4px;color:var(--ink)}
+  .vibox .vist{margin:0 0 6px;color:var(--ink-2)}
+  .vibox ul{margin:0;padding-left:1.1em}
+  .vibox li{margin:5px 0;color:var(--ink-2)}
+  .vibox li a{font-weight:700;color:var(--water)}
+  .vibox .vk{display:inline-block;font-size:.75rem;padding:0 .45em;border-radius:4px;background:var(--paper-2);color:var(--ink-2);margin-right:2px}
+  .vibox .vk-vi,.vibox .vk-vin{background:var(--t-fs);color:#fff}
+  .vibox .vs{color:var(--ink-3);font-size:.85rem}
+  .vibox .vimore{margin:8px 0 0;font-size:.85rem;color:var(--ink-3)}
+  .vibox .vimore a,.vi-none a{color:var(--water)}
+  .vi-none{border-left-color:var(--rule-2);color:var(--ink-2)}
+  .vi-chua{border-left-color:var(--rule-2)}
+  mark.hit{background:#F5D76E;color:#1C2530;border-radius:2px}
+  mark.hit.cur{background:#E8A33D;outline:2px solid #B0611F}
+  @media (max-width:860px){
+    .bwrap{grid-template-columns:1fr;gap:12px}
+    .baside{position:static;max-height:260px;border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3)}
+    .bsearch{order:3;flex:1 1 100%}
+    .bhead h1{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+<header class="btop">
+  <div class="btop-in">
+    <a href="index.html">← Tủ sách</a><span class="sep">·</span>
+    <a href="../phong-thuy.html">Bài tổng hợp</a><span class="sep">·</span>
+    <a href="../../index.html#/track/fs/fs_classics">Trang học</a>
+    <div class="bsearch" role="search">
+      <label class="sr" for="bq">Tìm trong sách</label>
+      <input id="bq" type="search" placeholder="Tìm trong sách: 生氣, 水口, 龍…" autocomplete="off">
+      <span class="cnt" id="bcnt"></span>
+      <button type="button" class="bbtn" id="bprev" aria-label="Kết quả trước">↑</button>
+      <button type="button" class="bbtn" id="bnext" aria-label="Kết quả sau">↓</button>
+    </div>
+  </div>
+</header>
+<div class="bwrap">
+  <nav class="baside" aria-label="Mục lục sách">
+    <h2>Mục lục</h2>
+    <ol class="btoc" data-v="dz"><li class="muted">Sách không chia mục</li></ol>
+  </nav>
+  <main>
+    <div class="bhead">
+      <h1><span class="zh" lang="zh-Hant">二十四山八卦羅經圖</span>Nhị thập tứ sơn bát quái la kinh đồ</h1>
+      <p class="meta">Chưa rõ tác giả · Kinh điển Lý khí (la bàn, huyền không) · khoảng 1.493 chữ Hán</p>
+      <p class="desc">Lời đoán cho từng sơn hướng trên la bàn.</p>
+      <section class="vibox vi-chua" aria-label="Đọc bằng tiếng Việt"><h2>Đọc bằng tiếng Việt</h2><p class="vist">Chưa tìm thấy bản dịch tiếng Việt đã xuất bản (tra tháng 11/2026); dưới đây là sách tiếng Việt cùng chủ đề có thể dùng thay.</p><ul><li><span class="vk vk-lq">Sách tiếng Việt cùng chủ đề</span> <a href="https://chiaki.vn/la-kinh-thau-giai" target="_blank" rel="noopener">La kinh thấu giải</a><span class="vd"> — Vương Đạo Hanh (Thanh); bản Việt giải thích 36 tầng la kinh. Dùng để tra các tầng, sơn, hướng mà cuốn này nhắc tới.</span> <span class="vs">(Chiaki)</span></li></ul><p class="vimore">Bản in tìm mua ở hiệu sách hoặc mượn thư viện; trang này không dẫn tới các trang chia sẻ bản quét lậu. Xem thêm <a href="index.html#tieng-viet">thư viện và sách tiếng Việt khác</a>.</p></section>
+      <div class="tools">
+        <button type="button" class="bbtn" id="fsm" aria-label="Chữ nhỏ hơn">A−</button>
+        <button type="button" class="bbtn" id="fbg" aria-label="Chữ to hơn">A+</button>
+        <button type="button" class="bbtn" id="chu" aria-pressed="false" hidden>Ẩn lời chú</button>
+        <label class="read"><input type="checkbox" id="readbox"> Đã đọc xong cuốn này</label>
+      </div>
+      
+    </div>
+    <div class="btext" id="btext" lang="zh">
+      <section class="ver" data-v="dz"><p class="src">Nguồn: Kho 殆知閣 (garychowcmu/daizhigev20), tệp 易藏/术数/二十四山八卦罗经图.txt · <a href="https://github.com/garychowcmu/daizhigev20/blob/master/%E6%98%93%E8%97%8F/%E6%9C%AF%E6%95%B0/%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%B1%E5%85%AB%E5%8D%A6%E7%BD%97%E7%BB%8F%E5%9B%BE.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><p>壬山兼子：</p>
+<p>主子孙富贵，房房皆吉，六畜兴旺，人丁昌炽，广进田庄，子孙儿媳，忠孝贤良，名扬四海，永世无穷，高官进职。</p>
+<p>壬山兼亥：</p>
+<p>初代子孙富贵发如雷，二代子孙不出人伦立嗣过继，三代出软疯、跛足，又为贼首定遭凶，日后单丁过代</p>
+<p>子山兼壬：</p>
+<p>子孙初代发如雷，半吉半凶，二代不吉，内外男女淫乱，疯疾破败，妻离卖子，食药吊颈割喉，过后单丁，投河自谥，休日后方二房绝。</p>
+<p>子山兼癸：</p>
+<p>初代子孙人丁兴旺，广进田庄千万万，富贵武权镇边疆，二代房房兴盛，男妇孝顺，贤肖千丁，万口子孙，寿如彭祖。</p>
+<p>癸山兼子：</p>
+<p>初代子孙人丁，发无周全，半凶半吉发如雷，败如灰，日后子孙抽气疯疾吐血，嫖赌浪荡，百件武艺皆凶。</p>
+<p>癸山兼丑：</p>
+<p>初代均平发如雷，富贵齐全，二代家门昌盛，满堂和顺，千丁万口学门著紫衣世官应。</p>
+<p>丑山兼癸：</p>
+<p>初代子孙发如雷，不久年月后，疯疾损丁，妖凶孤寡，大败三代，子孙漂危，路风黄疼、贫穷，若离妻沐浴为贼，首人充军绝嗣。</p>
+<p>丑山兼艮：</p>
+<p>人丁大旺，田庄万顷，富贵室外无疑，满门著紫衣，官世应子孙，受恩女进蝉宫，男作公候守边疆，富贵极品。</p>
+<p>艮山兼丑：</p>
+<p>初代小富贵，半吉半凶，无周全，男女不正，破财损丁，家中沐浴乱纷纷，三代少年寡妇守空房，吐血痨伤受灾殃，疯疾暗哑盲记盲聋陀背一同断。</p>
+<p>艮山兼寅：</p>
+<p>初代富贵齐全，千丁万口淑贤良，家门昌盛足兴隆，儿孙代代受皇封，三公及第永无穷。</p>
+<p>寅山兼艮：</p>
+<p>初代富贵齐，二代英雄之子，长兵权，千丁万口武将郎，代代高增，福寿全全，金玉袍无休，数满门朱衣尽来监。</p>
+<p>寅山兼甲：</p>
+<p>初代富贵，人丁旺，凶多吉少，二代疯疾麻症，虎伤雷打，食药吊颈，淫乱为贼首，孤寒寡宿，日后人丁败弱。</p>
+<p>甲山兼寅：</p>
+<p>初代小富贵不吉，一兴一败，二代命人至贫寒，孤妖损少丁，疯疾跛足黄肿病，雷打妻子又贼首，日后沐浴，百事不吉。</p>
+<p>甲山兼卯：</p>
+<p>人丁大旺，六畜成群，富贵齐全，科甲及弟，男女节孝贤良。</p>
+<p>卯山兼乙：</p>
+<p>初代人丁大旺，六畜兴盛，三代广骏，田业科甲，富贵齐全，武将登举，男女孝顺贤淑良。</p>
+<p>乙山兼卯：</p>
+<p>初代小发，不久长子，人丁兴旺，二代至向兴衰，退财损丁祸未炽，贫穷孤寒，嫖赌淫乱，绝嗣不吉。</p>
+<p>乙山兼辰：</p>
+<p>六畜兴旺，永世富贵齐全，二代广进田庄，男女节孝，满门卷身着朱紫，福禄盈。</p>
+<p>辰山兼乙：</p>
+<p>初代富贵兴旺，二代百子千孙，武将品，三代英雄把朝纲。</p>
+<p>卯山兼甲：</p>
+<p>初代富贵齐全，均平进田庄，子孙忠孝贤良，高官进职。</p>
+<p>辰山兼巽：</p>
+<p>主房均大富贵，六畜兴旺，钱粮万顷，二代富贵极品，千丁万口武将登举，神童出赋，四海名扬，兵部满堂受封。</p>
+<p>巽山兼辰：</p>
+<p>财退损丁，人命官非，离妻卖子逐凶食药，吊颈人丁败。</p>
+<p>巽山兼巳：</p>
+<p>富贵齐全，房房均吉，代代兴隆。</p>
+<p>巳山兼辰：</p>
+<p>后代平平，一兴一败，幸子孙贤良。</p>
+<p>巳山兼巽：</p>
+<p>不出人伦，立嗣过续，男人淫乱，损丁退财，疯疾耳聋，暗哑跛脚陀背。</p>
+<p>丙山兼巳：</p>
+<p>代代兴隆，房房均平，财丁可旺。</p>
+<p>丙山兼午：</p>
+<p>退财损丁，淫乱孤寡，嫖赌食药，吊颈割喉投河又为贼首，疯疾离妻。</p>
+<p>午山兼丙：</p>
+<p>人丁两旺，六畜兴旺，富贵双全房房吉。</p>
+<p>午山兼丁：</p>
+<p>日后孤寡退财损丁，嫖赌，为贼首人，命离妻，官司疾病卖子，内外出怪，后必绝。</p>
+<p>丁山兼午：</p>
+<p>房房均平，日后进横财，人丁极旺，双全贵子，满门忠良。</p>
+<p>丁山兼未：</p>
+<p>初代小富贵，二代半吉半凶，损丁破财官司是非，三代疯疾雷打，内外淫乱，单丁过房，充军投河退败。</p>
+<p>未山兼丁：</p>
+<p>日后立嗣过续，不出人伦，嫖赌浪荡，外死路边，孤寡退败。</p>
+<p>未山兼坤：</p>
+<p>福禄丰盈，忠教廉节，人丁两旺。</p>
+<p>坤山兼未：</p>
+<p>均平，房房广进田庄，千丁万口。</p>
+<p>坤山兼申：</p>
+<p>妻换妾，退财损丁，食药疯疾，痨瘦黄肿病败。嫖赌淫乱，嫂叔同床为贼首。</p>
+<p>申山兼坤：</p>
+<p>房房富贵，代代兴隆，福禄寿全。</p>
+<p>申山兼庚：</p>
+<p>日后子孙忏逆，田业化成灰，男人淫邪，疯疾痨病，投河食药吊颈，人命少亡破败。</p>
+<p>庚山兼申：</p>
+<p>日后主疯疾吐血，小房离乡，淫乱孤寒。</p>
+<p>庚山兼酉：</p>
+<p>房房均平，百日进横财，富贵双全。</p>
+<p>酉山兼庚：</p>
+<p>富贵双全，房房均平，千丁万口福寿长。</p>
+<p>酉山兼辛：</p>
+<p>久后父不父，子不子，男妇淫乱，叔嫂同床，人命官非，食药财家，离妻卖子，孤寒疯疾不绝，单丁亦贫穷。</p>
+<p>辛山兼酉：</p>
+<p>久后富贵不周全，损丁破财，官司人命，食药奇死，家门淫乱，疯疾火症，单丁贫苦。</p>
+<p>辛山兼戌：</p>
+<p>房房均平，富贵双全旺丁，子孙贤良。</p>
+<p>戌山兼辛：</p>
+<p>富贵双全，千丁万口，家门昌盛。</p>
+<p>戌山兼乾：</p>
+<p>日后立嗣，过续少年，寡妇守空房，家门淫乱，疯疾痨伤吐血。</p>
+<p>乾山兼戌：</p>
+<p>不吉昌，年年月月受灾殃败破。</p>
+<p>乾山兼亥：</p>
+<p>代代兴隆，房房富贵双全。</p>
+<p>亥山兼乾：</p>
+<p>大旺财，丁房均吉，世世昌炽进田庄。</p>
+<p>亥山兼壬：</p>
+<p>大吉昌，代代单丁立过房。</p></section>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var SLUG = 'la-kinh-do', KEY = 'ktt-fs-books-v1';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  st.read = st.read || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var box = document.getElementById('btext');
+  // cỡ chữ
+  function setSize(v){ v = Math.max(0.9, Math.min(2, v)); st.size = v; box.style.setProperty('--bfs', v + 'rem'); save(); }
+  setSize(st.size || 1.2);
+  document.getElementById('fsm').onclick = function(){ setSize((st.size || 1.2) - 0.1); };
+  document.getElementById('fbg').onclick = function(){ setSize((st.size || 1.2) + 0.1); };
+  // đã đọc
+  var rb = document.getElementById('readbox'); rb.checked = !!st.read[SLUG];
+  rb.onchange = function(){ st.read[SLUG] = rb.checked ? 1 : 0; save(); };
+  // chọn bản
+  var cur = 'dz';
+  function hasChu(){ return !!document.querySelector('.ver[data-v="' + cur + '"] p.chu'); }
+  var chuBtn = document.getElementById('chu');
+  function syncChu(){ chuBtn.hidden = !hasChu(); }
+  chuBtn.onclick = function(){ var on = box.classList.toggle('nochu'); chuBtn.setAttribute('aria-pressed', String(on)); chuBtn.textContent = on ? 'Hiện lời chú' : 'Ẩn lời chú'; };
+  document.querySelectorAll('.vtabs button').forEach(function(b){
+    b.onclick = function(){
+      cur = b.dataset.v;
+      document.querySelectorAll('.vtabs button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
+      document.querySelectorAll('.ver').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      document.querySelectorAll('.btoc').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      syncChu(); if (q.value.trim()) run();
+    };
+  });
+  syncChu();
+  // tìm trong sách
+  var q = document.getElementById('bq'), cnt = document.getElementById('bcnt'), hits = [], ci = -1;
+  function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  function fold(txt){ var s = '', map = []; for (var i = 0; i < txt.length; i++) { var c = norm(txt[i]); for (var j = 0; j < c.length; j++) { s += c[j]; map.push(i); } } map.push(txt.length); return { s: s, map: map }; }
+  function clear(){ box.querySelectorAll('mark.hit').forEach(function(m){ var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); hits = []; ci = -1; }
+  function run(){
+    clear(); var term = q.value.trim(); if (!term) { cnt.textContent = ''; return; }
+    var nt = norm(term), root = document.querySelector('.ver[data-v="' + cur + '"]');
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      var txt = n.nodeValue, f = fold(txt), idx = f.s.indexOf(nt); if (idx < 0) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      while (idx >= 0) {
+        var a = f.map[idx], b = f.map[idx + nt.length - 1] + 1;
+        frag.appendChild(document.createTextNode(txt.slice(last, a)));
+        var m = document.createElement('mark'); m.className = 'hit'; m.textContent = txt.slice(a, b); frag.appendChild(m); hits.push(m);
+        last = b; idx = f.s.indexOf(nt, idx + nt.length);
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag, n);
+    });
+    cnt.textContent = hits.length ? hits.length + ' chỗ' : 'Không thấy'; if (hits.length) go(0);
+  }
+  function go(i){ if (!hits.length) return; if (ci >= 0 && hits[ci]) hits[ci].classList.remove('cur'); ci = (i + hits.length) % hits.length; hits[ci].classList.add('cur'); var d = hits[ci].closest('details'); if (d) d.open = true; hits[ci].scrollIntoView({ block: 'center', behavior: 'smooth' }); cnt.textContent = (ci + 1) + '/' + hits.length; }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 300); });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go(ci + (e.shiftKey ? -1 : 1)); } if (e.key === 'Escape') { q.value = ''; run(); } });
+  document.getElementById('bnext').onclick = function(){ go(ci + 1); };
+  document.getElementById('bprev').onclick = function(){ go(ci - 1); };
+  document.addEventListener('keydown', function(e){ if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+  var m = location.search.match(/[?&]q=([^&]+)/); if (m) { q.value = decodeURIComponent(m[1]); run(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宅經 Trạch kinh (Hoàng Đế trạch kinh) · Tủ sách phong thủy · Kết nối tri thức</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+  (function(){try{var s=JSON.parse(localStorage.getItem('ktt-state-v1')||'{}');if(s.theme&&s.theme!=='auto')document.documentElement.setAttribute('data-theme',s.theme);}catch(e){}})();
+</script>
+<style>
+  .btop{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .btop-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btop a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+  .btop a:hover{color:var(--water)}
+  .btop .sep{color:var(--ink-3)}
+  .bsearch{flex:1;min-width:180px;display:flex;gap:6px;align-items:center}
+  .bsearch input{flex:1;font:inherit;font-size:.95rem;padding:.35em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink)}
+  .bsearch .cnt{font-size:.85rem;color:var(--ink-3)}
+  .bbtn{font:inherit;font-size:.85rem;padding:.3em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink);cursor:pointer}
+  .bbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .bwrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
+  .baside{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.9rem}
+  .baside h2{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+  .btoc{margin:0;padding-left:1.9em}
+  .btoc li{margin:2px 0}
+  .btoc a{color:var(--ink-2);text-decoration:none;font-family:var(--f-cjk)}
+  .btoc a:hover{color:var(--t-fs)}
+  .bhead h1{font:800 2.1rem/1.2 var(--f-serif);margin:0;color:var(--ink)}
+  .bhead h1 .zh{font-family:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU","SimSun",serif;margin-right:.35em}
+  .bhead .meta{color:var(--ink-2);margin:6px 0 4px}
+  .bhead .desc{color:var(--ink-2);margin:0 0 10px}
+  .bhead .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+  .bhead label.read{font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+  .vtabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:6px 0 14px}
+  .vtabs button{font:inherit;font-size:.92rem;padding:.45em .8em;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink-2);cursor:pointer}
+  .vtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--t-fs);font-weight:700}
+  .src{font-size:.85rem;color:var(--ink-3);margin:0 0 14px}
+  .src a{color:var(--water)}
+  .btext{--bfs:1.2rem;font-family:"Noto Serif SC","Noto Serif TC","Songti SC","SimSun","PMingLiU",serif;font-size:var(--bfs);line-height:1.95;color:var(--ink)}
+  .btext p{margin:0 0 .75em;max-width:42em}
+  .btext p.kinh{font-weight:600}
+  .btext p.chu{font-size:.88em;color:var(--ink-2);padding-left:1.6em;border-left:2px solid var(--rule-2);margin-left:.3em}
+  .btext.nochu p.chu{display:none}
+  .btext h3{font:700 1.1em/1.4 inherit;font-family:inherit;color:var(--t-fs);margin:1.4em 0 .5em;scroll-margin-top:70px}
+  .btext .nt{font-size:.72em;color:var(--ink-3);margin:0 .15em}
+  .btext details.tiyao{border:1px solid var(--rule);border-radius:var(--radius-m);padding:8px 14px;margin:0 0 18px;font-size:.9em;background:var(--paper-3)}
+  .btext details.tiyao summary{cursor:pointer;font-family:var(--f-sans);font-size:.9rem;color:var(--ink-2)}
+  .vibox{border:1px solid var(--rule);border-left:4px solid var(--t-fs);border-radius:var(--radius-m);background:var(--paper-3);padding:10px 14px;margin:8px 0 12px;font-size:.93rem}
+  .vibox h2{font:700 1rem/1.3 var(--f-sans);margin:0 0 4px;color:var(--ink)}
+  .vibox .vist{margin:0 0 6px;color:var(--ink-2)}
+  .vibox ul{margin:0;padding-left:1.1em}
+  .vibox li{margin:5px 0;color:var(--ink-2)}
+  .vibox li a{font-weight:700;color:var(--water)}
+  .vibox .vk{display:inline-block;font-size:.75rem;padding:0 .45em;border-radius:4px;background:var(--paper-2);color:var(--ink-2);margin-right:2px}
+  .vibox .vk-vi,.vibox .vk-vin{background:var(--t-fs);color:#fff}
+  .vibox .vs{color:var(--ink-3);font-size:.85rem}
+  .vibox .vimore{margin:8px 0 0;font-size:.85rem;color:var(--ink-3)}
+  .vibox .vimore a,.vi-none a{color:var(--water)}
+  .vi-none{border-left-color:var(--rule-2);color:var(--ink-2)}
+  .vi-chua{border-left-color:var(--rule-2)}
+  mark.hit{background:#F5D76E;color:#1C2530;border-radius:2px}
+  mark.hit.cur{background:#E8A33D;outline:2px solid #B0611F}
+  @media (max-width:860px){
+    .bwrap{grid-template-columns:1fr;gap:12px}
+    .baside{position:static;max-height:260px;border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3)}
+    .bsearch{order:3;flex:1 1 100%}
+    .bhead h1{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+<header class="btop">
+  <div class="btop-in">
+    <a href="index.html">← Tủ sách</a><span class="sep">·</span>
+    <a href="../phong-thuy.html">Bài tổng hợp</a><span class="sep">·</span>
+    <a href="../../index.html#/track/fs/fs_classics">Trang học</a>
+    <div class="bsearch" role="search">
+      <label class="sr" for="bq">Tìm trong sách</label>
+      <input id="bq" type="search" placeholder="Tìm trong sách: 生氣, 水口, 龍…" autocomplete="off">
+      <span class="cnt" id="bcnt"></span>
+      <button type="button" class="bbtn" id="bprev" aria-label="Kết quả trước">↑</button>
+      <button type="button" class="bbtn" id="bnext" aria-label="Kết quả sau">↓</button>
+    </div>
+  </div>
+</header>
+<div class="bwrap">
+  <nav class="baside" aria-label="Mục lục sách">
+    <h2>Mục lục</h2>
+    <ol class="btoc" data-v="dz"><li><a href="#a-1">宅经</a></li>
+<li><a href="#a-2">四库全书提要</a></li>
+<li><a href="#a-3">总校官臣陆费墀</a></li>
+<li><a href="#a-4">卷 上</a></li>
+<li><a href="#a-5">凡修宅次第法</a></li>
+<li><a href="#a-6">卷 下</a></li></ol><ol class="btoc" data-v="kr" hidden>
+<li><a href="#k1-1">宅經卷上</a></li>
+<li><a href="#k2-1">宅經卷下</a></li></ol>
+  </nav>
+  <main>
+    <div class="bhead">
+      <h1><span class="zh" lang="zh-Hant">宅經</span>Trạch kinh (Hoàng Đế trạch kinh)</h1>
+      <p class="meta">Truyền Hoàng Đế · Dương trạch (phong thủy nhà ở) · khoảng 5.444 chữ Hán</p>
+      <p class="desc">Âm trạch, dương trạch; phong thủy nhà ở.</p>
+      <section class="vibox vi-chua" aria-label="Đọc bằng tiếng Việt"><h2>Đọc bằng tiếng Việt</h2><p class="vist">Chưa tìm thấy bản dịch tiếng Việt đã xuất bản (tra tháng 11/2026); dưới đây là sách tiếng Việt cùng chủ đề có thể dùng thay.</p><ul><li><span class="vk vk-lq">Sách tiếng Việt cùng chủ đề</span> <a href="https://catalogue.bnf.fr/ark:/12148/cb451171444" target="_blank" rel="noopener">Bát trạch minh kính – bộ kinh điển đầy đủ nhất về phong thủy dương trạch</a><span class="vd"> — Dương Quân Tùng (truyền); NXB Hồng Đức, Hà Nội, 2012. Không phải bản dịch Trạch kinh, nhưng là kinh dương trạch có bản Việt dễ tìm nhất.</span> <span class="vs">(Thư viện Quốc gia Pháp (BnF))</span></li></ul><p class="vimore">Bản in tìm mua ở hiệu sách hoặc mượn thư viện; trang này không dẫn tới các trang chia sẻ bản quét lậu. Xem thêm <a href="index.html#tieng-viet">thư viện và sách tiếng Việt khác</a>.</p></section>
+      <div class="tools">
+        <button type="button" class="bbtn" id="fsm" aria-label="Chữ nhỏ hơn">A−</button>
+        <button type="button" class="bbtn" id="fbg" aria-label="Chữ to hơn">A+</button>
+        <button type="button" class="bbtn" id="chu" aria-pressed="false" hidden>Ẩn lời chú</button>
+        <label class="read"><input type="checkbox" id="readbox"> Đã đọc xong cuốn này</label>
+      </div>
+      <div class="vtabs" role="tablist"><button type="button" role="tab" data-v="dz" aria-selected="true">Bản 殆知閣 (giản thể, có chấm câu)</button><button type="button" role="tab" data-v="kr" aria-selected="false">Bản Tứ khố (phồn thể, Kanripo KR3g0019)</button></div>
+    </div>
+    <div class="btext" id="btext" lang="zh">
+      <section class="ver" data-v="dz"><p class="src">Nguồn: Kho 殆知閣 (garychowcmu/daizhigev20), tệp 易藏/术数/宅经.txt · <a href="https://github.com/garychowcmu/daizhigev20/blob/master/%E6%98%93%E8%97%8F/%E6%9C%AF%E6%95%B0/%E5%AE%85%E7%BB%8F.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><h3 id="a-1">宅经</h3>
+<h3 id="a-2">四库全书提要</h3>
+<p>臣等谨案：《宅经》二卷，旧本题目曰黄帝撰。案：《汉志》形法家有《宫宅地形》二十卷，则相宅之书，较招墓为古。然《隋志》有《宅吉凶论》三卷，《相宅图》八卷，《旧唐志》有《五姓宅经》二卷皆不云出黄帝，是书盖依托也。考书中称《黄帝二宅经》及淮南子、李淳风、吕才等《宅经》二十有九种，则作书之时，本不伪称黄帝，特方技之流欲神菘说，诡题黄帝作耳。其法分二十四路考寻休咎，以八势之位向乾坎艮震及辰为阳，巽离坤兑及戌为阴，阳为亥为首，巳为尾，阴以巳为首，亥为尾，而主于阴阳相得，颇有义理，文辞亦皆雅驯。《宋史?艺文志》五行类有《相宅经》一卷，疑即此书，在术数之中犹最为近古者矣。乾隆四十六年十月恭校上。</p>
+<p>总纂官臣纪昀、臣陆锡熊、臣孙士毅</p>
+<h3 id="a-3">总校官臣陆费墀</h3>
+<h3 id="a-4">卷 上</h3>
+<p>夫宅者，乃是阴阳之枢纽，人伦之轨模，非夫博物明贤而能悟斯道也。就此五种，其最要者，唯有宅法而真秘术。凡人所居，无不在客，虽只大小不等，阴阳有殊，纵然客居一室之中，亦有善恶。大者大训，小者小论，犯者有灾，镇而祸止，犹药病之效也。故宅者人之本。人以宅为家居，若安即家代昌吉，若不安即门族衰微。坟墓川冈，并同兹说。上之军国，次及州郡县邑，下之村坊署栅乃至山居，但人所处，皆其例焉。</p>
+<p>目见耳闻，古制非一。《黄帝二宅经》、《地典宅经》、《三元宅经》、《文王宅经》、《孔子宅经》、《宅锦》、《宅挠》、《宅统》、《宅镜》、《天老宅经》、《刘根宅经》、《玄女宅经》、《司马天师宅经》、《淮南子宅经》、《王微宅经》、《司最宅经》、《刘晋平宅经》、《张子毫宅经》、《八分宅经》、《五兆宅经》、《玄悟宅经》、《六十四卦宅经》、《右盘龙宅经》、《李淳风宅经》、《五姓宅经》、《吕才宅经》、《飞阴乱伏宅经》、《子夏金门宅经》、《刁县宅经》。</p>
+<p>已上诸经，其皆大同小异，亦皆自言秘妙，互推短长，若不遍求，即用之不足。</p>
+<p>近来学者，多攻五姓八宅，黄道白方，便皆违犯．大经，未免灾咎，所以我犯修动，致令造者不居，却毁阴阳而无据效，岂不痛哉！况先贤垂籍，诫勖昭彰，人自冥蒙，日用而不识其象者。日月乾坤，寒暑雌雄，昼夜阴阳等，所以包罗万象，举一千人，运变无形而能化物，大矣哉，阴阳之理也。经之阴者，生化物情之母也；阳者，生化物情之父也。作天地之祖，为孕育之尊，顺之则亨，逆之测否，何异公忠受爵，违命变殃者乎！今采诸秘验，分为二十四路，八分九宫，配女男之位，宅阴阳之界，考寻休咎，并无出前二宅，此宝养生灵之圣法也。</p>
+<p>二十四路者，随宅大小，中院分四面作二十四路，十干十二支乾艮坤巽，共为二十四路是也。乾将三男震坎艮悉属于阳位，[即从西北乾位之震为阳明矣]坤将三女箕离克悉属阴之位。[即从东南巽角顺之戌为阴明矣]是以阳不独王，以阴为得，[阳宅为宜修阴方]阴不独王，以阳为得。[如上说]亦如冬以温暖为德，夏以凉冷为德，男以女为德，女以男为德之义。《易诀》云：阴得阳，如暑得凉，五姓咸和，百事俱昌。所以德位高壮蔼密即吉。重阴重阳则凶。阳宅更招东方北方，阴宅更招西方南方为重也。[是东面为辰南、西面为戌北之位，斜分一条为阴阳之界]</p>
+<p>凡这阳宅，即有阳气抱阴，阴宅即有阴气抑阳。阴阳之宅者，即龙也。阳宅龙头在亥，尾在巳，阴宅龙头在巳，尾在亥。[其状在龙者，阴龙青，阳龙赤，各有命坐，切忌犯也]凡从巽向乾，从午向子，从坤向艮，从酉向卵，从戌向辰移[巳上移转及上官所住，不计远近，悉入阳也]从乾向巽，从子向午，从奶粉向坤，从犯向酉，从辰向戌移，]巳移转及官上悉名入阴]故福德之方，勤依天道貌岸然天德月德，生气到其位，即修，令清洁阔厚，即一家获安，荣华富贵。[天之福德者，宅之财命也，财命既壮，何愁不禁，故须勤修]再入阴入阳，是名无气，三度重入阴阳，谓之无魂，四入谓之无魄。魂 魄既无，即[有破逃散，子孙绝后也。[经云：连犯不止，灭门绝嗣。此之谓也]</p>
+<p>若一阴阳往来，即合天道，自然吉昌之象也。设要重往，即须逐道住四十五日、七十五日，往之无咎，仍宜生气福德之方始吉。更犯五鬼，绝命刑祸者，尤不利。诀云：行不得度，不如复故。斯之谓也。</p>
+<p>又云：其宅乃穷，急翻故宫。宜拆刑祸方，舍却益福德方也。又云：翻宅平墙，可为销殃。[宅之行年不利或口舌疾病等，即宜翻刑祸，添益福德，改移墙壁，即消灾，致其大吉昌也]夫辨宅者，皆取移来方位，不以街北街东为阳，[不妨是阳位作阴宅，居之即吉]街南街西为阴。[不妨作阳宅居之吉]凡移来不勒远近，一里百里千里十步与百步同。又此二宅悠扬造，唯看天道天德月德，生气到即修之不避，将军、太岁、豹尾、黄播、黑方及音姓宜忌，顺阴阳二气为正，此诸神杀及五姓六十甲子皆从二气而生，列在方隅，直一年公事，故不为灾]凡诸刑杀在刑祸方者，设天德月德到，亦须避之，若神杀在宅福德方，即待天德月德生气到其位，便须修之，用功多即善，故不避也。若不明阴阳之气，到其位便须修之，用功多即善，故不避也。若不明气中小数，故不能制其大纲]</p>
+<p>又云：刑祸之方缺复荒，福德之方连接长，吉也。[又云：刑祸方墙舍位宜狭薄，诫之高壮也，福德方及墙舍人家宜连接壮实也]又云：刑祸之方缩复缩，犹恐灾殃枉相逐；福德之方拓复拓，子子孙孙受荣乐。[刑祸之方戒侵拓也，不得太缩，缩即气不足，不足则财禄；福德之方宜侵拓也，亦不得太过，太过即减福会，至微太消，厚福所监也，。凡事足太过，所侵拓之数过于本宅，名曰太过]</p>
+<p>又云：宅有五虚，令人贫耗；五实，令人富贵。宅大人少，一虚；宅门大内小，二虚；墙院不完，三虚；井灶不处，四虚；宅地多屋少庭院广，五虚。宅小人多，一实；宅大门小，二实；墙院完全，三实；宅小六畜多，四实；宅水沟东南流，五实。双云：宅乃渐昌，勿弃宫堂，不衰莫移，故为受殃。舍居就广，未必有欢，计口半造，必得寿考。[宅不宜广]又云：其田虽艮，薅锄乃芳，其它虽善，修移乃昌。</p>
+<p>《宅统》之宅墓，以象荣华之源，得利者所作遂心，失利者妄生反心。墓凶宅吉，子孙官禄，墓吉宅凶，子孙衣食不足，基宅俱吉，子孙荣华，墓俱凶，子孙移乡绝种，先灵谴责，地祸常并，七世亡魂，悲忧受苦，子孙不立，零落他乡，流转如蓬，客死河岸。《青乌子》云：其宅得墓二神，渐护子孙，禄位乃固。得地得墓，龙骇虎步，牧业滋川，财集仓库，子孙忠孝，天神佑助。子夏云：墓有四奇，商角二姓，丙壬乙辛，宫羽微三姓，甲庚丁癸。得地得宫，刺史王公，朱农紫缓，世贵名雄。得地失宫，有始无终，先人受苦，子孙当凶。失地得宫，子孙不穷，虽无基业，衣食过充。失地失宫，绝嗣无踪，行求衣食，客死篙蓬。子夏云：人因宅而立，宅固人得存，人宅相扶，感通天地，故不可独信命也。</p>
+<h3 id="a-5">凡修宅次第法</h3>
+<p>先修刑祸，后修福德即吉；先修福德，后修刑祸即凶。阴宅从巳起功顺转，阳宅从亥起功顺转。刑祸方用一百工，福德方用二百工压之即吉。阳宅多修于外，阴宅多修于内。或者取子午分阴阳之界，误将甚也。此是二气潜通，运回之数不同，八势九宫，分形列象，配男女之位也。[冬至巳夏至亥是阴阳起盛之极处，不同圣人于地面上画八分，列女男之宫。官者，宅也，巽为长女，性阴，乾为天，天为阳明矣]其有长才深智，悯物爱生，敬晓斯门，其利莫测，且大犯即家破逃散，小犯则失爵亡官，其余杂犯，火光口舌，跋蹇偏枯，衰殃疾病等，万般皆有，岂得轻之哉！犯处远而慢，即半年一年二年三年始发，犯处近而紧，即七十五日四十五日或不出月即发。若见此图者，自然悟会，不问愚智，福德自修。灾殃不犯，官荣进达，财食丰盈，六畜获安，又归天寿，金玉之献，未足为珍，利济之徒，莫大于此，可以家藏一本，用诫子孙，秘而宝之，可名《宅镜》。</p>
+<p>又宅书云：拆故营新，爻卜相伏，移南徒北，阴阳父分，是和阴阳者，气也，逐人得变吉凶，化也。随事能兴，故天地j运转无穷。人畜鬼神，变化何准。</p>
+<p>《搜神记》云：精灵鬼魁，皆化为人。或有人自相感变为妖怪，亦如异性之木，接续而生，根苗虽殊，异味相杂，形碍之物。尚随变通，阴肉虚无，岂为党定？是知宅非宅气，由移来以变之。</p>
+<p>又云：宅以形势这身体，以泉水为血脉，以土地为皮肉，以草木为毛发，以舍屋为衣服，以门户为冠带，若得如斯，是事伊雅，乃为上吉。</p>
+<p>《三元经》云：地善即苗茂，宅吉即人荣。又云：人之福者，喻如美貌之人，宅之吉者，如丑陋之子得好衣裳，神彩尤添一半，若命薄宅恶，即如丑人更又衣弊，如何堪也。故人之居宅，大须慎择。</p>
+<p>又云：修来路即无不吉，犯抵路未当安。假如近从东来，入此宅住后更修拓西方，名抵路，却修拓东方，名来路。余方移转及上官往来，不计远近，准此为例。凡人婚嫁，买庄田六畜，致营域上官求和等，悉宜向名福德方往东。久久吉庆；若为刑祸方往来，久久不利。又忌龟头月’在午地向北冲堂，名曰凶亭，有稍高竖屋亦不利。决云：龟头午，必易主。亦云妨主。诸院有之亦不吉。见宅午巳东巽巳来有高楼大树，皆不利，宜去之吉。</p>
+<p>又云：凡欲修造动治，须避四王神，亦名帝车帝略帝舍。假如春三月，东方为青帝，木王，寅为车，外为略，辰为舍，即是正月二月三月不得东。《户经》曰：犯帝车杀父。犯帝略杀母。犯帝舍杀子孙。夏及秋冬三个月防此为忌。</p>
+<p>又天：每年有十二月，每月有生气死气之位。但修月生气之位者福来集，月生气与天道月德合其吉，路犯月死气之位为有凶灾。</p>
+<p>正月生气在子癸，死气在午丁；二月生气在丑艮，死气在未坤；三月生气在寅甲，死气在申庚；四月生气在卯乙，死气在酉辛；五月生气在辰巽，死气在戌乾；六月生气在已丙，死气在亥壬；七月生气在午丁，死气在子癸；八月生气在未坤，死气在丑艮；九月生气在申庚，死气在寅甲；十月生气在酉辛，死气在卯乙；十一月生气在戌乾，死气在辰巽；十二月生气在亥壬，死气在巳丙。</p>
+<h3 id="a-6">卷 下</h3>
+<p>凡修筑垣墙，建造宅宇，土气所冲之方，人家即有灾殃，宜依法禳之。正月土气冲丁未方，二月坤，三月壬亥，四月辛戌，五月乾，六月寅甲，七月癸丑，八月艮，九月丙巳，十月辰乙，十一月巽，十二月申庚。</p>
+<p>天门阳首，宜平稳实，不宜绝高壮，犯之损家长，大病头项等灾。[五月丁壬日修吉，北方不用壬子西巳日]亥为朱雀、龙头、父命座，犯之害命坐人。[三月丁壬日修]壬为大祸，母命，犯之害命坐人，有飞灾口舌。[修已亥同]子为死丧超级大国右手，长子妇命座，犯之害命坐人，失魂伤目、水灾口舌。[修已壬同]癸为罚狱、勾陈，次子妇命座，犯之害命坐人，口舌斗讼等灾。[七月西壬日修，三月亦通，宫羽姓不宜三月，七月即吉日]丑为官狱，少子妇命座，犯之鬼魁盗贼火光怪异等灾。[修已癸同]鬼门宅壅气缺薄空荒吉，犯之偏枯淋肿等灾。[八月甲巳日修吉，东方不用甲子已巳日]寅为天刑、龙背、玄武，庶养子妇长女命座，犯之伤胎第狱、被盗亡败等灾。[六月甲巳日修，角姓六月凶，十一月吉]甲为宅刑，次女孙男等命座，犯之害命座人、家长病头项诸伤折等灾。[修与寅同]卯龙右胁、刑狱，少女孙命座，犯之害命坐人，火光气满、刑伤失魂。[修与寅同]乙腾蛇讼狱，客命座，犯之害命坐人、妖怪、死丧口舌。[十月巳日修吉，惟宜屋低小仍不得重]辰为自虎龙右足，主讼狱，奴婢六畜命座，犯之惊伤跛蹇、盘急等灾，亦主惊恐。[修与乙同]风门宜平缺，名福首，背枯向荣二宅，五姓八宅，并不宜高壮壅塞，亦阳极阴首。[十一月丙辛日悠扬吉，南方不用丙子到辛巳日]巳天福、宅屋，亦名宅极。经曰：欲得职，治宅极，宜壮实，修改吉。[九月丙辛修，唯用功多良]丙明堂、宅福，安门牛仓等舍。经云：治明堂，加官益禄大吉祥，合家快活不可当。[修已巳同]午吉昌之地，龙左足。经云：治吉昌，奴婢成行六畜良。宜平实，忌高及龟头厅[修与巳同]丁天仓。经云：财砂亡，治天仓，宜仓库、六畜，壮厚高拓吉。[正月丙辛日修，用功多大吉]未天府，高楼大舍，牛羊奴婢居之，大草息，仓而利。[修与西同]人门龙肠，宜置牛马厩堂，置牛马屋，其位欲开拓壅厚，亦名福囊，重而兼实，大吉。[二月乙庚日修]申厩堂，置牛马屋，主宝贝金玉之事，壮实开拓，吉。经曰：治玉堂，财钱横来，六畜肥强。庚宅德、安门，宜置车屋鸡栖碓 ，吉。甚至开拓连接，壮两净洁吉。[修与申同]酉大德，龙左胁，客舍，吉。经曰：治大德，富贵资财成万亿，亦名宅德，宜宅主。[修与申同]辛金医天井，宜置门及高楼大屋。经曰：治金医，大富贵，宜财，百事吉。经曰：青龙壮高，富贵雄豪。外巽之位，宜作园池竹箪，设有舍屋，宜平而簿。外天德及玉堂之位，宜开打侵修，令壮实，大吉。经曰：福德之方拓复拓，子子孙孙受荣乐。唯不得高楼重舍。外天仓与天府之位，不厌高壮楼舍，安门仓库牛舍及奴婢车屋，并大吉。[南方宜侵拓吉]外龙腹之位，与内院并同，安牛马牢厂，亦名福囊，宜广厚实，吉。外坤家置马厩，吉。安重滞之物及高楼等，并大吉。外玉堂之院，宜作崇堂及郎君孙幼等院，吉。客厅即有公客来，若高壮侵拓及有大柜重屋等，招金玉宝帛，主印绶，喜。外大德宅位，宜开拓勤修泥，令新净，吉。及作音乐饮会之事，吉。宜子孙女妇女等院，出贵人，增财富，贵德望逼，振。外金匮、青龙两位，宜作库藏仓窖，吉。高楼大舍，宜财帛，又宜子孙出豪贵，婚连帝戚，常令清净，连接丛林，花木蔼密。</p>
+<p>乾天门，阴极阳首，亦名背枯向荣。其位舍屋连接长远，高壮阔实，吉。[五月丁壬日修吉，北方不用壬子丁巳日]亥为天福龙尾，宜置猪栏，亦名宅极。经云：欲得职，治宅极。宜开拓，吉[亥东三月丁壬日修吉，宫羽姓即七月吉]壬宅福、明堂，宜置高楼大舍，常令清净及集学经史，亦名印授宫，宜财禄。[大吉，修与亥同]子吉昌，龙左足，宜置牛屋。经云：奴婢成行六畜良。平实，吉。[修与亥同]癸天仓，立门户客舍荤厕，吉。经云：财砂亡，治天仓。安六畜，开拓高厚。[七月丁壬日修吉]丑天府，高楼大舍，牛羊奴婢居之，大孳息，仓厕并吉。[修与癸同]艮鬼门龙腹、福囊，宜厚实重，吉，缺薄即贫穷。[月甲巳日修吉，东方不用甲子日八]寅玉堂，宜置车牛舍，主宝贝金玉之事，宜开拓。经曰：治玉堂，钱财横至，六畜肥强。大吉。[六月甲巳日修吉]甲宅德、安门，宜置碓 ，开拓连接壮观，吉。清净，灾殃自消。[修与寅同]卯大德，龙胁、客舍。经曰：治大德，富贵财成万亿。亦名宅主，主有德望。[修与寅同]乙金匠、天井，宜置高楼大舍，常令清净，勤修泥，尤增喜庆。[卵巳南十月修]辰地府，青龙左手、三元，宜子孙，当宜清净。经曰：青龙壮高，富贵雄[修与乙同]巽风宜平稳，不宜壅塞，亦名阳极阴前，背荣向枯，宜空缺通疏，大吉。[十一月丙辛日修吉。南方不用丙子吉]巳朱雀、龙头、父命座，不宜置井，犯害命坐人、口舌飞祸、吐血颠狂、蛇畜作怪。[巳酉九月丙辛日修吉，至午地徵音并忌，正三四月吉]丙大祸，母命，不宜置门，犯之害命从人、飞祸口舌。[修与巳同]午为死丧，龙右手，长子妇命座，犯之害命坐人、失魂伤目、心痛、火光口舌、盘急。[修与巳同]丁罚狱、勾陈，次子妇命，犯之坐人、口舌斗讼疮病等灾。[午日西用正月丙辛日修吉，未地五姓并吉]未为官狱，少子妇命座，犯之害命坐人、鬼魅、火疮、霹雳、盗贼、刀兵、流血、六畜伤死、家破逃散。[修与丁同]坤人门，女命座，不宜置马厩，犯之偏枯淋肿等。此地宜荒缺低薄，吉。[二月乙庚日修]申天刑、龙背、庶子妇长女命座，犯之失魂病胁，刑伤、牢訇、气满、火怪。[申北十二月乙庚修至酉吉，商姓十二月凶，四月吉]庚宅刑，次妇长孙命座，不宜置门，犯之害命坐人、病右胁、口舌、伤残损坠。[修与甲同]酉刑狱、龙右胁，少妇孙命坐人，犯者害命坐人、失魂刑狱、气满火怪。[修与申同]辛为腾蛇讼狱，客命，犯之害命坐人、口舌妖怪、死丧灾起。[酉北至戌四月乙庚日修]戌白虎、狱讼、龙右足，奴婢六畜命座，犯之足踞破塞、偏枯盘急。[修与辛同，从乾顺行至戌，一周二十四路]外乾院，与同院修造开拓，令壮实，高冈陵大树，并吉。宜家长延寿，子孙荣禄不绝，光映门族。乾地广阔，外亥天福与宅极之乡，宜置大舍，位次重叠，深远浓厚，吉。与宅福、明堂相连接壮实，子孙聪明昌盛，科名印绶大富贵。外天仓，宜高楼重合，仓禀库藏，奴婢六畜等舍，大孳息，宜财帛五谷。其位高洁开拓，吉。外天府，宜阔壮，子孙妇女居之，大吉。亦名富贵饱溢之地，迁职喜，万般悉有矣。绝上外龙腹、福囊之位，宜壅实如山，吉。远近连接，大树长冈，不厌开拓，吉。若低缺无屋舍，即贫薄不安。外玉堂，宜子妇，即富贵荣华，子孙兴远。其位雄壮，即官职升腾，位至台省，宝帛金玉不少。若陷缺荒残，即受贫薄，流移他地。外宅德，宜作学习道艺，功巧立成，亦得名闻，千里四方来慕，亦为师统，子孙居之有信，怀抱义，壮勇无双。外天德、金医、青龙，此三神并宜浓厚实，大舍高楼，或有客厅。卿相游宴，过往一家，富贵豪盛，须赖三神，尤宜开拓。若冷薄荒缺败陷，即贫穷也。外青龙，不厌清洁，焚香设座，延迟宾朋，高道奇人，自然而至，安井及水读，甚吉。</p></section><section class="ver" data-v="kr" hidden><p class="src">Nguồn: Kanseki Repository, bản Tứ khố toàn thư Văn Uyên Các, KR3g0019 · <a href="https://github.com/kanripo/KR3g0019/blob/master/KR3g0019_001.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><p>淮南子李淳風吕才等宅經二十有九種則作書之時本不偽稱黄帝特方技之流欲神其説詭題黄帝作耳其法分二十四路考尋休咎以八卦之位向乾坎艮震及辰為陽巽離坤兑及戌為隂陽以亥為首巳為尾隂以巳為首亥為尾而主於隂陽相得頗有義理文辭亦皆雅馴宋史藝文志五行類有相宅經一巻疑即此書在術數之中猶最為近古</p>
+<p>者矣乾隆四十六年十月恭校上總纂官<span class="nt">臣</span>紀昀<span class="nt">臣</span>陸錫熊<span class="nt">臣</span>孫士毅總　校　官　<span class="nt">臣</span>陸　費　墀</p>
+<p>衰微墳墓川岡並同兹説上之軍國次及州郡縣邑下之村坊署柵乃至山居但人所處皆其例焉目見耳聞古制非一黄帝二宅經地典宅經三元宅經文王宅經孔子宅經宅錦宅撓宅統宅鏡天老宅經劉根宅經𤣥女宅經司馬天師宅經淮南子宅經王微宅經司最宅經劉晉平宅經張子毫宅經八卦宅經五兆宅經𤣥悟宅經六十四卦宅經右盤龍宅經李淳風宅經五姓宅經呂才宅</p>
+<p>經飛陰亂伏宅經子夏金門宅經刁曇宅經已上諸經其皆大同小異亦皆自言秘妙互推短長若不遍求即用之不足近來學者多攻五姓八宅黄道白方例皆違犯大經未免災咎所以人犯修動致令造者不居却毁陰陽而無據效豈不痛哉況先賢垂籍誡勗昭彰人自㝠蒙日用而不識其象者日月乾坤寒暑雌雄晝夜陰陽等所以包羅萬象舉一千從運變無形而能化物大矣哉陰陽之理也經之陰者生化物情之母</p>
+<p>也陽者生化物情之父也作天地之祖為孕育之尊順之則亨逆之則否何異公忠受爵違命變殃者乎今採諸秘驗分為二十四路八卦九宫配女男之位宅陰陽之界考尋休咎並無出前二宅此實養生靈之聖法也二十四路者隨宅大小中院分四面作二十四路十干十二支乾艮坤巽共為二十四路是也乾將三男震坎艮悉屬於陽位<span class="nt">即從西北乾位之震為陽明矣</span>坤將三女巽離兊悉屬陰之位<span class="nt">即從東南巽角順之戌為陰明矣</span>是以陽不獨王以陰為得<span class="nt">陽宅</span></p>
+<p><span class="nt">為宜修陰方</span>陰不獨王以陽為得<span class="nt">如上說</span>亦如冬以温㬉為徳夏以凉冷為徳男以女為徳女以男為徳之義易訣云陰得陽如暑得凉五姓咸和百事俱昌所以徳位髙壯藹宻即吉重陰重陽則凶陽宅更招東方北方陰宅更招西方南方為重也<span class="nt">是東面為辰南西面為戌北之位斜分一條為陰陽之界</span>凡之陽宅即有陽氣抱陰陰宅即有陰氣抱陽陰陽之宅者即龍也陽宅龍頭在亥尾在巳陰宅龍頭在巳尾在亥<span class="nt">其狀在龍者陰龍青陽龍赤各有命坐切忌犯也</span>凡從巽向乾從午向子從坤</p>
+<p>向艮從酉向夘從戌向辰移<span class="nt">已上移轉及上官所住不計逺近悉入陽也</span>從乾向巽從子向午從艮向坤從卯向酉從辰向戌移<span class="nt">已上</span><span class="nt">移轉及上官悉名入陰</span>故福徳之方勤依天道天徳月徳生氣到其位即修令清潔闊厚即一家獲安榮華富貴<span class="nt">天之福徳者宅</span><span class="nt">之財命也財命既壯何愁不榮故須勤修</span>再入陰入陽是名無氣三度重入陰陽謂之無魂四入謂之無魄魂魄既無即家破逃散子孫絶後也<span class="nt">經云連犯不止滅門絶嗣此之謂也</span>若一陰陽往來即合天道自然吉昌之象也設要重往即須逐道住四十五日</p>
+<p>七十五日往之无咎仍宜生氣福徳之方始吉更犯五鬼絶命刑禍者尤不利訣云行不得度不如復故斯之謂也又云其宅乃窮急翻故宫宜拆刑禍方舍却益福徳方也又云翻宅平牆可為銷殃<span class="nt">宅之行年不利或口舌疾病等即宜翻刑</span><span class="nt">禍添益福徳改移牆壁即消災致其大吉昌也</span>夫辨宅者皆取移來方位不以街北街東為陽<span class="nt">不妨是陽之位作陰宅居之即吉</span>街南街西為陰<span class="nt">不妨作陽</span><span class="nt">宅居之吉</span>凡移來不勒逺近一里百里千里十步與百步同又此二宅修造唯看天道天徳月徳生氣到即修之不</p>
+<p>避將軍太嵗豹尾黄幡黑方及音姓宜忌順陰陽二氣為正此諸神殺及五姓六十甲子皆從二氣而生列在方隅直一年公事故不為災<span class="nt">凡諸刑殺在刑禍方者設天徳月徳到亦須避之若</span><span class="nt">神殺在宅福徳方即待天徳月徳生氣到其位便須修之用功多即善故不避也若不明隂陽之氣到其位便</span><span class="nt">須修之用功多即善故不避也若不明氣中小數故不能制其大綱</span>又云刑禍之方缺復荒福徳之方連接長吉也<span class="nt">又云刑禍方牆舍位宜狹薄誡之髙壯也福徳方及牆舍</span><span class="nt">人家宜連接壯實也</span>又云刑禍之方縮復縮猶恐災殃枉相逐福徳之方拓復拓子子孫孫受榮樂<span class="nt">刑禍之方戒侵拓也不得太縮縮即氣不</span></p>
+<p><span class="nt">足不足則損財祿福徳之方宜戒侵拓也亦不得太過太過即減福㑹至微不消厚福所臨也凡事足太過所</span><span class="nt">侵拓之數過於本宅名曰太過</span>又云宅有五虚令人貧耗五實令人富貴宅大人少一虚宅門大内小二虚牆院不完三虚井竈不處四虚宅地多屋少庭院廣五虚宅小人多一實宅大門小二實牆院完全三實宅小六畜多四實宅水溝東南流五實又云宅乃漸昌勿棄宫堂不衰莫移故為受殃舍居就廣未必有歡計口半造必得夀考<span class="nt">宅不宜廣</span>又云其田雖良薅鋤乃芳其宅雖善修移乃昌宅統之</p>
+<p>宅墓以象榮華之源得利者所作遂心失利者妄生反心墓凶宅吉子孫官祿墓吉宅凶子孫衣食不足墓宅俱吉子孫榮華墓宅俱凶子孫移鄉絶種先靈譴責地禍常併七世亡魂悲憂受苦子孫不立零落他鄉流轉如蓬客死河岸青烏子云其宅得墓二神漸䕶子孫祿位乃固得地得墓龍驤虎步物業滋川財集倉庫子孫忠孝天神祐助子夏云墓有四奇商角二姓丙壬乙辛宫羽徴三姓甲庚丁癸得地得宫刺史王公朱衣紫綬</p>
+<p>世貴名雄得地失宫有始無終先人受苦子孫當凶失地得宫子孫不窮雖無基業衣食過充失地失宫絶嗣無蹤行求衣食客死蒿蓬子夏云人因宅而立宅因人得存人宅相扶感通天地故不可獨信命也凡修宅次第法先修刑禍後修福徳即吉先修福徳後修刑禍即凶陰宅從巳起功順轉陽宅從亥起功順轉刑禍方用一百工福徳方用二百工壓之即吉陽宅多修於外陰宅多</p>
+<p>修於内或者取子午分陰陽之界悞將甚也此是二氣潛通運迴之數不同八卦九宫分形列象配男女之位也<span class="nt">冬至巳夏至亥是陰陽起盛之極處不同聖人於地面上畫八卦列女男之宫宫者宅也巽為長女屬陰</span><span class="nt">乾為天天為陽明矣</span>其有長才深智慜物愛生敬曉斯門其利莫測且大犯即家破逃散小犯則失爵亡官其餘雜犯火光口舌跛蹇偏枯衰殃疾病等萬般皆有豈得輕之哉犯處逺而慢即半年一年二年三年始發犯處近而緊即七十五日四十五日或不出月即發若見此圖者自</p>
+<p>然悟會不問愚智福徳自修災殃不犯官榮進達財食豐盈六畜獲安又歸天夀金玉之獻未足為珍利濟之徒莫大於此可以家藏一本用誡子孫祕而寶之可名宅鏡又宅書云拆故營新爻卜相伏移南徙北陰陽交分是和陰陽者氣也逐人得變吉凶者化也隨事能興故天地運轉無窮人畜鬼神變化何準摉神記云精靈鬼魅皆化為人或有人自相感變為妖怪亦如異性之木接續而生根苗雖殊異味相雜形礙之物尚隨變通</p>
+<p>陰陽虚無豈為常定是知宅非宅氣由移來以變之又云宅以形勢為身體以泉水為血脈以土地為皮肉以草木為毛髪以舍屋為衣服以門户為冠帶若得如斯是事儼雅乃為上吉三元經云地善即苗茂宅吉即人榮又云人之福者喻如美貌之人宅之吉者如醜陋之子得好衣裳神彩尤添一半若命薄宅惡即如醜人更又衣弊如何堪也故人之居宅大須慎擇又云修來路即無不吉犯抵路未嘗安假如近從東來入此宅住後</p>
+<p>更修拓西方名抵路卻修拓東方名來路餘方移轉及上官往來不計逺近準此為例凡人婚嫁買莊田六畜致營域上官求利等悉宜向宅福徳方往來久久吉慶若為刑禍方往來久久不利又忌龜頭㕔在午地向北衝堂名曰凶亭有稍髙豎屋亦不利訣云龜頭午必易主亦云妨主諸院有之亦不吉凡宅午巳東巽已來有髙樓大榭皆不利宜去之吉又云凡欲修造動治須避四王神亦名帝車帝輅帝舍假如春三月東方為青帝</p>
+<p>木王寅為車卯為輅辰為舍即是正月二月三月不得東戸經曰犯帝車殺父犯帝輅殺母犯帝舍殺子孫夏及秋冬三箇月倣此為忌又云每年有十二月毎月有生氣死氣之位但修月生氣之位者福來集月生氣與天道月徳合其吉路犯月死氣之位為有凶災正月生氣在子癸死氣在午丁二月生氣在丑艮死氣在未坤三月生氣在寅甲死氣在申庚四月生氣在夘乙死氣在酉辛五月生氣在辰巽死氣在戌乾六月生氣</p>
+<p>在巳丙死氣在亥壬七月生氣在午丁死氣在子癸八月生氣在未坤死氣在丑艮九月生氣在申庚死氣在寅甲十月生氣在酉辛死氣在卯乙十一月生氣在戌乾死氣在辰巽十二月生氣在亥壬死氣在巳丙</p>
+<h3 id="k1-1">宅經卷上</h3>
+<p>天門陽首宜平穏實不宜絶髙壯犯之損家長大病頭項等災<span class="nt">五月丁壬日修吉北方不用壬子丁巳日</span>亥為朱雀龍頭父命座犯者害命坐人<span class="nt">三月丁壬日修</span>壬為大禍母命犯之害命坐人有飛災口舌<span class="nt">修己亥同</span>子為死喪龍右手長子婦命座犯之害命坐人失魂傷目水災口舌<span class="nt">修己壬同</span>癸為罰獄勾陳次子婦命座犯之害命坐人口舌鬬訟等災<span class="nt">七月丁壬日修三月亦通宫羽</span><span class="nt">姓不宜三月七月即吉日</span>丑為官獄少子婦命座犯之鬼魅盜賊火光怪異等災<span class="nt">修己癸同</span>鬼門宅壅氣缺薄空荒吉犯之偏枯</p>
+<p>淋腫等災<span class="nt">八月甲巳日修吉東方不用甲子己巳日</span>寅為天刑龍背𤣥武庶養子婦長女命座犯之傷胎繫獄被盜亡敗等災<span class="nt">六月甲巳</span><span class="nt">日修角姓六月凶十一月吉</span>甲為宅刑次女孫男等命座犯之害命坐人家長病頭項諸傷折等災<span class="nt">修與寅同</span>卯龍右脇刑獄少女孫命座犯之害命坐人火光氣滿刑傷失魂<span class="nt">修與寅同</span>乙螣蛇訟獄客座命犯之害命坐人妖怪死喪口舌<span class="nt">十月巳日</span><span class="nt">修吉惟宜屋低小仍不得重</span>辰為白虎龍右足主訟獄奴婢六畜命座犯之驚傷跛蹇筋急等災亦主驚恐<span class="nt">修與乙同</span>風門宜平</p>
+<p>缺名福首背枯向榮二宅五姓八宅並不宜髙壯壅塞亦陽極陰首<span class="nt">十一月丙辛日修吉南方不用丙子至辛巳日</span>巳天福宅屋亦名宅極經曰欲得職治宅極宜壯實修改吉<span class="nt">九月丙辛修唯用功多良</span>丙明堂宅福安門牛倉等舍經云治明堂加官益祿大吉祥合家快活不可當<span class="nt">修己巳同</span>午吉昌之地龍左足經云治吉昌奴婢成行六畜良宜平實忌髙及龜頭㕔<span class="nt">修與巳同</span>丁天倉經云財耗亡治天倉宜倉庫六畜壯厚髙拓吉<span class="nt">正月丙辛日修用功多大吉</span>未天府髙樓大舍牛羊奴婢居之大孳</p>
+<p>息倉厠利<span class="nt">修與丁同</span>人門龍腸宜置牛馬廄其位欲開拓壅厚亦名福嚢重而兼實大吉<span class="nt">二月乙庚日修</span>申玉堂置牛馬屋主寶貝金玉之事壯實開拓吉經曰治玉堂財錢横來六畜肥强庚宅徳安門宜置車屋雞栖碓磑吉甚宜開拓連接壯闊浄潔吉<span class="nt">修與申同</span>酉大徳龍左脇客舍吉經曰治大徳富貴資財成萬億亦名宅徳宜宅主<span class="nt">修與申同</span>辛金匱天井宜置門及髙樓大屋經曰治金匱大富貴宜財百事吉<span class="nt">四月乙庚日修大吉</span>地府青龍左手主三元宜子孫恒令</p>
+<p>清浄吉經曰青龍壯髙富貴雄豪外巽之位宜作園池竹簟設有舍屋宜平而薄外天徳及玉堂之位宜開拓侵修令壯實大吉經曰福徳之方拓復拓子子孫孫受榮樂唯不得髙樓重舍外天倉與天府之位不厭髙壯樓舍安門倉庫牛舍及奴婢車屋並大吉<span class="nt">南方宜□拓吉</span>外龍腹之位與内院並同安牛馬牢厰亦名福嚢宜廣厚實吉外坤宜置馬廏吉安重滯之物及髙樓等並大吉外玉堂之院宜作崇堂及郎君孫㓜等院吉客㕔即有公</p>
+<p>客來若髙壯侵拓及有大樹重屋等招金玉寶帛主印綬喜外大徳宅位宜開拓勤修泥令新浄吉及作音樂飲會之事吉宜子孫婦女等院出貴人増財富貴徳望遐振外金匱青龍兩位宜作庫藏倉窖吉髙樓大舍宜財帛又宜子孫出豪貴婚連帝戚常令清浄連接藂林花木藹宻</p>
+<p>乾天門陰極陽首亦名背枯向榮其位舍屋連接長逺髙壯闊實吉<span class="nt">五月丁壬日修吉北方不用壬子丁巳日</span>亥為天福龍尾宜置猪欄亦名宅極經云欲得職治宅極宜開拓極<span class="nt">亥東三月丁壬</span><span class="nt">日修吉宫羽姓即七月吉</span>壬宅福明堂宜置髙樓大舍常令清浄及集學經史亦名印綬宫宜財祿<span class="nt">大吉修與亥同</span>子吉昌龍左足宜置牛屋經云奴婢成行六畜良平實吉<span class="nt">修與亥同</span>癸天倉立門户客舍簟厠吉經云財耗亡治天倉安六畜開拓髙厚<span class="nt">七月丁壬日修吉</span>丑天府髙樓大舍牛羊奴婢居之大孳</p>
+<p>息倉厠並吉<span class="nt">修與癸同</span>艮鬼門龍腹福嚢宜厚實重吉缺薄即貧窮<span class="nt">八月甲巳日修吉東方不用甲子日</span>寅玉堂宜置車牛舍主寳貝金玉之事宜開拓經曰治玉堂錢財横至六畜肥强大吉<span class="nt">六月甲巳日修吉</span>甲宅得安門宜置碓磑開拓連接壯觀吉清浄災殃自消<span class="nt">修巳寅同</span>卯大徳龍脇客舍經曰治大徳富貴資財成萬億亦名宅主主有徳望<span class="nt">修與寅同</span>乙金匱天井宜置髙樓大舍常令清浄勤修泥尤増喜慶<span class="nt">夘巳南十月修</span>辰地府青龍左手三元宜子孫當宜清浄經曰青龍壯髙</p>
+<p>富貴雄豪<span class="nt">修己乙同</span>巽風宜平穏不宜壅塞亦名陽極陰前背榮向枯宜空缺通疎大吉<span class="nt">十一月丙辛日修吉南方不用丙子吉</span>已朱雀龍頭父命座不宜置井犯害命坐人口舌飛禍吐血顛狂虵畜作怪<span class="nt">己酉九月丙辛日修吉至午地徵音並忌正三四月吉</span>丙大禍母命不宜置門犯之害命坐人飛禍口舌<span class="nt">修與己同</span>午為死喪長子婦命座犯之害命坐人失魂傷目心痛火光口舌龍右手筋急<span class="nt">修與己同</span>丁罰獄勾陳次子婦命犯之坐人口舌鬭訟瘡病等災<span class="nt">午日西用正月丙辛日修吉未地五姓並吉</span>未為官獄少</p>
+<p>子婦命座犯之害命坐人鬼魅火瘡霹靂盜賊刀兵流血六畜傷死家破逃散<span class="nt">修與丁同</span>坤人門女命座不宜置馬廏犯之偏枯淋腫等此地宜荒缺低薄吉<span class="nt">二月乙庚日修</span>申天刑龍背庶子婦長女命座犯之失魂病脇刑傷牢獄氣滿火怪<span class="nt">申北十二月乙庚修至酉吉商姓十二月凶四月吉</span>庚宅刑次女長孫命座不宜置門犯之害命坐人病右脇口舌傷殘損墜<span class="nt">修與</span><span class="nt">甲同</span>酉刑獄龍右脇少女孫命座犯者害命坐人失魂刑獄氣滿火怪<span class="nt">修與申同</span>辛為螣蛇訟獄客命犯之害命坐人</p>
+<p>口舌妖怪死喪災起<span class="nt">酉北至戌四月乙庚日修</span>戌白虎獄訟龍右足奴婢六畜命座犯之足跽跛蹇偏枯筋急<span class="nt">修與辛同從乾順行至戌</span><span class="nt">一周二十四路</span>外乾院與同院修造開拓令壯實髙岡陵大樹並吉宜家長延夀子孫榮祿不絶光映門族乾地廣闊外亥天福與宅極之鄉宜置大舍位次重疊深逺濃厚吉與宅福明堂相連接壯實子孫聰明昌盛科名印綬大富貴外天倉宜髙樓重舍倉廩庫藏奴婢六畜等舍大孳息宜財帛五榖其位髙潔開拓吉外天府宜闊壯</p>
+<p>子孫婦女居之大吉亦名富貴飽溢之地遷職喜萬般悉有矣絶上外龍腹福嚢之位宜壅實如山吉逺近連接大樹長岡不厭開拓吉若低缺無屋舍即貧薄不安外玉堂宜子婦即富貴榮華子孫興達其位雄壯即官職昇騰位至臺省寶帛金玉不少若陷缺荒殘即受貧薄流移他地外宅徳宜作學習道藝功巧立成亦得名聞千里四方來慕亦為師統子孫居之有信懐才抱義壯勇無雙外天徳金匱青龍此三神並宜濃厚實大舍</p>
+<p>髙樓或有客㕔卿相遊宴過往一家富貴豪盛須賴三神尤宜開拓若冷薄荒缺敗陷即貧窮也外青龍不厭清潔焚香設座延迓賔朋髙道奇人自然而至安井及水瀆甚吉</p>
+<h3 id="k2-1">宅經卷下</h3></section>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var SLUG = 'trach-kinh', KEY = 'ktt-fs-books-v1';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  st.read = st.read || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var box = document.getElementById('btext');
+  // cỡ chữ
+  function setSize(v){ v = Math.max(0.9, Math.min(2, v)); st.size = v; box.style.setProperty('--bfs', v + 'rem'); save(); }
+  setSize(st.size || 1.2);
+  document.getElementById('fsm').onclick = function(){ setSize((st.size || 1.2) - 0.1); };
+  document.getElementById('fbg').onclick = function(){ setSize((st.size || 1.2) + 0.1); };
+  // đã đọc
+  var rb = document.getElementById('readbox'); rb.checked = !!st.read[SLUG];
+  rb.onchange = function(){ st.read[SLUG] = rb.checked ? 1 : 0; save(); };
+  // chọn bản
+  var cur = 'dz';
+  function hasChu(){ return !!document.querySelector('.ver[data-v="' + cur + '"] p.chu'); }
+  var chuBtn = document.getElementById('chu');
+  function syncChu(){ chuBtn.hidden = !hasChu(); }
+  chuBtn.onclick = function(){ var on = box.classList.toggle('nochu'); chuBtn.setAttribute('aria-pressed', String(on)); chuBtn.textContent = on ? 'Hiện lời chú' : 'Ẩn lời chú'; };
+  document.querySelectorAll('.vtabs button').forEach(function(b){
+    b.onclick = function(){
+      cur = b.dataset.v;
+      document.querySelectorAll('.vtabs button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
+      document.querySelectorAll('.ver').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      document.querySelectorAll('.btoc').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      syncChu(); if (q.value.trim()) run();
+    };
+  });
+  syncChu();
+  // tìm trong sách
+  var q = document.getElementById('bq'), cnt = document.getElementById('bcnt'), hits = [], ci = -1;
+  function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  function fold(txt){ var s = '', map = []; for (var i = 0; i < txt.length; i++) { var c = norm(txt[i]); for (var j = 0; j < c.length; j++) { s += c[j]; map.push(i); } } map.push(txt.length); return { s: s, map: map }; }
+  function clear(){ box.querySelectorAll('mark.hit').forEach(function(m){ var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); hits = []; ci = -1; }
+  function run(){
+    clear(); var term = q.value.trim(); if (!term) { cnt.textContent = ''; return; }
+    var nt = norm(term), root = document.querySelector('.ver[data-v="' + cur + '"]');
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      var txt = n.nodeValue, f = fold(txt), idx = f.s.indexOf(nt); if (idx < 0) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      while (idx >= 0) {
+        var a = f.map[idx], b = f.map[idx + nt.length - 1] + 1;
+        frag.appendChild(document.createTextNode(txt.slice(last, a)));
+        var m = document.createElement('mark'); m.className = 'hit'; m.textContent = txt.slice(a, b); frag.appendChild(m); hits.push(m);
+        last = b; idx = f.s.indexOf(nt, idx + nt.length);
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag, n);
+    });
+    cnt.textContent = hits.length ? hits.length + ' chỗ' : 'Không thấy'; if (hits.length) go(0);
+  }
+  function go(i){ if (!hits.length) return; if (ci >= 0 && hits[ci]) hits[ci].classList.remove('cur'); ci = (i + hits.length) % hits.length; hits[ci].classList.add('cur'); var d = hits[ci].closest('details'); if (d) d.open = true; hits[ci].scrollIntoView({ block: 'center', behavior: 'smooth' }); cnt.textContent = (ci + 1) + '/' + hits.length; }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 300); });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go(ci + (e.shiftKey ? -1 : 1)); } if (e.key === 'Escape') { q.value = ''; run(); } });
+  document.getElementById('bnext').onclick = function(){ go(ci + 1); };
+  document.getElementById('bprev').onclick = function(){ go(ci - 1); };
+  document.addEventListener('keydown', function(e){ if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+  var m = location.search.match(/[?&]q=([^&]+)/); if (m) { q.value = decodeURIComponent(m[1]); run(); }
+})();
+</script>
+</body>
+</html>

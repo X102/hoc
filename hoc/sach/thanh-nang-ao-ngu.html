@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青囊奧語 Thanh nang áo ngữ · Tủ sách phong thủy · Kết nối tri thức</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+  (function(){try{var s=JSON.parse(localStorage.getItem('ktt-state-v1')||'{}');if(s.theme&&s.theme!=='auto')document.documentElement.setAttribute('data-theme',s.theme);}catch(e){}})();
+</script>
+<style>
+  .btop{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .btop-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btop a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+  .btop a:hover{color:var(--water)}
+  .btop .sep{color:var(--ink-3)}
+  .bsearch{flex:1;min-width:180px;display:flex;gap:6px;align-items:center}
+  .bsearch input{flex:1;font:inherit;font-size:.95rem;padding:.35em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink)}
+  .bsearch .cnt{font-size:.85rem;color:var(--ink-3)}
+  .bbtn{font:inherit;font-size:.85rem;padding:.3em .6em;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);color:var(--ink);cursor:pointer}
+  .bbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .bwrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
+  .baside{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.9rem}
+  .baside h2{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+  .btoc{margin:0;padding-left:1.9em}
+  .btoc li{margin:2px 0}
+  .btoc a{color:var(--ink-2);text-decoration:none;font-family:var(--f-cjk)}
+  .btoc a:hover{color:var(--t-fs)}
+  .bhead h1{font:800 2.1rem/1.2 var(--f-serif);margin:0;color:var(--ink)}
+  .bhead h1 .zh{font-family:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU","SimSun",serif;margin-right:.35em}
+  .bhead .meta{color:var(--ink-2);margin:6px 0 4px}
+  .bhead .desc{color:var(--ink-2);margin:0 0 10px}
+  .bhead .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+  .bhead label.read{font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+  .vtabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:6px 0 14px}
+  .vtabs button{font:inherit;font-size:.92rem;padding:.45em .8em;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink-2);cursor:pointer}
+  .vtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--t-fs);font-weight:700}
+  .src{font-size:.85rem;color:var(--ink-3);margin:0 0 14px}
+  .src a{color:var(--water)}
+  .btext{--bfs:1.2rem;font-family:"Noto Serif SC","Noto Serif TC","Songti SC","SimSun","PMingLiU",serif;font-size:var(--bfs);line-height:1.95;color:var(--ink)}
+  .btext p{margin:0 0 .75em;max-width:42em}
+  .btext p.kinh{font-weight:600}
+  .btext p.chu{font-size:.88em;color:var(--ink-2);padding-left:1.6em;border-left:2px solid var(--rule-2);margin-left:.3em}
+  .btext.nochu p.chu{display:none}
+  .btext h3{font:700 1.1em/1.4 inherit;font-family:inherit;color:var(--t-fs);margin:1.4em 0 .5em;scroll-margin-top:70px}
+  .btext .nt{font-size:.72em;color:var(--ink-3);margin:0 .15em}
+  .btext details.tiyao{border:1px solid var(--rule);border-radius:var(--radius-m);padding:8px 14px;margin:0 0 18px;font-size:.9em;background:var(--paper-3)}
+  .btext details.tiyao summary{cursor:pointer;font-family:var(--f-sans);font-size:.9rem;color:var(--ink-2)}
+  .vibox{border:1px solid var(--rule);border-left:4px solid var(--t-fs);border-radius:var(--radius-m);background:var(--paper-3);padding:10px 14px;margin:8px 0 12px;font-size:.93rem}
+  .vibox h2{font:700 1rem/1.3 var(--f-sans);margin:0 0 4px;color:var(--ink)}
+  .vibox .vist{margin:0 0 6px;color:var(--ink-2)}
+  .vibox ul{margin:0;padding-left:1.1em}
+  .vibox li{margin:5px 0;color:var(--ink-2)}
+  .vibox li a{font-weight:700;color:var(--water)}
+  .vibox .vk{display:inline-block;font-size:.75rem;padding:0 .45em;border-radius:4px;background:var(--paper-2);color:var(--ink-2);margin-right:2px}
+  .vibox .vk-vi,.vibox .vk-vin{background:var(--t-fs);color:#fff}
+  .vibox .vs{color:var(--ink-3);font-size:.85rem}
+  .vibox .vimore{margin:8px 0 0;font-size:.85rem;color:var(--ink-3)}
+  .vibox .vimore a,.vi-none a{color:var(--water)}
+  .vi-none{border-left-color:var(--rule-2);color:var(--ink-2)}
+  .vi-chua{border-left-color:var(--rule-2)}
+  mark.hit{background:#F5D76E;color:#1C2530;border-radius:2px}
+  mark.hit.cur{background:#E8A33D;outline:2px solid #B0611F}
+  @media (max-width:860px){
+    .bwrap{grid-template-columns:1fr;gap:12px}
+    .baside{position:static;max-height:260px;border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3)}
+    .bsearch{order:3;flex:1 1 100%}
+    .bhead h1{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+<header class="btop">
+  <div class="btop-in">
+    <a href="index.html">← Tủ sách</a><span class="sep">·</span>
+    <a href="../phong-thuy.html">Bài tổng hợp</a><span class="sep">·</span>
+    <a href="../../index.html#/track/fs/fs_classics">Trang học</a>
+    <div class="bsearch" role="search">
+      <label class="sr" for="bq">Tìm trong sách</label>
+      <input id="bq" type="search" placeholder="Tìm trong sách: 生氣, 水口, 龍…" autocomplete="off">
+      <span class="cnt" id="bcnt"></span>
+      <button type="button" class="bbtn" id="bprev" aria-label="Kết quả trước">↑</button>
+      <button type="button" class="bbtn" id="bnext" aria-label="Kết quả sau">↓</button>
+    </div>
+  </div>
+</header>
+<div class="bwrap">
+  <nav class="baside" aria-label="Mục lục sách">
+    <h2>Mục lục</h2>
+    <ol class="btoc" data-v="dz"><li><a href="#a-1">提要</a></li>
+<li><a href="#a-2">青囊奥语</a></li>
+<li><a href="#a-3">提要</a></li>
+<li><a href="#a-4">青囊奥语</a></li></ol><ol class="btoc" data-v="kr" hidden><li class="muted">Sách không chia mục</li></ol>
+  </nav>
+  <main>
+    <div class="bhead">
+      <h1><span class="zh" lang="zh-Hant">青囊奧語</span>Thanh nang áo ngữ</h1>
+      <p class="meta">Dương Quân Tùng (Đường, truyền) · Kinh điển Lý khí (la bàn, huyền không) · khoảng 952 chữ Hán</p>
+      <p class="desc">Khẩu quyết huyền không, 24 sơn.</p>
+      <section class="vibox vi-chua" aria-label="Đọc bằng tiếng Việt"><h2>Đọc bằng tiếng Việt</h2><p class="vist">Chưa tìm thấy bản dịch tiếng Việt đã xuất bản (tra tháng 11/2026); dưới đây là bản dịch ngoại ngữ để đối chiếu.</p><ul><li><span class="vk vk-ng">Bản dịch ngoại ngữ để đối chiếu</span> <a href="https://www.paperbackswap.com/Fengshui-Qing-Nang-Ao-Yu/book/9834432003" target="_blank" rel="noopener">Fengshui Qing Nang Ao Yu — Yap Cheng Hai, Yang Kim Voon (tiếng Anh)</a><span class="vd"> — Diễn giải theo dòng Lý Tam Tố (Thanh). Cùng tác giả có Tian Yu Jing (Thiên ngọc kinh).</span> <span class="vs">(PaperBackSwap)</span></li></ul><p class="vimore">Bản in tìm mua ở hiệu sách hoặc mượn thư viện; trang này không dẫn tới các trang chia sẻ bản quét lậu. Xem thêm <a href="index.html#tieng-viet">thư viện và sách tiếng Việt khác</a>.</p></section>
+      <div class="tools">
+        <button type="button" class="bbtn" id="fsm" aria-label="Chữ nhỏ hơn">A−</button>
+        <button type="button" class="bbtn" id="fbg" aria-label="Chữ to hơn">A+</button>
+        <button type="button" class="bbtn" id="chu" aria-pressed="false" hidden>Ẩn lời chú</button>
+        <label class="read"><input type="checkbox" id="readbox"> Đã đọc xong cuốn này</label>
+      </div>
+      <div class="vtabs" role="tablist"><button type="button" role="tab" data-v="dz" aria-selected="true">Bản 殆知閣 (giản thể, có chấm câu)</button><button type="button" role="tab" data-v="kr" aria-selected="false">Bản Tứ khố (phồn thể, Kanripo KR3g0023)</button></div>
+    </div>
+    <div class="btext" id="btext" lang="zh">
+      <section class="ver" data-v="dz"><p class="src">Nguồn: Kho 殆知閣 (garychowcmu/daizhigev20), tệp 易藏/术数/青囊奥语.txt · <a href="https://github.com/garychowcmu/daizhigev20/blob/master/%E6%98%93%E8%97%8F/%E6%9C%AF%E6%95%B0/%E9%9D%92%E5%9B%8A%E5%A5%A5%E8%AF%AD.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><h3 id="a-1">提要</h3>
+<h3 id="a-2">青囊奥语</h3>
+<h3 id="a-3">提要</h3>
+<p>《青囊奥语》一卷、《青囊序》一卷，《青囊奥语》旧本题唐杨筠松撰。其序则题筠松弟子曾文遄所作。相传文遄赣水人。其父求己，先奔江南，节制李司空辟行南康军事，文遄因得筠松之术，後传於陈抟。是书即其所授师说也。案赵希弁《读书後志》有《青囊本旨》一卷，云不记撰人，演郭璞《相墓经》。陈氏《书录解题》有《杨公遗诀曜金歌并三十六图象》一卷，注云杨即筠松也。今是书以阴阳顺逆九星化曜辨山水之贵贱吉凶，未审与曜金歌为一为二。惟郑樵《通志·艺文略》别载有曾氏《青囊子歌》一卷，又杨、曾二家《青囊经》一卷，或即是书之原名欤？其中多引而不发之语。如坤壬乙巨门从头出一节，历来注家罕能详其起例。至序内二十四山分顺逆一条，则大旨以木火金水分属甲丙庚壬乙丁辛癸，互起长生。如甲木生於亥，库於未，乙木生於午，库於戌之类。因以亥卯未寅午戌巳酉丑申子辰为四局，反覆衍之，得四十八局。阳用左旋，阴从右转，盖本之说卦阳顺阴逆之例，为地学理气家之权舆。明人伪造之吴公《教子书》、刘秉忠《玉尺经》，盖即窃其绪馀，衍为图局。逮僧彻莹作《直指元真》，专以三元水口随地可以定向，於是谈地学者舍形法而言理气。剽窃傅会，俱以是编为口实。然不以流派多岐，并咎其创法之始也。旧本有注，托名刘基。李国木复加润色，芜蔓殊甚。又妄据伪《玉尺经》窜改原文，尤为诞妄。今据旧本更正，并削去其注，以无滋淆惑焉。</p>
+<h3 id="a-4">青囊奥语</h3>
+<p>坤壬乙，巨门从头出，</p>
+<p>艮丙心，位位是破星，</p>
+<p>巽辰亥，尽是武曲位，</p>
+<p>甲癸申，贪狼一路行，</p>
+<p>左为阳，子癸至亥仁，</p>
+<p>右为阴，午丁至巳丙，</p>
+<p>雌与雄，交会合玄空，</p>
+<p>雄与雌，玄空卦内推，</p>
+<p>山与水，须要明此理，</p>
+<p>水与山，祸福尽相关，</p>
+<p>明玄空，只在五行中，</p>
+<p>知此法，不须寻纳甲。</p>
+<p>颠颠倒，二十四山有珠宝；</p>
+<p>顺逆行，二十四山有火坑；</p>
+<p>认金龙，一经一纬义不穷；</p>
+<p>动不动，直待高人施妙用；</p>
+<p>第一义，要识龙身行与止；</p>
+<p>第二言，来脉明堂不可偏；</p>
+<p>第三法，传送功曹不高压；</p>
+<p>第四奇，明堂十字有玄微；</p>
+<p>第五妙，前後青龙两相照；</p>
+<p>第六秘，八国城门锁正气；</p>
+<p>第七奥，要向天心寻十道；</p>
+<p>第八裁，屈曲流神认来去；</p>
+<p>第九神，任他平地与青云；</p>
+<p>第十真，若有一缺非真情。</p>
+<p>明倒杖，卦坐阴阳何必想；</p>
+<p>识掌模；太极分明必有图；</p>
+<p>知化气，生克制化须熟记；</p>
+<p>说五星；方圆尖秀要分明；</p>
+<p>晓高低，星峰须辨得玄微；</p>
+<p>鬼与曜；生死来去真要妙；</p>
+<p>向放水，生旺有吉休囚否。</p>
+<p>二十四山分五行，知得荣枯死与生；</p>
+<p>翻天倒地对不同，其中密秘在玄空；</p>
+<p>认龙立穴要分明，在人仔细辨天心；</p>
+<p>天心既辨穴何难，但把向中放水看；</p>
+<p>从外出入名为进，家内财宝积如山；</p>
+<p>从内生出名为退，家内钱财皆尽费；</p>
+<p>出入克入名为旺，子孙高官尽富贵；</p>
+<p>脉息生旺要知因，龙歇脉寒灾祸侵；</p>
+<p>纵有他山来救助，空劳禄马护龙行；</p>
+<p>劝君再把星辰辨，吉凶祸福如神现；</p>
+<p>识得此篇真微妙，又见郭璞再出现。</p></section><section class="ver" data-v="kr" hidden><p class="src">Nguồn: Kanseki Repository, bản Tứ khố toàn thư Văn Uyên Các, KR3g0023 · <a href="https://github.com/kanripo/KR3g0023/blob/master/KR3g0023_000.txt" target="_blank" rel="noopener">mở tệp gốc trên GitHub</a></p><p>動不動直待髙人施妙用第一義要識龍身行與止第二元來脉明堂不可偏第三法傳送功曺不髙壓第四竒明堂十字有元微第五妙前後青龍兩相照第六秘八國城門鎻正氣第七奥要向天心尋十道第八裁屈曲流神認去來第九神任他平地與侵雲第十真若有一缺非真情明倒杖卦坐隂陽何必想識掌模太極分明必有圗知化氣生克制化須熟記説五星方圓尖秀要分明曉髙低星峯須辨得元微鬼與曜生死去來真</p>
+<p>要妙向放水生旺有吉休囚否二十四山分五方知得榮枯死與生翻天倒地對不同其中秘宻在元空認龍立穴要分明在人仔細辨天心天星既辨穴何難但把向中放水看從外生入名為進定知財寳積如山從内生出名為退家内錢財皆廢盡生入剋入名為旺子孫髙官盡富貴脉息生旺要知因龍歇脉寒災禍臨縱有他山來救助空勞禄馬護龍行勸君再把星辰辨吉凶禍福如神見識得此篇真妙微又見郭璞再出現</p>
+<p>青&amp;KR0809;奥語</p></section>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var SLUG = 'thanh-nang-ao-ngu', KEY = 'ktt-fs-books-v1';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  st.read = st.read || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var box = document.getElementById('btext');
+  // cỡ chữ
+  function setSize(v){ v = Math.max(0.9, Math.min(2, v)); st.size = v; box.style.setProperty('--bfs', v + 'rem'); save(); }
+  setSize(st.size || 1.2);
+  document.getElementById('fsm').onclick = function(){ setSize((st.size || 1.2) - 0.1); };
+  document.getElementById('fbg').onclick = function(){ setSize((st.size || 1.2) + 0.1); };
+  // đã đọc
+  var rb = document.getElementById('readbox'); rb.checked = !!st.read[SLUG];
+  rb.onchange = function(){ st.read[SLUG] = rb.checked ? 1 : 0; save(); };
+  // chọn bản
+  var cur = 'dz';
+  function hasChu(){ return !!document.querySelector('.ver[data-v="' + cur + '"] p.chu'); }
+  var chuBtn = document.getElementById('chu');
+  function syncChu(){ chuBtn.hidden = !hasChu(); }
+  chuBtn.onclick = function(){ var on = box.classList.toggle('nochu'); chuBtn.setAttribute('aria-pressed', String(on)); chuBtn.textContent = on ? 'Hiện lời chú' : 'Ẩn lời chú'; };
+  document.querySelectorAll('.vtabs button').forEach(function(b){
+    b.onclick = function(){
+      cur = b.dataset.v;
+      document.querySelectorAll('.vtabs button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
+      document.querySelectorAll('.ver').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      document.querySelectorAll('.btoc').forEach(function(s){ s.hidden = s.dataset.v !== cur; });
+      syncChu(); if (q.value.trim()) run();
+    };
+  });
+  syncChu();
+  // tìm trong sách
+  var q = document.getElementById('bq'), cnt = document.getElementById('bcnt'), hits = [], ci = -1;
+  function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  function fold(txt){ var s = '', map = []; for (var i = 0; i < txt.length; i++) { var c = norm(txt[i]); for (var j = 0; j < c.length; j++) { s += c[j]; map.push(i); } } map.push(txt.length); return { s: s, map: map }; }
+  function clear(){ box.querySelectorAll('mark.hit').forEach(function(m){ var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); hits = []; ci = -1; }
+  function run(){
+    clear(); var term = q.value.trim(); if (!term) { cnt.textContent = ''; return; }
+    var nt = norm(term), root = document.querySelector('.ver[data-v="' + cur + '"]');
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      var txt = n.nodeValue, f = fold(txt), idx = f.s.indexOf(nt); if (idx < 0) return;
+      var frag = document.createDocumentFragment(), last = 0;
+      while (idx >= 0) {
+        var a = f.map[idx], b = f.map[idx + nt.length - 1] + 1;
+        frag.appendChild(document.createTextNode(txt.slice(last, a)));
+        var m = document.createElement('mark'); m.className = 'hit'; m.textContent = txt.slice(a, b); frag.appendChild(m); hits.push(m);
+        last = b; idx = f.s.indexOf(nt, idx + nt.length);
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag, n);
+    });
+    cnt.textContent = hits.length ? hits.length + ' chỗ' : 'Không thấy'; if (hits.length) go(0);
+  }
+  function go(i){ if (!hits.length) return; if (ci >= 0 && hits[ci]) hits[ci].classList.remove('cur'); ci = (i + hits.length) % hits.length; hits[ci].classList.add('cur'); var d = hits[ci].closest('details'); if (d) d.open = true; hits[ci].scrollIntoView({ block: 'center', behavior: 'smooth' }); cnt.textContent = (ci + 1) + '/' + hits.length; }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 300); });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go(ci + (e.shiftKey ? -1 : 1)); } if (e.key === 'Escape') { q.value = ''; run(); } });
+  document.getElementById('bnext').onclick = function(){ go(ci + 1); };
+  document.getElementById('bprev').onclick = function(){ go(ci - 1); };
+  document.addEventListener('keydown', function(e){ if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+  var m = location.search.match(/[?&]q=([^&]+)/); if (m) { q.value = decodeURIComponent(m[1]); run(); }
+})();
+</script>
+</body>
+</html>
