@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiết kế bộ camera lập thể nhỏ gọn chụp ảnh từ trên cao · Kết nối tri thức</title>
+<meta name="description" content="Bài thực hành: thiết kế, lắp ráp, đồng bộ, hiệu chuẩn bộ camera lập thể hai mắt dùng Raspberry Pi 5 để chụp ảnh từ sào, diều hoặc UAV; có máy tính GSD, B/H, sai số độ cao.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('ktt-state-v1')||'{}');if(s.theme&&s.theme!=='auto')document.documentElement.setAttribute('data-theme',s.theme);}catch(e){}})();</script>
+<style>
+  .dtop{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .dtop-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .dtop a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+  .dtop a.sec{font-weight:500;color:var(--water);margin-left:auto}
+  .dwrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px}
+  .dtoc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.92rem}
+  .dtoc h2{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+  .dtoc ol{margin:0;padding-left:1.8em}.dtoc li{margin:3px 0}
+  .dtoc a{color:var(--ink-2);text-decoration:none}.dtoc a:hover{color:var(--t-opt)}
+  .dart{min-width:0}
+  .dart h1{font:800 2rem/1.2 var(--f-serif);margin:0 0 6px}
+  .meta{color:var(--ink-3);font-size:.92rem;margin:0 0 18px}
+  .lead-box{border-left:4px solid var(--t-opt);background:var(--paper-3);padding:12px 16px;border-radius:0 var(--radius-m) var(--radius-m) 0;margin:0 0 22px}
+  .lead-box p{margin:.3em 0}
+  .dsec{scroll-margin-top:64px}
+  .dsec h2{font:700 1.45rem/1.25 var(--f-serif);color:var(--t-opt);margin:34px 0 8px}
+  .dsec h3{font:700 1.1rem/1.3 var(--f-serif);margin:20px 0 6px}
+  .dart p,.dart li{max-width:80ch}
+  .dart ul,.dart ol{padding-left:1.4em}.dart li{margin:4px 0}
+  .tbl{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--rule);border-radius:var(--radius-m)}
+  .tbl table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.4}
+  .tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--rule-2);vertical-align:top;text-align:left}
+  .tbl th{background:var(--paper-2);font-weight:700}
+  .tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl tr.hl td{background:color-mix(in srgb, var(--t-opt) 10%, transparent)}
+  figure.fig{margin:16px 0;padding:10px;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3)}
+  figure.fig svg{width:100%;height:auto;display:block;font-family:var(--f-sans)}
+  figure.fig figcaption{font-size:.86rem;color:var(--ink-3);margin-top:6px}
+  .dart pre{background:var(--paper-2);padding:12px 14px;border-radius:var(--radius-m);overflow-x:auto;font-size:.84rem;line-height:1.45}
+  .dart code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+  .callout{border:1px solid var(--rule);border-left:4px solid var(--water);background:var(--paper-3);padding:10px 14px;border-radius:var(--radius-m);margin:10px 0 14px;max-width:80ch}
+  .callout.warn{border-left-color:#C0582B}
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:12px;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3)}
+  .calc label{display:flex;flex-direction:column;font-size:.85rem;color:var(--ink-2);gap:3px}
+  .calc input,.calc select{font:inherit;font-size:.95rem;padding:.3em .45em;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+  .out div{border:1px solid var(--rule-2);border-radius:var(--radius-m);padding:8px 10px;background:var(--paper)}
+  .out b{display:block;font:700 1.25rem/1.2 var(--f-serif)}
+  .out span{font-size:.8rem;color:var(--ink-3)}
+  .out div.bad b{color:#C0582B}.out div.ok b{color:#3F7F2F}
+  #chart{width:100%;height:300px;display:block}
+  li.task{list-style:none;margin-left:-1.4em}
+  li.task input{transform:scale(1.15);margin-right:6px}
+  li.task input:checked + span{color:var(--ink-3);text-decoration:line-through}
+  .dfoot{color:var(--ink-3);font-size:.88rem;margin-top:40px;padding-top:14px;border-top:1px solid var(--rule)}
+  @media (max-width:860px){.dwrap{grid-template-columns:1fr;gap:10px}.dtoc{position:static;max-height:none;border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3)}.dart h1{font-size:1.6rem}}
+  @media print{.dtop,.dtoc{display:none}.dwrap{display:block}}
+</style>
+</head>
+<body>
+<header class="dtop"><div class="dtop-in">
+  <a href="../index.html#/track/opt">← Quang học, quang điện tử và chế tạo camera</a>
+  <a class="sec" href="cap-nhat.html#opt">Cập nhật hằng ngày</a>
+</div></header>
+
+<div class="dwrap">
+<nav class="dtoc" aria-label="Mục lục">
+  <h2>Mục lục</h2>
+  <ol>
+    <li><a href="#muc-tieu">Mục tiêu và yêu cầu</a></li>
+    <li><a href="#hinh-hoc">Hình học chụp lập thể</a></li>
+    <li><a href="#cam-bien">Chọn cảm biến, ống kính</a></li>
+    <li><a href="#tinh-toan">Bảng tính và máy tính</a></li>
+    <li><a href="#linh-kien">Sơ đồ khối, linh kiện</a></li>
+    <li><a href="#dong-bo">Đồng bộ hai camera</a></li>
+    <li><a href="#co-khi">Khung cơ khí</a></li>
+    <li><a href="#phan-mem">Phần mềm chụp</a></li>
+    <li><a href="#hieu-chuan">Hiệu chuẩn lập thể</a></li>
+    <li><a href="#quy-trinh">Quy trình chụp, xử lý</a></li>
+    <li><a href="#kiem-thu">Kiểm thử, rủi ro</a></li>
+    <li><a href="#ke-hoach">Kế hoạch 4 tuần</a></li>
+    <li><a href="#tai-lieu">Tài liệu</a></li>
+  </ol>
+</nav>
+
+<article class="dart">
+<h1>Thiết kế bộ camera lập thể nhỏ gọn chụp ảnh từ trên cao</h1>
+<p class="meta">Bài thực hành của hướng «Quang học, quang điện tử và chế tạo camera» · dựng ngày 05/12/2026 · số liệu cảm biến lấy từ tài liệu chính thức của Raspberry Pi; bảng tính do mô hình hình học đơn giản sinh ra, cần kiểm chứng bằng chuyến chụp thử.</p>
+
+<div class="lead-box">
+  <p><b>Kết luận ngắn.</b> Phương án nên làm trước là hai camera Raspberry Pi Global Shutter (cảm biến Sony IMX296, màn trập toàn cục) gắn ống kính CS 6 mm trên một thanh cứng có đường đáy 30 cm, cả hai cắm vào hai cổng camera của Raspberry Pi 5 và được kích chụp cùng lúc bằng xung phần cứng từ một chân GPIO. Bộ này hợp nhất khi chụp từ độ cao khoảng 5–20 m (sào, diều, UAV bay thấp): ở 10 m mỗi điểm ảnh ứng với khoảng 0,6 cm trên mặt đất và sai số độ cao lý thuyết khoảng 6 cm.</p>
+  <p>Khi cần ảnh chi tiết hơn thì thay bằng hai camera HQ (IMX477, 12,3 MP), chấp nhận màn trập cuộn nên phải phơi thật ngắn và bay chậm. Khi bay cao 50–100 m, một đường đáy cố định vài chục xentimét không còn cho độ cao chính xác; lúc đó bộ camera vẫn dùng được nhưng độ cao phải lấy từ lập thể theo hướng bay (các ảnh chụp liên tiếp), còn cặp ảnh đồng bộ chỉ làm ràng buộc tỉ lệ.</p>
+</div>
+
+<section class="dsec" id="muc-tieu">
+<h2>1. Mục tiêu và yêu cầu</h2>
+<p>Mục tiêu là một thiết bị tự chế, nhẹ và rẻ, chụp được cặp ảnh lập thể đồng thời từ trên cao để dựng mô hình số bề mặt (DSM), đo độ cao vật thể, theo dõi biến động bờ, bãi, công trình ở quy mô nhỏ, và quan trọng không kém là để học trọn chuỗi kiến thức của một camera: cảm biến, ống kính, đồng bộ, hiệu chuẩn, xử lý ảnh. Các yêu cầu đặt ra như sau.</p>
+<div class="tbl"><table>
+<tr><th>Yêu cầu</th><th>Giá trị mục tiêu</th><th>Lý do</th></tr>
+<tr><td>Độ cao chụp</td><td>5–30 m</td><td>Sào ống lồng, diều, UAV cỡ nhỏ bay thấp; đường đáy ngắn chỉ cho độ cao chính xác ở tầm này</td></tr>
+<tr><td>Đồng bộ hai mắt</td><td>lệch dưới 1 ms, tốt nhất cỡ micro giây</td><td>Ở 5 m/s, lệch 1 ms đã làm hai ảnh dịch 5 mm, tức gần một điểm ảnh khi GSD 0,5 cm</td></tr>
+<tr><td>Màn trập</td><td>toàn cục (ưu tiên)</td><td>Tránh méo do màn trập cuộn khi nền tảng đang chuyển động</td></tr>
+<tr><td>Đường đáy</td><td>15–50 cm, chỉnh được</td><td>Cân bằng giữa độ chính xác độ cao và độ phủ chung của hai ảnh</td></tr>
+<tr><td>Khối lượng</td><td>càng nhẹ càng tốt, cân thực tế sau khi lắp</td><td>Tải trọng UAV nhỏ có hạn; với sào và diều thì nhẹ để giữ ổn định</td></tr>
+<tr><td>Lưu dữ liệu</td><td>RAW (DNG) và JPEG, kèm dấu thời gian, toạ độ GNSS</td><td>Quang trắc cần dữ liệu tuyến tính và thời điểm chụp chính xác</td></tr>
+</table></div>
+</section>
+
+<section class="dsec" id="hinh-hoc">
+<h2>2. Hình học chụp lập thể từ trên cao</h2>
+<p>Hai camera đặt song song, nhìn thẳng xuống, cách nhau một đường đáy B, ở độ cao H. Một điểm trên mặt đất hiện ở hai ảnh lệch nhau một thị sai d (tính bằng điểm ảnh); độ cao được suy ra từ thị sai theo Z = f·B/d, trong đó f là tiêu cự quy ra điểm ảnh (f chia cỡ điểm ảnh p). Lấy vi phân ta có sai số độ sâu σZ = Z²·σd/(f·B): sai số tăng theo bình phương độ cao và giảm khi tăng đường đáy hay tiêu cự. Đó là lý do một camera lập thể gọn chỉ đo tốt ở gần.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 330" role="img" aria-label="Sơ đồ hình học hai camera nhìn xuống mặt đất">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g style="color:var(--ink-2)">
+  <rect x="270" y="30" width="220" height="12" rx="3" fill="var(--ink-3)"/>
+  <rect x="285" y="42" width="34" height="24" rx="3" fill="var(--t-opt)"/><rect x="441" y="42" width="34" height="24" rx="3" fill="var(--t-opt)"/>
+  <text x="302" y="24" text-anchor="middle" font-size="13" fill="var(--ink)">Camera trái</text><text x="458" y="24" text-anchor="middle" font-size="13" fill="var(--ink)">Camera phải</text>
+  <path d="M302 66 L120 290 L470 290 Z" fill="var(--t-opt)" fill-opacity=".10" stroke="var(--t-opt)" stroke-dasharray="5 4"/>
+  <path d="M458 66 L290 290 L640 290 Z" fill="var(--water)" fill-opacity=".10" stroke="var(--water)" stroke-dasharray="5 4"/>
+  <line x1="60" y1="290" x2="700" y2="290" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M302 78 v6 M458 78 v6" stroke="currentColor"/>
+  <line x1="304" y1="81" x2="456" y2="81" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="380" y="98" text-anchor="middle" font-size="14" fill="var(--ink)">đường đáy B</text>
+  <line x1="700" y1="54" x2="700" y2="288" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="690" y="175" text-anchor="end" font-size="14" fill="var(--ink)">độ cao H</text>
+  <rect x="290" y="296" width="180" height="10" fill="var(--ink)" fill-opacity=".25"/>
+  <text x="380" y="322" text-anchor="middle" font-size="13" fill="var(--ink)">vùng phủ chung: dùng được cho lập thể</text>
+  <text x="120" y="308" font-size="12" fill="var(--ink-3)">vệt phủ W = H·(nx·p)/f</text>
+  <text x="560" y="220" font-size="13" fill="var(--ink)">GSD = H·p/f</text><text x="560" y="240" font-size="13" fill="var(--ink)">Z = f·B/d</text><text x="560" y="260" font-size="13" fill="var(--ink)">σZ = Z²·σd/(f·B)</text>
+  </g>
+</svg>
+<figcaption>Hình 1. Hình học chụp lập thể từ trên cao: hai camera song song cách nhau B ở độ cao H; vùng phủ chung chiếm 1 − B/W chiều rộng ảnh. f là tiêu cự, p là cỡ điểm ảnh, nx là số điểm ảnh theo chiều đường đáy, d là thị sai, σd là sai số đo thị sai.</figcaption>
+</figure>
+<p>Trong quang trắc hàng không, độ chính xác độ cao thường được nói qua tỉ số đường đáy trên độ cao B/H. Ảnh chụp theo tuyến bay với độ phủ dọc 60–80% có B/H khoảng 0,3–0,6, trong khi một thanh 30 cm ở độ cao 20 m chỉ cho B/H = 0,015, nhỏ hơn hàng chục lần. Bù lại, cặp ảnh đồng bộ có hai ưu điểm mà chụp theo tuyến không có: hai ảnh chụp cùng một khoảnh khắc nên cảnh vật chuyển động (sóng, cây lay, xe cộ) vẫn ghép được, và đường đáy đã biết chính xác từ hiệu chuẩn nên mô hình có tỉ lệ thật ngay cả khi không có điểm khống chế.</p>
+</section>
+
+<section class="dsec" id="cam-bien">
+<h2>3. Chọn cảm biến và ống kính</h2>
+<p>Bảng dưới so sánh các lựa chọn dễ mua. Thông số cảm biến lấy từ trang tài liệu camera của Raspberry Pi và tài liệu của Luxonis; với camera Raspberry Pi, cả HQ và GS đều có ngàm C/CS để thay ống kính, còn Camera Module 3 có ống kính liền và lấy nét tự động.</p>
+<div class="tbl"><table>
+<tr><th>Lựa chọn</th><th>Cảm biến</th><th class="n">Độ phân giải</th><th class="n">Điểm ảnh</th><th>Màn trập</th><th>Đồng bộ phần cứng</th><th>Nhận xét cho chụp từ trên cao</th></tr>
+<tr class="hl"><td><b>Raspberry Pi Global Shutter Camera</b></td><td>Sony IMX296, 6,3 mm chéo</td><td class="n">1456 × 1088</td><td class="n">3,45 µm</td><td>toàn cục</td><td>chân kích ngoài (XTR)</td><td>Nên chọn đầu tiên: không méo khi bay, điểm ảnh lớn nên ít nhiễu, phơi ngắn được tới 30 µs; nhược điểm là chỉ 1,6 MP</td></tr>
+<tr><td>Raspberry Pi HQ Camera</td><td>Sony IMX477, 7,9 mm chéo</td><td class="n">4056 × 3040</td><td class="n">1,55 µm</td><td>cuộn</td><td>chân XVS, chế độ nguồn/đích</td><td>Chi tiết gấp đôi theo mỗi chiều; phải phơi rất ngắn, bay chậm, hoặc mô hình hoá màn trập cuộn khi xử lý</td></tr>
+<tr><td>Raspberry Pi Camera Module 3</td><td>Sony IMX708</td><td class="n">4608 × 2592</td><td class="n">1,4 µm</td><td>cuộn</td><td>đồng bộ phần mềm</td><td>Gọn và rẻ nhưng lấy nét tự động làm tiêu cự thay đổi — phải khoá nét trước khi hiệu chuẩn</td></tr>
+<tr><td>Luxonis OAK-D Pro (mua sẵn)</td><td>2 × OV9282 đơn sắc</td><td class="n">1280 × 800</td><td class="n">3 µm</td><td>toàn cục</td><td>có sẵn trong máy</td><td>Đường đáy cố định 7,5 cm, nặng khoảng 91 g; tốt cho robot và bay rất thấp, không đủ cho đo độ cao từ 10 m trở lên</td></tr>
+</table></div>
+<p>Về ống kính, ống kính CS tiêu cự 6 mm trên cảm biến IMX296 (rộng 1456 × 3,45 µm ≈ 5,0 mm) cho trường nhìn ngang khoảng 45°, đủ rộng để hai ảnh phủ chung trên 90% ở mọi độ cao trong bảng tính. Ống kính 12 mm cho GSD mịn gấp đôi nhưng vùng phủ chung hẹp lại và cần đường đáy hợp lý hơn. Hai camera phải dùng hai ống kính cùng loại; sau khi lấy nét ở vô cực (hoặc ở độ cao chụp), khoá vòng nét và vòng khẩu bằng vít hãm hoặc keo, vì chỉ cần ống kính xoay một chút là tham số hiệu chuẩn mất giá trị.</p>
+</section>
+
+<section class="dsec" id="tinh-toan">
+<h2>4. Bảng tính thiết kế và máy tính tương tác</h2>
+<p>Bảng sau tính cho ống kính 6 mm, đường đáy 30 cm, sai số đo thị sai giả định 0,3 điểm ảnh (mức đạt được khi ảnh rõ, có vân bề mặt), tốc độ bay 5 m/s và thời gian phơi 1 ms. Các cột lần lượt là cỡ điểm ảnh mặt đất, chiều rộng vệt phủ theo phương đường đáy, tỉ số B/H, thị sai, sai số độ cao lý thuyết, độ phủ chung của hai ảnh và độ nhoè do chuyển động.</p>
+<div class="tbl"><table>
+<tr><th>Camera</th><th class="n">H (m)</th><th class="n">GSD (cm)</th><th class="n">Vệt phủ (m)</th><th class="n">B/H</th><th class="n">Thị sai (px)</th><th class="n">σZ (cm)</th><th class="n">Phủ chung</th><th class="n">Nhoè (px)</th></tr>
+<tr><td>GS IMX296</td><td class="n">5</td><td class="n">0,29</td><td class="n">4,2</td><td class="n">0,060</td><td class="n">104</td><td class="n">1,4</td><td class="n">93%</td><td class="n">1,74</td></tr>
+<tr class="hl"><td>GS IMX296</td><td class="n">10</td><td class="n">0,58</td><td class="n">8,4</td><td class="n">0,030</td><td class="n">52</td><td class="n">5,8</td><td class="n">96%</td><td class="n">0,87</td></tr>
+<tr><td>GS IMX296</td><td class="n">20</td><td class="n">1,15</td><td class="n">16,7</td><td class="n">0,015</td><td class="n">26</td><td class="n">23</td><td class="n">98%</td><td class="n">0,43</td></tr>
+<tr><td>GS IMX296</td><td class="n">30</td><td class="n">1,73</td><td class="n">25,1</td><td class="n">0,010</td><td class="n">17</td><td class="n">52</td><td class="n">99%</td><td class="n">0,29</td></tr>
+<tr><td>GS IMX296</td><td class="n">50</td><td class="n">2,88</td><td class="n">41,9</td><td class="n">0,006</td><td class="n">10</td><td class="n">144</td><td class="n">99%</td><td class="n">0,17</td></tr>
+<tr><td>HQ IMX477</td><td class="n">5</td><td class="n">0,13</td><td class="n">5,2</td><td class="n">0,060</td><td class="n">232</td><td class="n">0,6</td><td class="n">94%</td><td class="n">3,87</td></tr>
+<tr class="hl"><td>HQ IMX477</td><td class="n">10</td><td class="n">0,26</td><td class="n">10,5</td><td class="n">0,030</td><td class="n">116</td><td class="n">2,6</td><td class="n">97%</td><td class="n">1,94</td></tr>
+<tr><td>HQ IMX477</td><td class="n">20</td><td class="n">0,52</td><td class="n">21,0</td><td class="n">0,015</td><td class="n">58</td><td class="n">10</td><td class="n">99%</td><td class="n">0,97</td></tr>
+<tr><td>HQ IMX477</td><td class="n">30</td><td class="n">0,78</td><td class="n">31,4</td><td class="n">0,010</td><td class="n">39</td><td class="n">23</td><td class="n">99%</td><td class="n">0,65</td></tr>
+<tr><td>HQ IMX477</td><td class="n">50</td><td class="n">1,29</td><td class="n">52,4</td><td class="n">0,006</td><td class="n">23</td><td class="n">65</td><td class="n">99%</td><td class="n">0,39</td></tr>
+</table></div>
+<p>Đọc bảng sẽ thấy hai điều. Thứ nhất, sai số độ cao vượt 20 cm ngay từ độ cao 20 m với camera GS và 30 m với camera HQ, nên vùng làm việc hợp lý của thanh 30 cm là dưới 20 m. Thứ hai, ở độ cao thấp, độ nhoè chuyển động lại là giới hạn: camera HQ ở 5–10 m bị nhoè 2–4 điểm ảnh với phơi 1 ms khi bay 5 m/s, nên phải phơi 0,25–0,5 ms hoặc bay chậm hơn. Cùng độ cao 20 m, tăng đường đáy từ 15 lên 50 cm làm sai số độ cao của camera GS giảm từ 46 xuống 14 cm, còn thay ống kính 12 mm cho đường đáy 50 cm giảm tiếp xuống khoảng 7 cm.</p>
+
+<h3>Máy tính tương tác</h3>
+<div class="calc" id="calc">
+  <label>Camera<select id="cCam"><option value="gs">GS — IMX296, 1456 px, 3,45 µm</option><option value="hq">HQ — IMX477, 4056 px, 1,55 µm</option><option value="cm3">CM3 — IMX708, 4608 px, 1,4 µm</option><option value="oak">OAK-D — OV9282, 1280 px, 3 µm</option></select></label>
+  <label>Tiêu cự f (mm)<input id="cF" type="number" value="6" min="1" step="0.5"></label>
+  <label>Đường đáy B (cm)<input id="cB" type="number" value="30" min="2" step="1"></label>
+  <label>Độ cao H (m)<input id="cH" type="number" value="10" min="0.5" step="0.5"></label>
+  <label>Sai số thị sai σd (px)<input id="cS" type="number" value="0.3" min="0.05" step="0.05"></label>
+  <label>Tốc độ bay v (m/s)<input id="cV" type="number" value="5" min="0" step="0.5"></label>
+  <label>Phơi sáng t (ms)<input id="cT" type="number" value="1" min="0.03" step="0.05"></label>
+</div>
+<div class="out" id="cOut"></div>
+<figure class="fig"><canvas id="chart" aria-label="Biểu đồ sai số độ cao theo độ cao bay"></canvas>
+<figcaption>Hình 2. Sai số độ cao lý thuyết σZ theo độ cao chụp H cho ba đường đáy (15, 30, 50 cm) với camera và tiêu cự đang chọn; đường ngang đứt là mốc 10 cm. Trục tung theo thang logarit.</figcaption></figure>
+</section>
+
+<section class="dsec" id="linh-kien">
+<h2>5. Sơ đồ khối và danh mục linh kiện</h2>
+<figure class="fig">
+<svg viewBox="0 0 760 250" role="img" aria-label="Sơ đồ khối hệ thống">
+  <g font-size="13" fill="var(--ink)">
+  <rect x="290" y="80" width="180" height="90" rx="10" fill="var(--paper)" stroke="var(--t-opt)" stroke-width="2"/><text x="380" y="112" text-anchor="middle" font-weight="700">Raspberry Pi 5</text><text x="380" y="132" text-anchor="middle" font-size="12">2 cổng camera MIPI CSI</text><text x="380" y="150" text-anchor="middle" font-size="12">GPIO · USB · thẻ nhớ/SSD</text>
+  <rect x="40" y="20" width="170" height="56" rx="8" fill="var(--paper)" stroke="var(--ink-3)"/><text x="125" y="44" text-anchor="middle">Camera trái (GS)</text><text x="125" y="62" text-anchor="middle" font-size="12">ống kính CS 6 mm</text>
+  <rect x="40" y="174" width="170" height="56" rx="8" fill="var(--paper)" stroke="var(--ink-3)"/><text x="125" y="198" text-anchor="middle">Camera phải (GS)</text><text x="125" y="216" text-anchor="middle" font-size="12">ống kính CS 6 mm</text>
+  <path d="M210 48 C250 48 250 100 290 105" fill="none" stroke="var(--t-opt)" stroke-width="2"/><path d="M210 202 C250 202 250 150 290 145" fill="none" stroke="var(--t-opt)" stroke-width="2"/>
+  <text x="232" y="88" font-size="11" fill="var(--ink-3)">CSI 0</text><text x="232" y="172" font-size="11" fill="var(--ink-3)">CSI 1</text>
+  <path d="M290 125 L240 125 L240 76 M240 125 L240 174" fill="none" stroke="#C0582B" stroke-width="2" stroke-dasharray="6 4"/><text x="236" y="122" text-anchor="end" font-size="11" fill="#C0582B">xung kích GPIO</text>
+  <rect x="550" y="20" width="170" height="56" rx="8" fill="var(--paper)" stroke="var(--ink-3)"/><text x="635" y="44" text-anchor="middle">Mô-đun GNSS</text><text x="635" y="62" text-anchor="middle" font-size="12">UART + xung PPS</text>
+  <rect x="550" y="97" width="170" height="56" rx="8" fill="var(--paper)" stroke="var(--ink-3)"/><text x="635" y="121" text-anchor="middle">IMU (tuỳ chọn)</text><text x="635" y="139" text-anchor="middle" font-size="12">I²C — góc nghiêng</text>
+  <rect x="550" y="174" width="170" height="56" rx="8" fill="var(--paper)" stroke="var(--ink-3)"/><text x="635" y="198" text-anchor="middle">Nguồn 5 V, 5 A</text><text x="635" y="216" text-anchor="middle" font-size="12">từ pin qua mạch hạ áp</text>
+  <path d="M550 48 L500 48 L470 100 M550 125 L470 125 M550 202 L500 202 L470 150" fill="none" stroke="var(--ink-3)" stroke-width="1.6"/>
+  </g>
+</svg>
+<figcaption>Hình 3. Sơ đồ khối: hai camera nối vào hai cổng CSI của Raspberry Pi 5; một chân GPIO phát xung kích cho cả hai camera; GNSS cấp toạ độ và xung PPS để gắn thời gian; IMU ghi góc nghiêng; nguồn 5 V từ pin.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Linh kiện</th><th>Số lượng</th><th>Ghi chú chọn mua</th></tr>
+<tr><td>Raspberry Pi 5 (4 GB hoặc 8 GB)</td><td>1</td><td>Có hai cổng camera nên chạy được hai camera cùng lúc; cần tản nhiệt chủ động vì xử lý ảnh làm chip nóng</td></tr>
+<tr><td>Raspberry Pi Global Shutter Camera</td><td>2</td><td>Mua cùng một đợt để hai bo giống nhau; phương án độ phân giải cao: 2 × HQ Camera</td></tr>
+<tr><td>Ống kính CS 6 mm (hoặc 8–12 mm)</td><td>2</td><td>Hai chiếc cùng mẫu; ưu tiên loại có vít hãm vòng nét và vòng khẩu</td></tr>
+<tr><td>Cáp camera chuẩn mini 22 chân cho Pi 5</td><td>2</td><td>Pi 5 dùng đầu cắm mini 22 chân, camera dùng đầu 15 chân nên cần cáp «Standard–Mini»; chọn độ dài vừa với đường đáy</td></tr>
+<tr><td>Thanh đường đáy: ống carbon vuông hoặc nhôm định hình</td><td>1</td><td>Phải cứng, không xoắn; khoan lỗ cho các vị trí 15, 30, 50 cm</td></tr>
+<tr><td>Mô-đun GNSS có chân PPS (u-blox hoặc tương đương)</td><td>1</td><td>Nối UART và một chân GPIO nhận PPS; loại hỗ trợ RTK/PPK nếu muốn toạ độ tâm chụp chính xác</td></tr>
+<tr><td>IMU 9 trục (tuỳ chọn)</td><td>1</td><td>Ghi góc nghiêng để làm giá trị ban đầu khi xử lý</td></tr>
+<tr><td>Nguồn: pin + mạch hạ áp 5 V/5 A, hoặc pin dự phòng USB-C PD đủ dòng</td><td>1</td><td>Pi 5 dùng nguồn 5 V, 5 A khi tải nặng; nguồn yếu gây sập khi hai camera cùng chạy</td></tr>
+<tr><td>SSD nhỏ qua USB 3 hoặc thẻ microSD tốc độ cao</td><td>1</td><td>Ghi RAW hai camera liên tục cần tốc độ ghi cao</td></tr>
+<tr><td>Vỏ in 3D (PETG/ASA), đệm cao su chống rung, nút bấm, đèn LED trạng thái</td><td>—</td><td>Đèn LED nháy mỗi lần chụp để biết hệ đang hoạt động khi ở trên cao</td></tr>
+</table></div>
+<p class="callout">Khối lượng và giá thay đổi theo nhà cung cấp, nên trang này không ghi con số cố định. Sau khi lắp, hãy cân cả bộ (kể cả pin, cáp, giá treo) và so với tải trọng cho phép của UAV hay sức nâng của diều trước khi bay.</p>
+</section>
+
+<section class="dsec" id="dong-bo">
+<h2>6. Đồng bộ hai camera</h2>
+<p>Đồng bộ là khâu quyết định chất lượng của một camera lập thể bay. Có ba cách, xếp từ chính xác nhất đến đơn giản nhất.</p>
+<ol>
+  <li><b>Kích ngoài bằng phần cứng (camera GS).</b> Tài liệu chính thức cho biết camera Global Shutter có thể được kích chụp bằng cách đưa xung vào chân kích ngoài trên bo mạch, và nhờ đó đồng bộ được nhiều camera. Ta nối chân kích của cả hai camera với cùng một chân GPIO của Pi 5 (qua mạch phù hợp mức điện áp như tài liệu hướng dẫn), rồi phát xung với tần số chụp mong muốn, ví dụ 2–5 ảnh/giây. Mục «External trigger on the Global Shutter Camera» trong tài liệu mô tả các bước cấu hình phần cứng và phần mềm; hãy đọc kỹ trước khi làm vì có thao tác trên bo mạch.</li>
+  <li><b>Chân đồng bộ khung XVS (camera HQ).</b> Một camera HQ làm «nguồn» phát xung trên chân XVS mỗi khi bắt đầu khung, camera kia làm «đích» nghe xung đó và chụp cùng lúc. Theo tài liệu, ta hàn dây nối hai điểm XVS và khai báo trong <code>/boot/firmware/config.txt</code> dòng <code>dtoverlay=imx477,always-on,sync-source</code> cho camera nguồn và <code>sync-sink</code> cho camera đích. Không đồng bộ được một camera GS với một camera HQ.</li>
+  <li><b>Đồng bộ bằng phần mềm.</b> Thư viện libcamera của Raspberry Pi có thuật toán đồng bộ phần mềm: máy chủ gửi thông điệp, các camera khách điều chỉnh độ dài khung một lần để khung hình trùng với máy chủ. Cách này không cần hàn, đủ cho thử nghiệm ban đầu, nhưng kém chính xác hơn kích phần cứng.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 760 170" role="img" aria-label="Giản đồ thời gian kích chụp">
+  <g font-size="12" fill="var(--ink)">
+  <text x="10" y="40">Xung GPIO</text><text x="10" y="90">Phơi — trái</text><text x="10" y="140">Phơi — phải</text>
+  <path d="M110 50 H160 V25 H175 V50 H360 V25 H375 V50 H560 V25 H575 V50 H740" fill="none" stroke="#C0582B" stroke-width="2"/>
+  <rect x="160" y="75" width="15" height="22" fill="var(--t-opt)"/><rect x="360" y="75" width="15" height="22" fill="var(--t-opt)"/><rect x="560" y="75" width="15" height="22" fill="var(--t-opt)"/>
+  <rect x="160" y="125" width="15" height="22" fill="var(--water)"/><rect x="360" y="125" width="15" height="22" fill="var(--water)"/><rect x="560" y="125" width="15" height="22" fill="var(--water)"/>
+  <line x1="110" y1="160" x2="740" y2="160" stroke="var(--ink-3)"/><text x="268" y="162" fill="var(--ink-3)" text-anchor="middle">chu kỳ chụp, ví dụ 200–500 ms</text>
+  <text x="600" y="115" fill="var(--ink-3)">cả hai cảm biến phơi cùng lúc</text>
+  </g>
+</svg>
+<figcaption>Hình 4. Giản đồ thời gian khi kích bằng phần cứng: mỗi xung từ GPIO làm hai cảm biến màn trập toàn cục bắt đầu phơi cùng lúc; thời điểm xung được gắn với giờ GNSS qua xung PPS.</figcaption>
+</figure>
+<p><b>Kiểm tra độ đồng bộ</b> bằng cách cho cả hai camera chụp một màn hình đồng hồ bấm giờ có độ phân giải mili giây, hoặc một dải LED chạy nhanh do vi điều khiển điều khiển: hai ảnh phải hiện cùng một số hoặc cùng một vị trí LED. Ghi thêm dấu thời gian cảm biến của từng khung (trường <code>SensorTimestamp</code> trong siêu dữ liệu Picamera2) để kiểm tra độ lệch suốt chuyến bay.</p>
+</section>
+
+<section class="dsec" id="co-khi">
+<h2>7. Khung cơ khí</h2>
+<p>Hai camera phải giữ nguyên vị trí tương đối từ lúc hiệu chuẩn đến lúc bay, vì mọi phép đo độ cao đều dựa vào phép quay R và đường đáy T đã hiệu chuẩn. Một độ xoắn nhỏ cỡ 0,01° giữa hai trục quang đã làm thị sai lệch khoảng f·0,000175 rad, tức gần 0,3 điểm ảnh với ống kính 6 mm trên camera GS — bằng đúng sai số thị sai mà bảng tính giả định. Vì vậy:</p>
+<ul>
+  <li>Dùng một thanh liền, cứng chống xoắn (ống carbon tiết diện vuông hoặc nhôm định hình), bắt hai camera bằng tấm đế in 3D có chốt định vị, không bắt trực tiếp lên vỏ mỏng.</li>
+  <li>Treo cả thanh qua đệm cao su chống rung xuống UAV hay sào, chứ không treo từng camera riêng.</li>
+  <li>Đặt trục quang song song và vuông góc với thanh bằng một dưỡng in 3D; sai lệch nhỏ còn lại để hiệu chuẩn xử lý.</li>
+  <li>Che nắng cho ống kính và để Pi 5 ở giữa thanh để cân bằng; cáp camera cố định dọc thanh để không rung giật cổng cắm.</li>
+</ul>
+</section>
+
+<section class="dsec" id="phan-mem">
+<h2>8. Phần mềm chụp</h2>
+<p>Hệ điều hành Raspberry Pi OS đi kèm bộ công cụ <code>rpicam-apps</code> và thư viện Python Picamera2, cả hai dựa trên libcamera. Kịch bản dưới đây mở hai camera, khoá phơi sáng và độ lợi (tắt tự động để hai mắt chụp cùng thông số), rồi mỗi lần chụp lưu ảnh RAW dạng DNG kèm dấu thời gian cảm biến vào một tệp nhật ký. Đây là điểm xuất phát; khi dùng kích phần cứng, vòng lặp chỉ cần đọc các khung mà camera trả về sau mỗi xung.</p>
+<pre><code># chup_lap_the.py — chụp đồng thời hai camera, lưu DNG + nhật ký thời gian
+import time, csv
+from picamera2 import Picamera2
+
+cams = [Picamera2(0), Picamera2(1)]
+for cam in cams:
+    cfg = cam.create_still_configuration(raw={}, buffer_count=2)
+    cam.configure(cfg)
+    cam.set_controls({"AeEnable": False, "AwbEnable": False,
+                      "ExposureTime": 500,      # micro giây: phơi ngắn chống nhoè
+                      "AnalogueGain": 2.0})
+    cam.start()
+time.sleep(1.0)  # chờ thông số ổn định
+
+with open("nhat_ky.csv", "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["cap", "ts_trai_ns", "ts_phai_ns", "lech_us"])
+    for i in range(200):
+        reqs = [cam.capture_request() for cam in cams]
+        ts = [r.get_metadata()["SensorTimestamp"] for r in reqs]
+        for side, r in zip(("L", "R"), reqs):
+            r.save_dng(f"{i:05d}_{side}.dng")
+            r.release()
+        w.writerow([i, ts[0], ts[1], (ts[1] - ts[0]) / 1000])
+        time.sleep(0.3)
+for cam in cams:
+    cam.stop()</code></pre>
+<p>Khi chưa có kích phần cứng, cột «lệch» trong nhật ký cho thấy hai camera lệch nhau bao nhiêu micro giây; với kích phần cứng, giá trị này phải gần như bằng không. Song song với kịch bản chụp, một tiến trình khác ghi luồng NMEA và thời điểm xung PPS từ mô-đun GNSS để sau này nội suy toạ độ tâm chụp cho từng cặp ảnh.</p>
+</section>
+
+<section class="dsec" id="hieu-chuan">
+<h2>9. Hiệu chuẩn lập thể</h2>
+<p>Hiệu chuẩn cho ra tham số trong (tiêu cự, điểm chính, méo) của từng camera, phép quay R và vectơ tịnh tiến T giữa hai camera. Làm theo trình tự sau, với ống kính đã khoá nét ở đúng khoảng cách sẽ chụp.</p>
+<ol>
+  <li>In một bảng ChArUco cỡ A3 hoặc lớn hơn, dán phẳng lên tấm cứng; đo lại cỡ ô thực bằng thước kẹp.</li>
+  <li>Chụp đồng bộ 40–60 cặp ảnh, xoay và nghiêng bảng ở nhiều góc, phủ kín mọi vùng của khung ảnh, đặc biệt là bốn góc nơi méo lớn nhất.</li>
+  <li>Hiệu chuẩn từng camera riêng (<code>cv2.calibrateCamera</code>), loại các ảnh có sai số chiếu lại lớn, chạy lại; mục tiêu dưới 0,3–0,5 điểm ảnh.</li>
+  <li>Chạy <code>cv2.stereoCalibrate</code> với tham số trong cố định (cờ <code>CALIB_FIX_INTRINSIC</code>) để lấy R, T; so độ dài |T| với khoảng cách đo bằng thước giữa hai ống kính — chênh vài milimét là chấp nhận được.</li>
+  <li>Tính ma trận nắn ảnh bằng <code>cv2.stereoRectify</code>, nắn thử một cặp ảnh và kẻ các đường ngang: cùng một điểm phải nằm trên cùng một hàng ở hai ảnh.</li>
+  <li>Hiệu chuẩn lại sau mỗi lần tháo lắp, va chạm hoặc vận chuyển xa; lưu tham số vào tệp có ngày tháng.</li>
+</ol>
+<pre><code>import cv2, numpy as np
+# objpts: toạ độ 3D các góc ô trên bảng; imgL, imgR: toạ độ ảnh tương ứng (đã phát hiện)
+rmsL, KL, DL, _, _ = cv2.calibrateCamera(objpts, imgL, size, None, None)
+rmsR, KR, DR, _, _ = cv2.calibrateCamera(objpts, imgR, size, None, None)
+rms, KL, DL, KR, DR, R, T, E, F = cv2.stereoCalibrate(
+    objpts, imgL, imgR, KL, DL, KR, DR, size, flags=cv2.CALIB_FIX_INTRINSIC)
+print("RMS:", rmsL, rmsR, rms, "  duong day (m):", np.linalg.norm(T))
+R1, R2, P1, P2, Q, _, _ = cv2.stereoRectify(KL, DL, KR, DR, size, R, T, alpha=0)
+# Q đổi ảnh thị sai thành toạ độ 3D: cv2.reprojectImageTo3D(disp, Q)</code></pre>
+</section>
+
+<section class="dsec" id="quy-trinh">
+<h2>10. Quy trình chụp và xử lý</h2>
+<h3>Chế độ A — chụp cặp đồng bộ ở độ cao thấp (sào, diều, UAV treo)</h3>
+<p>Mỗi cặp ảnh được nắn theo tham số hiệu chuẩn, sau đó tính bản đồ thị sai bằng thuật toán so khớp bán toàn cục (<code>cv2.StereoSGBM</code>) hoặc một mạng học sâu so khớp lập thể, rồi đổi sang độ cao bằng ma trận Q. Cách này cho mô hình độ cao tức thời của từng thời điểm, hợp để đo vật thể chuyển động hoặc theo dõi một vị trí cố định theo thời gian (bờ sông, bãi bồi, công trình).</p>
+<h3>Chế độ B — bay theo tuyến, xử lý toàn khối</h3>
+<p>UAV bay theo tuyến với độ phủ dọc 70–80% và ngang 60–70%, camera chụp đều đặn. Toàn bộ ảnh của cả hai mắt đưa vào COLMAP, OpenDroneMap hoặc Metashape như một khối ảnh bình thường; đường đáy đã biết giữa hai mắt được khai báo như ràng buộc khoảng cách giữa các tâm chụp, giúp mô hình có tỉ lệ đúng và bền hơn ở những vùng ít điểm đặc trưng. Toạ độ GNSS tâm chụp và vài điểm khống chế mặt đất vẫn cần để đưa mô hình vào hệ toạ độ quốc gia.</p>
+<div class="callout warn"><b>An toàn và pháp lý.</b> Trước khi bay UAV, kiểm tra quy định hiện hành về đăng ký thiết bị bay không người lái, xin phép vùng trời và các khu vực cấm bay ở nơi chụp (Nga, Việt Nam đều có quy định riêng và thường xuyên thay đổi). Với diều và sào, tránh xa đường dây điện. Cố định chắc pin và dây, vì một bộ phận rơi từ trên cao có thể gây thương tích.</div>
+</section>
+
+<section class="dsec" id="kiem-thu">
+<h2>11. Kiểm thử và các rủi ro chính</h2>
+<div class="tbl"><table>
+<tr><th>Rủi ro</th><th>Dấu hiệu</th><th>Cách xử lý</th></tr>
+<tr><td>Ống kính trôi nét, xoay sau va chạm</td><td>Sai số chiếu lại tăng, đường epipolar lệch hàng</td><td>Khoá vòng nét, kiểm tra nắn ảnh trên một cặp ảnh thử trước mỗi buổi chụp</td></tr>
+<tr><td>Khung xoắn do nhiệt, rung</td><td>Độ cao lệch có hệ thống theo hướng đường đáy</td><td>Thanh carbon, đệm cao su, hiệu chuẩn ở nhiệt độ gần nhiệt độ làm việc</td></tr>
+<tr><td>Mất đồng bộ</td><td>Cột «lệch» trong nhật ký lớn hoặc nhảy</td><td>Kích phần cứng, kiểm tra dây kích; loại các cặp lệch quá ngưỡng</td></tr>
+<tr><td>Nhoè chuyển động, màn trập cuộn</td><td>Biên mờ theo hướng bay, vật thẳng bị nghiêng</td><td>Phơi ngắn hơn, tăng độ lợi, bay chậm; ưu tiên camera GS</td></tr>
+<tr><td>Bề mặt đồng nhất, nước, bóng</td><td>Bản đồ thị sai thủng lỗ</td><td>Chụp lúc nắng xiên, tránh mặt nước phản chiếu; lọc kết quả theo độ tin cậy so khớp</td></tr>
+<tr><td>Quá nhiệt, sụt nguồn</td><td>Pi khởi động lại, mất ảnh</td><td>Tản nhiệt chủ động, nguồn 5 A, ghi ra SSD</td></tr>
+</table></div>
+<p>Thử nghiệm đo độ chính xác nên làm trên một bãi có vật đã biết kích thước (bậc thềm, hộp xếp chồng, các điểm khống chế đo bằng GNSS RTK hoặc máy toàn đạc), ở ba độ cao 5, 10, 20 m, rồi so sai số thực với cột σZ của bảng tính. Chênh lệch giữa thực tế và lý thuyết cho biết khâu nào còn yếu: đồng bộ, hiệu chuẩn hay so khớp ảnh.</p>
+</section>
+
+<section class="dsec" id="ke-hoach">
+<h2>12. Kế hoạch thực hiện 4 tuần</h2>
+<ul id="tasks">
+  <li class="task"><label><input type="checkbox" data-k="t1"><span><b>Tuần 1.</b> Mua linh kiện; chạy thử từng camera với rpicam-still; lấy nét và khoá ống kính; đo nhiễu bằng ảnh tối và ảnh phẳng.</span></label></li>
+  <li class="task"><label><input type="checkbox" data-k="t2"><span><b>Tuần 1.</b> In dưỡng và tấm đế, lắp hai camera lên thanh 30 cm, cố định cáp.</span></label></li>
+  <li class="task"><label><input type="checkbox" data-k="t3"><span><b>Tuần 2.</b> Chạy kịch bản chụp đôi; làm kích phần cứng theo tài liệu; kiểm tra đồng bộ bằng đồng hồ mili giây.</span></label></li>
+  <li class="task"><label><input type="checkbox" data-k="t4"><span><b>Tuần 2.</b> Nối GNSS (NMEA + PPS), ghi nhật ký thời gian và toạ độ.</span></label></li>
+  <li class="task"><label><input type="checkbox" data-k="t5"><span><b>Tuần 3.</b> Hiệu chuẩn lập thể bằng bảng ChArUco; đạt sai số chiếu lại dưới 0,5 px; nắn ảnh thử.</span></label></li>
+  <li class="task"><label><input type="checkbox" data-k="t6"><span><b>Tuần 3.</b> Tính bản đồ thị sai và mô hình độ cao cho cặp ảnh chụp từ cửa sổ tầng cao hoặc sào 5 m.</span></label></li>
+  <li class="task"><label><input type="checkbox" data-k="t7"><span><b>Tuần 4.</b> Chụp thử trên bãi có điểm khống chế ở 5, 10, 20 m; so sai số thực với bảng tính.</span></label></li>
+  <li class="task"><label><input type="checkbox" data-k="t8"><span><b>Tuần 4.</b> Viết báo cáo ngắn kèm hình: sơ đồ, bảng sai số, ảnh thị sai, mô hình độ cao — có thể phát triển thành bài báo về thiết bị chụp lập thể giá rẻ.</span></label></li>
+</ul>
+</section>
+
+<section class="dsec" id="tai-lieu">
+<h2>13. Tài liệu</h2>
+<ul>
+  <li>Raspberry Pi — <a href="https://www.raspberrypi.com/documentation/accessories/global-shutter-camera.html">Global Shutter Camera</a> (thông số IMX296, mục kích ngoài để đồng bộ nhiều camera).</li>
+  <li>Raspberry Pi — <a href="https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html">High Quality Camera</a> (chụp đồng bộ qua chân XVS, các dòng dtoverlay).</li>
+  <li>Raspberry Pi — <a href="https://www.raspberrypi.com/documentation/accessories/camera.html">Camera hardware</a> (bảng so sánh cảm biến, cỡ điểm ảnh) và <a href="https://www.raspberrypi.com/documentation/computers/camera_software.html">Camera software</a> (rpicam-apps, Picamera2).</li>
+  <li>Arducam — <a href="https://docs.arducam.com/Raspberry-Pi-Camera/Multi-Camera-CamArray/external-trigger/">External Trigger Mode</a> (ví dụ nối GPIO với chân kích của camera toàn cục).</li>
+  <li>OpenCV — <a href="https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html">Camera Calibration</a>, <a href="https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html">Depth Map from Stereo Images</a>.</li>
+  <li>Zhang Z. (2000) A flexible new technique for camera calibration. IEEE TPAMI 22(11). <a href="https://doi.org/10.1109/34.888718">doi:10.1109/34.888718</a></li>
+  <li>Haubeck K., Prinz T. (2013) A UAV-based low-cost stereo camera system for archaeological surveys — experiences from Doliche (Turkey). ISPRS Archives XL-1/W2, 195–200. <a href="https://doi.org/10.5194/isprsarchives-XL-1-W2-195-2013">doi:10.5194/isprsarchives-XL-1-W2-195-2013</a></li>
+  <li>Piras M., Grasso N., Abdul Jabbar A. (2017) UAV photogrammetric solution using a Raspberry Pi camera module and smart devices: test and results. ISPRS Archives XLII-2/W6, 289–296. <a href="https://doi.org/10.5194/isprs-archives-XLII-2-W6-289-2017">doi:10.5194/isprs-archives-XLII-2-W6-289-2017</a></li>
+  <li>Belcore E. et al. (2019) Raspberry Pi 3 multispectral low-cost sensor for UAV based remote sensing. ISPRS Archives XLII-2/W13, 207–214. <a href="https://doi.org/10.5194/isprs-archives-XLII-2-W13-207-2019">doi:10.5194/isprs-archives-XLII-2-W13-207-2019</a></li>
+  <li>Luxonis — <a href="https://docs.luxonis.com/hardware/products/OAK-D%20Pro%20W">OAK-D Pro W</a> (camera lập thể thương mại, đường đáy 7,5 cm, để so sánh thiết kế).</li>
+</ul>
+<p class="dfoot">Bảng ở mục 4 tính bằng các công thức trong hình 1 với tham số nêu trong bài; máy tính tương tác dùng đúng các công thức đó. Đây là sai số lý thuyết do đo thị sai, chưa gồm sai số hiệu chuẩn, đồng bộ và rung, nên sai số thực ngoài hiện trường thường lớn hơn.</p>
+</section>
+</article>
+</div>
+
+<script>
+(function(){
+'use strict';
+var CAM={gs:{nx:1456,p:3.45},hq:{nx:4056,p:1.55},cm3:{nx:4608,p:1.4},oak:{nx:1280,p:3.0}};
+var PRE={gs:[6,30],hq:[6,30],cm3:[4.74,30],oak:[2.64,7.5]};
+function $(i){return document.getElementById(i);}
+function num(i){return parseFloat(String($(i).value).replace(',','.'))||0;}
+function fmt(x,d){return x.toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:0});}
+function calc(){
+  var c=CAM[$('cCam').value],f=num('cF')/1000,B=num('cB')/100,H=num('cH'),sd=num('cS'),v=num('cV'),t=num('cT')/1000,p=c.p*1e-6;
+  if(!(f>0&&B>0&&H>0))return;
+  var fpx=f/p,gsd=H*p/f,W=H*c.nx*p/f,disp=fpx*B/H,sz=H*H/(fpx*B)*sd,ov=1-B/W,blur=v*t/gsd;
+  var o=[['GSD',fmt(gsd*100,2)+' cm','kích thước một điểm ảnh trên mặt đất',''],['Vệt phủ',fmt(W,1)+' m','theo phương đường đáy',''],['B/H',fmt(B/H,3),'tỉ số đường đáy / độ cao',''],
+    ['Thị sai',fmt(disp,1)+' px','của mặt đất ở độ cao H',disp<10?'bad':''],['Sai số độ cao σZ',fmt(sz*100,1)+' cm','lý thuyết, do đo thị sai',sz>0.2?'bad':(sz<0.05?'ok':'')],
+    ['Phủ chung',ov>0?fmt(ov*100,0)+'%':'không phủ','phần ảnh dùng được cho lập thể',ov<0.6?'bad':''],['Nhoè chuyển động',fmt(blur,2)+' px','v·t/GSD; nên dưới 0,5',blur>0.5?'bad':'ok']];
+  $('cOut').innerHTML=o.map(function(r){return '<div class="'+r[3]+'"><span>'+r[0]+'</span><b>'+r[1]+'</b><span>'+r[2]+'</span></div>';}).join('');
+  draw(c,f,sd);
+}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';}
+function draw(c,f,sd){
+  var cv=$('chart'),dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;
+  var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  var L=56,R=16,T=14,Bm=40,pw=w-L-R,ph=h-T-Bm,p=c.p*1e-6,fpx=f/p;
+  var Hmax=60,ymin=0.1,ymax=1000; // cm
+  function X(H){return L+pw*H/Hmax;}function Y(cm){return T+ph*(1-(Math.log10(cm)-Math.log10(ymin))/(Math.log10(ymax)-Math.log10(ymin)));}
+  g.font='12px '+css('--f-sans');g.fillStyle=css('--ink-3');g.strokeStyle=css('--rule');g.lineWidth=1;
+  [0.1,1,10,100,1000].forEach(function(v){var y=Y(v);g.beginPath();g.moveTo(L,y);g.lineTo(L+pw,y);g.stroke();g.textAlign='right';g.fillText(v>=1?String(v):'0,1',L-6,y+4);});
+  for(var H=0;H<=Hmax;H+=10){var x=X(H);g.beginPath();g.moveTo(x,T);g.lineTo(x,T+ph);g.stroke();g.textAlign='center';g.fillText(String(H),x,T+ph+16);}
+  g.fillStyle=css('--ink-2');g.textAlign='center';g.fillText('Độ cao chụp H (m)',L+pw/2,h-6);
+  g.save();g.translate(14,T+ph/2);g.rotate(-Math.PI/2);g.fillText('σZ (cm)',0,0);g.restore();
+  g.setLineDash([5,4]);g.strokeStyle=css('--ink-3');g.beginPath();g.moveTo(L,Y(10));g.lineTo(L+pw,Y(10));g.stroke();g.setLineDash([]);
+  var cols=[css('--t-opt'),css('--water'),css('--t-ai')],Bs=[0.15,0.30,0.50];
+  Bs.forEach(function(B,k){g.strokeStyle=cols[k];g.lineWidth=2.2;g.beginPath();var first=true;
+    for(var H=1;H<=Hmax;H+=0.5){var cm=H*H/(fpx*B)*sd*100;if(cm<ymin||cm>ymax){first=true;continue;}var x=X(H),y=Y(cm);if(first){g.moveTo(x,y);first=false;}else g.lineTo(x,y);}g.stroke();
+    var ly=T+12+k*18;g.beginPath();g.moveTo(L+12,ly);g.lineTo(L+36,ly);g.stroke();g.fillStyle=css('--ink');g.textAlign='left';g.fillText('B = '+(B*100)+' cm',L+42,ly+4);
+  });
+}
+$('cCam').addEventListener('change',function(){var p=PRE[this.value];$('cF').value=p[0];$('cB').value=p[1];calc();});
+document.querySelectorAll('#calc input').forEach(function(i){i.addEventListener('input',calc);});
+window.addEventListener('resize',calc);calc();
+// ô đánh dấu kế hoạch
+var K='ktt-camera-tasks-v1',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+document.querySelectorAll('#tasks input').forEach(function(cb){cb.checked=!!st[cb.dataset.k];cb.addEventListener('change',function(){st[cb.dataset.k]=cb.checked?1:0;try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}});});
+})();
+</script>
+</body>
+</html>

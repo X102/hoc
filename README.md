@@ -1,6 +1,6 @@
 # Kết nối tri thức
 
-Trang web tự học 6 tháng để chuẩn bị phỏng vấn xin việc, dựng từ tài liệu «Подготовка к работе»: Toán ứng dụng; Vật lý ứng dụng và tin học; UAV và xử lý ảnh; AI, vệ tinh và dữ liệu vũ trụ; Ngôn ngữ (Anh, Trung, Nga); kỹ năng nghiên cứu sinh; chuẩn bị phỏng vấn.
+Trang web tự học 6 tháng để chuẩn bị phỏng vấn xin việc, dựng từ tài liệu «Подготовка к работе»: Toán ứng dụng; Vật lý ứng dụng và tin học; UAV và xử lý ảnh; AI, vệ tinh và dữ liệu vũ trụ; Ngôn ngữ (Anh, Trung, Nga); kỹ năng nghiên cứu sinh; chuẩn bị phỏng vấn. Thêm hai chuyên đề tra cứu: Phong thủy và hiện tượng tự nhiên; Quang học, quang điện tử và chế tạo camera — cùng trang Cập nhật hằng ngày.
 
 Trang tĩnh thuần HTML/CSS/JavaScript, không cần máy chủ, không cần cài đặt. Mở `index.html` bằng trình duyệt là dùng được ngay; đưa lên GitHub Pages để học trên mọi thiết bị.
 
@@ -27,6 +27,21 @@ Hướng học thứ tám, nằm ngoài lộ trình phỏng vấn, để học v
 
 Dữ liệu nằm trong `assets/data-phongthuy.js`, cùng cấu trúc với `data.js` (thêm `doc` = liên kết tới phần tương ứng trong bài tổng hợp, `fl` = nhãn khung ý chính).
 
+## Hướng Quang học, quang điện tử và chế tạo camera
+
+Hướng học thứ chín (mã `opt`), thêm ngày 05/12/2026, để học và tra cứu dần:
+
+- **14 môn** chia thành Nền tảng (quang hình, quang học sóng và Fourier, đo bức xạ và bộ thu, quang điện tử bán dẫn), Nâng cao (cảm biến ảnh CCD/CMOS, thiết kế ống kính, chuỗi xử lý ảnh ISP, chế tạo và lắp ráp camera, hiệu chuẩn camera lập thể), Nghiên cứu (camera hàng không và lập thể cho UAV, chụp ảnh tính toán và cảm biến mới, đo kiểm camera), Công cụ và nguồn tin.
+- **Khoảng 80 tài liệu**: MIT OCW 2.71, chuyên ngành Optical Engineering của CU Boulder, EMVA 1288, Optiland, OpenCV, tài liệu camera Raspberry Pi, bài báo nền tảng có DOI, sách Nga và Anh.
+- **24 thẻ ôn tiếng Việt**, không trộn vào ôn phỏng vấn (bấm chip «Quang + camera» để ôn riêng).
+- **Bài thực hành** `hoc/camera-lap-the.html`: thiết kế bộ camera lập thể nhỏ gọn chụp từ trên cao (Raspberry Pi 5 + hai camera Global Shutter), có sơ đồ, bảng tính GSD, B/H, sai số độ cao, máy tính tương tác, mã chụp và hiệu chuẩn, kế hoạch 4 tuần.
+
+Dữ liệu nằm trong `assets/data-quanghoc.js`; trường mới `links` của hướng học = các nút liên kết riêng ở đầu trang hướng.
+
+## Trang Cập nhật hằng ngày
+
+`hoc/cap-nhat.html` (mục «Cập nhật» trên thanh điều hướng) gom cho mọi hướng học: bài báo mới nhất **tự tải từ khoảng 60 tạp chí** qua Crossref (tạp chí Anh, Nga, Việt có DOI), tin ngành và trang cập nhật để tích «đã xem hôm nay», danh mục arXiv của ngày, ô tìm bài mới nhất trên Google Scholar, КиберЛенинка, arXiv. Bài đăng sau lần xem trước được đánh dấu «mới»; có danh sách «Đọc sau» xuất ra Markdown, đếm chuỗi ngày cập nhật, và ô tự thêm tạp chí bằng ISSN. Mở `hoc/cap-nhat.html#opt` (hoặc `#uav`, `#ai`…) để vào thẳng một hướng.
+
 ## Đưa lên GitHub Pages
 
 1. Tạo repository mới trên GitHub, ví dụ `ketnoi-tri-thuc` (để Public).
@@ -51,6 +66,9 @@ assets/cards.js       thẻ câu hỏi phỏng vấn
 assets/data-phongthuy.js  chuyên đề Phong thủy: hướng học, môn, tài liệu, thẻ ôn
 hoc/phong-thuy.html   bài tổng hợp chuyên đề Phong thủy
 hoc/sach/             tủ sách nguyên văn (index.html + mỗi cuốn một trang)
+assets/data-quanghoc.js   hướng Quang học, quang điện tử, camera: môn, tài liệu, thẻ ôn
+hoc/camera-lap-the.html   bài thực hành camera lập thể chụp từ trên cao
+hoc/cap-nhat.html         cập nhật hằng ngày: bài báo mới, tin ngành cho mọi hướng
 assets/favicon.svg    biểu tượng
 ```
 
@@ -60,7 +78,7 @@ assets/favicon.svg    biểu tượng
 - Thêm vĩnh viễn cho mọi thiết bị: sửa `assets/data.js`, trong mảng `r` của môn thêm một dòng
   `['youtube', 'Tên video', 'https://…', 'ru', 'Ghi chú ngắn'],`
   Loại có thể là `course`, `youtube`, `rutube`, `vk`, `free`, `notes`, `book`, `paper`, `site`, `tool`, `data`, `practice`, `journal`, `law`, `job`. Sách bản in để url là `''`.
-- Thêm câu hỏi phỏng vấn: sửa `assets/cards.js`, mỗi thẻ có `id` không trùng, `t` (mã hướng: `math`, `phys`, `uav`, `ai`, `lang`, `research`, `career`), `s` (mã môn), `q`, `a`.
+- Thêm câu hỏi phỏng vấn: sửa `assets/cards.js`, mỗi thẻ có `id` không trùng, `t` (mã hướng: `math`, `phys`, `uav`, `ai`, `lang`, `research`, `career`, `fs`, `opt`), `s` (mã môn), `q`, `a`.
 
 Sau khi sửa, tải tệp mới lên GitHub (Upload files, ghi đè) là trang cập nhật.
 
