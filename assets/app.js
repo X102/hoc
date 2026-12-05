@@ -318,6 +318,12 @@ function findLinks(sid) {
   const set = FIND_SETS[(t && t.find) || 'tech'];
   return '<div class="find">' + set.map(k => { const f = FIND[k]; const q = f.q === 'e' ? (s.qe || s.en || s.ru) : f.q === 'z' ? (s.qz || s.qr || s.ru) : (s.qr || s.ru); return '<a href="' + esc(f.u(q)) + '" target="_blank" rel="noopener">' + f.n + '</a>'; }).join('') + '</div>';
 }
+function newLinks(sid) {
+  const s = SUB[sid]; const tid = (SUBTRACKS[sid] || [''])[0]; const t = TR[tid];
+  const qe = s.qe || s.en || s.ru, qr = s.qr || s.ru;
+  const tech = !t || t.find === 'tech' || t.find === 'geo';
+  return '<div class="find"><a href="https://scholar.google.com/scholar?q=' + enc(qe) + '&scisbd=1" target="_blank" rel="noopener">Google Scholar: mới nhất</a><a href="https://cyberleninka.ru/search?q=' + enc(qr) + '" target="_blank" rel="noopener">КиберЛенинка</a>' + (tech ? '<a href="https://arxiv.org/search/?query=' + enc(qe) + '&searchtype=all&order=-announced_date_first" target="_blank" rel="noopener">arXiv: mới nhất</a>' : '') + '<a href="hoc/cap-nhat.html#' + tid + '">Tạp chí và tin của hướng</a></div>';
+}
 function subjBody(sid) {
   const s = SUB[sid]; const list = RES[sid] || [];
   const groups = {}; list.forEach(r => (groups[r.type] = groups[r.type] || []).push(r));
@@ -338,6 +344,7 @@ function subjBody(sid) {
         '<a href="' + esc(FIND.rt.u(q)) + '" target="_blank" rel="noopener">RuTube: ' + esc(q) + '</a><a href="' + esc(FIND.ytr.u(q)) + '" target="_blank" rel="noopener">YouTube: ' + esc(q) + '</a><a href="' + esc(FIND.yte.u(qe)) + '" target="_blank" rel="noopener">YouTube: ' + esc(qe) + '</a><a href="' + esc(FIND.vk.u(q)) + '" target="_blank" rel="noopener">VK Видео: ' + esc(q) + '</a></div></div>';
     }
   });
+  h += '<div class="rgroup"><h4>' + icon('journal') + 'Bài mới nhất về môn này</h4>' + newLinks(sid) + '</div>';
   h += '<div class="rgroup"><h4>' + icon('globe') + 'Tìm thêm video và bài viết theo chủ đề</h4>' + findLinks(sid) + '</div>';
   h += '<div class="rgroup"><h4>' + icon('doc') + '<label for="note-' + sid + '">Ghi chú của bạn</label></h4><textarea class="note-area" id="note-' + sid + '" data-act="note" data-sid="' + sid + '" placeholder="Công thức, ý chính, câu hỏi còn vướng…">' + esc(S.notes[sid] || '') + '</textarea></div>';
   h += '<details class="more"><summary>Thêm link của bạn vào môn này</summary><form class="addform" data-act="add-res" data-sid="' + sid + '">' +
@@ -393,6 +400,7 @@ VIEWS.home = {
       '<section><div class="panel"><h3>Nhịp học</h3>' + statsH + '<div class="heat" id="heat" aria-label="Lịch học 26 tuần gần nhất"></div><p class="muted small" style="margin-top:6px">Mỗi ô là một ngày; màu càng đậm học càng lâu. Thời gian được ghi từ đồng hồ Pomodoro hoặc nhập tay ở trang Ghi chú.</p></div>' +
       '<div class="panel" style="margin-top:18px"><h3>Mức tự tin theo hướng</h3><svg class="radar" id="radar" viewBox="0 0 340 300" role="img" aria-label="Biểu đồ radar mức tự tin"></svg><p class="muted small">Trung bình số sao bạn tự chấm cho các môn. Đường nét đứt là mức 4 sao, đủ để trả lời phỏng vấn tự tin.</p></div></section></div>' +
       '<section class="sec"><div class="panel today-box" id="pickBox"></div></section>' +
+      '<section class="sec"><div class="panel"><h3>Cập nhật hằng ngày</h3><p class="muted small" style="margin:0 0 8px">Mọi lĩnh vực đều thay đổi từng ngày. Mỗi sáng mở bảng tin: bài báo mới tự tải từ các tạp chí của từng hướng, tin ngành, arXiv và tìm bài mới nhất theo từng môn.</p><div class="pill-row" style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="hoc/cap-nhat.html">Mở bảng tin chung</a>' + D.tracks.map(tr => '<a class="btn btn-sm" href="hoc/cap-nhat.html#' + tr.id + '" style="border-left:4px solid var(--t-' + tr.id + ')">' + esc(tr.short || tr.vi) + '</a>').join('') + '</div></div></section>' +
       '<section class="sec guide"><h2>Bắt đầu thế nào</h2><ol><li>Vào <a href="#/plan">Lộ trình</a>, đặt ngày phỏng vấn, số giờ mỗi tuần và chọn các hướng ưu tiên. Lịch tuần được sinh tự động và có thể xuất sang Google Calendar.</li><li>Mỗi buổi: mở môn của tuần, chọn một tài liệu, bấm «Học môn này 25 phút». Đánh dấu tài liệu đã xem, ghi chú ý chính ngay trong môn.</li><li>Cuối mỗi môn: tự chấm sao. Môn dưới 4 sao sẽ hiện trên radar để bạn quay lại.</li><li>Mỗi ngày 10 phút ở <a href="#/cards">Ôn phỏng vấn</a>; mỗi tuần một buổi phỏng vấn thử có hẹn giờ, đọc câu hỏi thành tiếng và ghi âm câu trả lời.</li><li>Thỉnh thoảng bấm biểu tượng cài đặt để xuất tệp sao lưu, phòng khi xoá dữ liệu trình duyệt.</li></ol></section></div>';
   },
   after() { drawHero(); drawHeat(); drawRadar(); drawPick(); }
@@ -521,7 +529,7 @@ VIEWS.track = {
     const levels = LEVELS.filter(L => (t.levels[L.id] || []).length);
     const tab = trackTab[t.id] && levels.find(L => L.id === trackTab[t.id]) ? trackTab[t.id] : levels[0].id;
     const p = trackProgress(t.id);
-    let h = '<div class="wrap page"><div class="track-head" style="color:var(--t-' + t.id + ')"><h1>' + esc(t.vi) + '</h1><div class="ru">' + esc(t.ru) + '</div><p>' + esc(t.desc) + '</p><p class="small">' + p.done + ' trên ' + p.n + ' môn đã xong, ' + p.doing + ' đang học.</p>' + (t.doc || t.lib || t.links ? '<p style="display:flex;gap:8px;flex-wrap:wrap">' + (t.doc ? '<a class="btn btn-sm" href="' + esc(t.doc) + '">Đọc bài tổng hợp đầy đủ</a>' : '') + (t.lib ? '<a class="btn btn-sm" href="' + esc(t.lib) + '">Tủ sách nguyên văn</a>' : '') + (t.links || []).map(l => '<a class="btn btn-sm" href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>').join('') + '</p>' : '') + '</div>';
+    let h = '<div class="wrap page"><div class="track-head" style="color:var(--t-' + t.id + ')"><h1>' + esc(t.vi) + '</h1><div class="ru">' + esc(t.ru) + '</div><p>' + esc(t.desc) + '</p><p class="small">' + p.done + ' trên ' + p.n + ' môn đã xong, ' + p.doing + ' đang học.</p>' + '<p style="display:flex;gap:8px;flex-wrap:wrap">' + (t.doc ? '<a class="btn btn-sm" href="' + esc(t.doc) + '">Đọc bài tổng hợp đầy đủ</a>' : '') + (t.lib ? '<a class="btn btn-sm" href="' + esc(t.lib) + '">Tủ sách nguyên văn</a>' : '') + (t.links || []).map(l => '<a class="btn btn-sm" href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>').join('') + '<a class="btn btn-sm" href="hoc/cap-nhat.html#' + t.id + '">Cập nhật hằng ngày: bài báo, tin mới của hướng này</a></p>' + '</div>';
     h += '<div class="tabs" role="tablist">' + levels.map(L => { const n = (t.levels[L.id] || []).reduce((a, g) => a + g[1].filter(s => SUB[s]).length, 0); return '<button role="tab" type="button" data-act="tab" data-tid="' + t.id + '" data-lv="' + L.id + '" aria-selected="' + (L.id === tab) + '">' + ((t.levelNames || {})[L.id] || [L.vi])[0] + ' <span class="muted">' + ((t.levelNames || {})[L.id] || [L.vi, L.ru])[1] + '</span><span class="n">' + n + '</span></button>'; }).join('') + '</div>';
     h += '<div role="tabpanel">';
     (t.levels[tab] || []).forEach(g => { if (g[0]) h += '<h3 class="grp-h">' + esc(g[0]) + '</h3>'; h += g[1].map(subjRow).join(''); });

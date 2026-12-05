@@ -40,7 +40,7 @@ Dữ liệu nằm trong `assets/data-quanghoc.js`; trường mới `links` của
 
 ## Trang Cập nhật hằng ngày
 
-`hoc/cap-nhat.html` (mục «Cập nhật» trên thanh điều hướng) gom cho mọi hướng học: bài báo mới nhất **tự tải từ khoảng 60 tạp chí** qua Crossref (tạp chí Anh, Nga, Việt có DOI), tin ngành và trang cập nhật để tích «đã xem hôm nay», danh mục arXiv của ngày, ô tìm bài mới nhất trên Google Scholar, КиберЛенинка, arXiv. Bài đăng sau lần xem trước được đánh dấu «mới»; có danh sách «Đọc sau» xuất ra Markdown, đếm chuỗi ngày cập nhật, và ô tự thêm tạp chí bằng ISSN. Mở `hoc/cap-nhat.html#opt` (hoặc `#uav`, `#ai`…) để vào thẳng một hướng.
+`hoc/cap-nhat.html` (mục «Cập nhật» trên thanh điều hướng, ô «Cập nhật hằng ngày» ở trang Tổng quan, nút trên đầu mọi trang hướng học và mục «Bài mới nhất về môn này» trong từng môn) dùng cho **mọi lĩnh vực của web**: danh sách hướng và môn đọc thẳng từ `assets/data*.js`, nên hướng thêm sau này tự có phần cập nhật (chỉ cần thêm dòng `<script>` nạp tệp dữ liệu mới ở cuối trang). Trang gom: bảng tin chung sắp theo ngày cho tất cả các hướng (lọc theo hướng, chỉ bài mới), bài báo mới nhất **tự tải từ 65 tạp chí** khi mở trang qua Crossref (tạp chí Anh, Nga, Việt có DOI), tin ngành và trang cập nhật để tích «đã xem hôm nay», danh mục arXiv của ngày, bảng theo dõi từng môn (mở sẵn Google Scholar sắp theo ngày, КиберЛенинка, arXiv theo từ khoá của môn), ô tìm bài mới nhất trên Google Scholar, КиберЛенинка, arXiv. Bài đăng sau lần xem trước được đánh dấu «mới»; có danh sách «Đọc sau» xuất ra Markdown, đếm chuỗi ngày cập nhật, và ô tự thêm tạp chí bằng ISSN. Mở `hoc/cap-nhat.html#opt` (hoặc `#uav`, `#ai`…) để vào thẳng một hướng.
 
 ## Đưa lên GitHub Pages
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cập nhật hằng ngày — tạp chí và tin khoa học · Kết nối tri thức</title>
-<meta name="description" content="Bài báo mới nhất tự tải từ các tạp chí khoa học (qua Crossref), tin ngành và trang cập nhật hằng ngày cho từng hướng học: toán, vật lý, UAV, AI và viễn thám, ngôn ngữ, nghiên cứu, việc làm, phong thủy, quang học và camera.">
+<title>Cập nhật hằng ngày — mọi lĩnh vực · Kết nối tri thức</title>
+<meta name="description" content="Bảng tin khoa học hằng ngày cho mọi hướng học và mọi môn của Kết nối tri thức: bài báo mới tự tải từ tạp chí (Crossref), tin ngành, arXiv, tìm bài mới nhất theo từng môn.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,19 +16,37 @@
   .dtop-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .dtop a.back{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
   .tchips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
-  .tchip{font:500 .85rem var(--f-sans);padding:.25em .65em;border:1px solid var(--rule);border-radius:999px;background:var(--paper-3);color:var(--ink);text-decoration:none;white-space:nowrap}
+  .tchip{font:500 .85rem var(--f-sans);padding:.25em .65em;border:1px solid var(--rule);border-radius:999px;background:var(--paper-3);color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer}
   .tchip:hover{border-color:var(--ink-3)}
+  .tchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .tchip .dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.35em;vertical-align:.05em}
+  .tchip .cnt{font:700 .72rem var(--f-sans);background:var(--water);color:#fff;border-radius:999px;padding:0 .45em;margin-left:.35em}
+  .tchip .cnt:empty{display:none}
   .nwrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
   .nwrap h1{font:800 2rem/1.2 var(--f-serif);margin:0 0 6px}
-  .lead{color:var(--ink-2);max-width:80ch;margin:0 0 14px}
-  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);margin:0 0 18px}
-  .bar .stat{font-weight:700}
-  .bar label{font-size:.9rem;color:var(--ink-2)}
-  .bar select,.bar input{font:inherit;font-size:.9rem;padding:.25em .4em;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+  .lead{color:var(--ink-2);max-width:82ch;margin:0 0 14px}
+  .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);margin:0 0 18px}
+  .ctl .stat{font-weight:700}
+  .ctl label{font-size:.9rem;color:var(--ink-2)}
+  .ctl select{font:inherit;font-size:.9rem;padding:.25em .4em;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
   .prog{height:4px;background:var(--paper-2);border-radius:4px;overflow:hidden;flex:1 1 160px;min-width:120px}
   .prog > i{display:block;height:100%;width:0;background:var(--water);transition:width .2s}
-  section.trk{border-top:3px solid var(--c);margin:26px 0 0;padding-top:10px;scroll-margin-top:120px}
+  .btn-sm{font-size:.85rem;padding:.3em .7em}
+  #feed{border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--paper-3);padding:12px 16px;margin:0 0 10px}
+  #feed h2{font:700 1.35rem/1.2 var(--f-serif);margin:0 0 4px}
+  .fchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .fopts{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;color:var(--ink-2);margin:0 0 6px}
+  ol.flist{margin:0;padding:0;list-style:none}
+  ol.flist li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule-2);font-size:.93rem;line-height:1.4}
+  ol.flist li:last-child{border-bottom:0}
+  ol.flist .dot{width:10px;height:10px;border-radius:50%;margin-top:.4em}
+  ol.flist a{color:var(--ink);text-decoration:none}
+  ol.flist a:hover{color:var(--water);text-decoration:underline}
+  ol.flist .m{display:block;color:var(--ink-3);font-size:.82rem}
+  ol.flist .nw{font:700 .72rem var(--f-sans);color:var(--water);margin-right:.3em}
+  .more-feed{margin-top:8px}
+  #feedMore[hidden]{display:none}
+  section.trk{border-top:3px solid var(--c);margin:28px 0 0;padding-top:10px;scroll-margin-top:120px}
   section.trk > header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
   section.trk h2{font:700 1.45rem/1.2 var(--f-serif);color:var(--c);margin:0}
   section.trk .ru{color:var(--ink-3);font-size:.92rem}
@@ -36,11 +54,11 @@
   .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:10px}
   @media (max-width:900px){.cols{grid-template-columns:1fr}}
   h3.sub{font:700 .82rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:6px 0 8px}
-  .jr{border:1px solid var(--rule-2);border-radius:var(--radius-m);margin:0 0 8px;background:var(--paper-3)}
-  .jr > summary{cursor:pointer;padding:7px 10px;display:flex;gap:8px;align-items:center;list-style:none}
-  .jr > summary::-webkit-details-marker{display:none}
-  .jr > summary::before{content:'▸';color:var(--ink-3);transition:transform .15s}
-  .jr[open] > summary::before{transform:rotate(90deg)}
+  details.jr,details.subs{border:1px solid var(--rule-2);border-radius:var(--radius-m);margin:0 0 8px;background:var(--paper-3)}
+  details.jr > summary,details.subs > summary{cursor:pointer;padding:7px 10px;display:flex;gap:8px;align-items:center;list-style:none;flex-wrap:wrap}
+  details.jr > summary::-webkit-details-marker,details.subs > summary::-webkit-details-marker{display:none}
+  details.jr > summary::before,details.subs > summary::before{content:'▸';color:var(--ink-3);transition:transform .15s}
+  details[open] > summary::before{transform:rotate(90deg)}
   .jr .jn{font-weight:700}
   .jr .jm{color:var(--ink-3);font-size:.82rem}
   .jr .new{margin-left:auto;font:700 .75rem var(--f-sans);background:var(--water);color:#fff;border-radius:999px;padding:.1em .55em}
@@ -51,10 +69,16 @@
   .jr li.fresh::marker{color:var(--water);font-weight:700}
   .jr li a{color:var(--ink);text-decoration:none}
   .jr li a:hover{color:var(--water);text-decoration:underline}
-  .jr .later{border:0;background:none;color:var(--ink-3);cursor:pointer;font-size:.95rem;padding:0 .2em}
-  .jr .later.on{color:#D99A00}
-  .jr .err{color:var(--ink-3);font-size:.88rem;padding:0 12px 10px 34px}
-  .jr .home{font-size:.82rem;padding:0 12px 10px 34px}
+  .later{border:0;background:none;color:var(--ink-3);cursor:pointer;font-size:.95rem;padding:0 .2em}
+  .later.on{color:#D99A00}
+  .jr .err{color:var(--ink-3);font-size:.88rem;padding:0 12px 10px 34px;margin:0}
+  .jr .home{font-size:.82rem;padding:0 12px 10px 34px;margin:0}
+  .subs table{border-collapse:collapse;width:100%;font-size:.88rem}
+  .subs td{padding:5px 10px;border-top:1px solid var(--rule-2);vertical-align:top}
+  .subs td.l{white-space:nowrap}
+  .subs td.l a{margin-right:8px}
+  .subs .sn{color:var(--ink)}
+  .subs .sr{display:block;color:var(--ink-3);font-size:.8rem}
   ul.src{list-style:none;margin:0;padding:0}
   ul.src li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--rule-2)}
   ul.src li:last-child{border-bottom:0}
@@ -64,13 +88,12 @@
   .qs{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap}
   .qs input{flex:1 1 180px;font:inherit;font-size:.92rem;padding:.35em .6em;border:1px solid var(--rule);border-radius:6px;background:var(--paper-3);color:var(--ink)}
   .qs .btn{font-size:.82rem;padding:.3em .6em}
-  .btn-sm{font-size:.85rem;padding:.3em .7em}
   #laterBox{border:1px solid var(--rule);border-radius:var(--radius-m);padding:10px 14px;background:var(--paper-3);margin:0 0 10px}
   #laterBox ol{margin:6px 0;padding-left:1.4em}
   #laterBox li{font-size:.92rem;margin:3px 0}
   .addj{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:.9rem}
   .addj input,.addj select{font:inherit;font-size:.88rem;padding:.25em .4em;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
-  @media (max-width:700px){.dtop{position:static}section.trk{scroll-margin-top:8px}}
+  @media (max-width:700px){.dtop{position:static}section.trk{scroll-margin-top:8px}.subs td.l{white-space:normal}}
   .foot2{color:var(--ink-3);font-size:.86rem;margin-top:40px;padding-top:12px;border-top:1px solid var(--rule)}
 </style>
 </head>
@@ -83,17 +106,26 @@
 </header>
 
 <main class="nwrap">
-  <h1>Cập nhật hằng ngày</h1>
-  <p class="lead">Mọi lĩnh vực đều thay đổi từng ngày. Trang này gom cho mỗi hướng học ba thứ: <b>bài báo mới nhất</b> tự tải từ các tạp chí qua Crossref (cơ sở dữ liệu DOI mở), <b>tin ngành</b> và trang cập nhật thường xuyên để tích «đã xem hôm nay», và <b>ô tìm bài mới nhất</b> theo chủ đề trên Google Scholar, КиберЛенинка, arXiv. Bài đăng sau lần anh xem trước được đánh dấu «mới».</p>
+  <h1>Cập nhật hằng ngày — mọi lĩnh vực</h1>
+  <p class="lead">Trang này lấy danh sách hướng học và môn học trực tiếp từ dữ liệu của web, nên mọi lĩnh vực — kể cả hướng thêm sau này — đều có phần cập nhật riêng. Mỗi hướng có <b>bài báo mới</b> tự tải từ các tạp chí qua Crossref, <b>tin ngành</b> để tích «đã xem hôm nay», <b>arXiv của ngày</b>, và <b>theo dõi từng môn</b>: mở sẵn kết quả mới nhất trên Google Scholar, КиберЛенинка, arXiv theo từ khoá của môn. Bảng tin chung ở đầu trang gom bài mới của tất cả các hướng, sắp theo ngày.</p>
 
-  <div class="bar" role="region" aria-label="Điều khiển">
+  <div class="ctl" role="region" aria-label="Điều khiển">
     <span>Hôm nay <span class="stat" id="dDate"></span>: đã xem <span class="stat" id="dDone">0</span> nguồn · chuỗi <span class="stat" id="dStreak">0</span> ngày</span>
-    <button class="btn btn-primary btn-sm" id="loadAll" type="button">Tải bài mới tất cả tạp chí</button>
+    <button class="btn btn-primary btn-sm" id="loadAll" type="button">Tải lại bài mới mọi tạp chí</button>
+    <label><input type="checkbox" id="auto"> Tự tải khi mở trang</label>
     <label>Số bài mỗi tạp chí <select id="rows"><option>3</option><option selected>5</option><option>8</option><option>12</option></select></label>
     <label>Trong <select id="days"><option value="7">7 ngày</option><option value="30" selected>30 ngày</option><option value="90">90 ngày</option><option value="0">không giới hạn</option></select></label>
     <div class="prog" aria-hidden="true"><i id="prog"></i></div>
     <span class="muted" id="status" role="status" aria-live="polite"></span>
   </div>
+
+  <section id="feed" aria-labelledby="feedH">
+    <h2 id="feedH">Bảng tin chung</h2>
+    <div class="fchips" id="fchips"></div>
+    <div class="fopts"><label><input type="checkbox" id="onlyNew"> Chỉ bài mới từ lần xem trước</label><span id="fcount"></span></div>
+    <ol class="flist" id="flist"></ol>
+    <button class="btn btn-sm more-feed" id="feedMore" type="button" hidden>Xem thêm</button>
+  </section>
 
   <div id="laterBox" hidden>
     <b>★ Đọc sau</b> <span class="muted" id="laterN"></span>
@@ -106,7 +138,7 @@
 
   <section class="trk" style="--c:var(--ink-2)" id="them">
     <header><h2>Thêm tạp chí của riêng anh</h2></header>
-    <p class="muted">Nhập ISSN (in hoặc điện tử) của tạp chí có DOI trên Crossref, chọn hướng học. Trang kiểm tra tên tạp chí rồi thêm vào danh sách; lưu trong trình duyệt này.</p>
+    <p class="muted">Nhập ISSN (in hoặc điện tử) của tạp chí có DOI trên Crossref, chọn hướng học. Trang kiểm tra tên tạp chí rồi thêm vào hướng đó; lưu trong trình duyệt này.</p>
     <div class="addj">
       <input id="addIssn" placeholder="ISSN, ví dụ 2412-6179" size="16">
       <select id="addTrack"></select>
@@ -115,49 +147,63 @@
     </div>
   </section>
 
-  <p class="foot2">Bài báo lấy trực tiếp từ <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref REST API</a> mỗi lần anh bấm tải (lưu tạm 6 giờ để khỏi tải lại). Tạp chí nộp dữ liệu cho Crossref chậm vài ngày; tạp chí Nga thường đăng theo số nên «mới» có thể cách nhau vài tuần. Tiến độ «đã xem» lưu trong trình duyệt (khoá <code>ktt-news-v1</code>). Danh sách nguồn kiểm tra ngày 05/12/2026.</p>
+  <p class="foot2">Bài báo lấy trực tiếp từ <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref REST API</a> (lưu tạm 6 giờ để khỏi tải lại). Tạp chí nộp dữ liệu cho Crossref chậm vài ngày; tạp chí Nga thường đăng theo số nên «mới» có thể cách nhau vài tuần; tạp chí không có DOI thì chỉ có liên kết. Danh sách hướng học và môn học đọc từ <code>assets/data*.js</code>; khi thêm tệp dữ liệu hướng học mới, thêm một dòng <code>&lt;script&gt;</code> tương ứng ở cuối trang này. Tiến độ «đã xem» lưu trong trình duyệt (khoá <code>ktt-news-v1</code>). Nguồn kiểm tra ngày 05/12/2026.</p>
 </main>
 
+<script>window.KTT_CARDS = window.KTT_CARDS || [];</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/data-phongthuy.js"></script>
+<script src="../assets/data-quanghoc.js"></script>
 <script>
 (function(){
 'use strict';
-/* ===== Danh mục nguồn theo hướng học ===== */
-// j: [ISSN, tên hiển thị, trang tạp chí]; n: [tên, url, ghi chú]; q: từ khoá gợi ý; ax: danh mục arXiv
-var T = [
- {id:'opt', vi:'Quang học, quang điện tử, camera', ru:'Оптика и камеры', c:'var(--t-opt)', q:'stereo camera UAV calibration',
-  ax:['physics.optics','eess.IV'],
-  j:[['1094-4087','Optics Express','https://opg.optica.org/oe/'],['2155-3165','Applied Optics','https://opg.optica.org/ao/'],['1539-4794','Optics Letters','https://opg.optica.org/ol/'],['2334-2536','Optica','https://opg.optica.org/optica/'],['1749-4893','Nature Photonics','https://www.nature.com/nphoton/'],['2047-7538','Light: Science & Applications','https://www.nature.com/lsa/'],['0143-8166','Optics and Lasers in Engineering',''],['1560-2303','Optical Engineering (SPIE)',''],['1424-8220','Sensors (MDPI)','https://www.mdpi.com/journal/sensors'],['1558-1748','IEEE Sensors Journal',''],['2304-6732','Photonics (MDPI)','https://www.mdpi.com/journal/photonics'],['1863-8899','Laser & Photonics Reviews',''],['2412-6179','Компьютерная оптика','https://www.computeroptics.ru/'],['1070-9762','Journal of Optical Technology (Оптический журнал)','https://opticjourn.ru/'],['0021-3454','Известия вузов. Приборостроение','https://pribor.ifmo.ru/'],['2226-1494','Научно-технический вестник ИТМО','https://ntv.ifmo.ru/']],
-  n:[['optics.org — tin công nghiệp quang tử','https://optics.org/news','EN, cập nhật hằng ngày'],['Phys.org — Optics & Photonics','https://phys.org/physics-news/optics-photonics/','EN, tin nghiên cứu'],['Image Sensors World','https://image-sensors-world.blogspot.com/','EN, tin cảm biến ảnh'],['Harvest Imaging Blog (A. Theuwissen)','https://harvestimaging.com/blog/','EN, cảm biến ảnh'],['Photonics.com','https://www.photonics.com/','EN, tạp chí Photonics Spectra'],['Laser Focus World','https://www.laserfocusworld.com/','EN'],['Raspberry Pi News — camera, phần cứng mới','https://www.raspberrypi.com/news/','EN'],['Фотоника — журнал và tin ngành','https://www.photonics.su/','RU'],['arXiv physics.optics — bài mới hôm nay','https://arxiv.org/list/physics.optics/new','EN, bản thảo'],['arXiv eess.IV — xử lý ảnh, video','https://arxiv.org/list/eess.IV/new','EN, bản thảo']]},
- {id:'uav', vi:'UAV và xử lý ảnh', ru:'БПЛА и обработка изображений', c:'var(--t-uav)', q:'UAV photogrammetry', ax:['cs.RO','cs.CV'],
+/* ===== Nguồn tuyển chọn theo mã hướng học =====
+   j: [ISSN, tên, trang tạp chí]; n: [tên, url, ghi chú]; q: chủ đề gợi ý; ax: danh mục arXiv.
+   Hướng nào chưa có ở đây vẫn được hiện (từ dữ liệu web) với phần theo dõi từng môn. */
+var SRC = {
+ math:{q:'numerical methods optimization', ax:['math.NA','math.OC','stat.ML'],
+  j:[['0036-1445','SIAM Review',''],['0021-9991','Journal of Computational Physics',''],['0965-5425','Computational Mathematics and Mathematical Physics',''],['0044-4669','Журнал вычислительной математики и математической физики',''],['0234-0879','Математическое моделирование',''],['0167-2789','Physica D: Nonlinear Phenomena','']],
+  n:[['Quanta Magazine — Mathematics','https://www.quantamagazine.org/mathematics/','EN, phổ biến khoa học'],['arXiv math.NA — giải tích số','https://arxiv.org/list/math.NA/new','EN'],['arXiv math.OC — tối ưu, điều khiển','https://arxiv.org/list/math.OC/new','EN'],['arXiv stat.ML — thống kê học máy','https://arxiv.org/list/stat.ML/new','EN']]},
+ phys:{q:'applied physics sensors', ax:['physics.app-ph','physics.ins-det'],
+  j:[['0031-9007','Physical Review Letters',''],['2470-0045','Physical Review E',''],['1468-4780','Physics-Uspekhi','https://ufn.ru/'],['0042-1294','Успехи физических наук','https://ufn.ru/'],['1361-6528','Nanotechnology',''],['0002-9505','American Journal of Physics','']],
+  n:[['Phys.org — Physics','https://phys.org/physics-news/','EN'],['Quanta Magazine — Physics','https://www.quantamagazine.org/physics/','EN'],['Элементы — новости науки','https://elementy.ru/novosti_nauki','RU'],['N + 1','https://nplus1.ru/','RU'],['arXiv physics.app-ph — vật lý ứng dụng','https://arxiv.org/list/physics.app-ph/new','EN']]},
+ uav:{q:'UAV photogrammetry', ax:['cs.RO','cs.CV'],
   j:[['2504-446X','Drones (MDPI)','https://www.mdpi.com/journal/drones'],['0924-2716','ISPRS Journal of Photogrammetry and Remote Sensing',''],['1477-9730','The Photogrammetric Record',''],['1556-4967','Journal of Field Robotics',''],['0536-101X','Известия вузов. Геодезия и аэрофотосъёмка (МИИГАиК)',''],['0016-7126','Геодезия и картография','']],
   n:[['sUAS News','https://www.suasnews.com/','EN, tin UAV'],['GIM International — trắc địa, bản đồ, UAV','https://www.gim-international.com/','EN'],['DroneDJ','https://dronedj.com/','EN'],['ArduPilot Discourse — cộng đồng lái tự động','https://discuss.ardupilot.org/','EN'],['arXiv cs.RO — robot, UAV','https://arxiv.org/list/cs.RO/new','EN, bản thảo']]},
- {id:'ai', vi:'AI, vệ tinh và dữ liệu vũ trụ', ru:'ИИ и данные ДЗЗ', c:'var(--t-ai)', q:'land cover change detection Sentinel-2 deep learning', ax:['cs.CV','cs.LG'],
+ ai:{q:'land cover change detection Sentinel-2 deep learning', ax:['cs.CV','cs.LG'],
   j:[['0034-4257','Remote Sensing of Environment',''],['1558-0644','IEEE Transactions on Geoscience and Remote Sensing',''],['2072-4292','Remote Sensing (MDPI)','https://www.mdpi.com/journal/remotesensing'],['1569-8432','Int. J. Applied Earth Observation and Geoinformation',''],['0273-1177','Advances in Space Research',''],['1939-3539','IEEE TPAMI',''],['2522-5839','Nature Machine Intelligence','https://www.nature.com/natmachintell/'],['0031-3203','Pattern Recognition',''],['1941-0042','IEEE Transactions on Image Processing',''],['2070-7401','Современные проблемы ДЗЗ из космоса','http://jr.rse.cosmos.ru/'],['0205-9614','Исследование Земли из космоса',''],['2615-9783','Vietnam Journal of Earth Sciences','']],
   n:[['Hugging Face Daily Papers — bài AI nổi bật mỗi ngày','https://huggingface.co/papers','EN'],['arXiv cs.CV — thị giác máy tính','https://arxiv.org/list/cs.CV/new','EN, bản thảo'],['arXiv cs.LG — học máy','https://arxiv.org/list/cs.LG/new','EN, bản thảo'],['NASA Earthdata — tin, dữ liệu mới','https://www.earthdata.nasa.gov/news','EN'],['ESA — Observing the Earth','https://www.esa.int/Applications/Observing_the_Earth','EN'],['Copernicus — tin','https://www.copernicus.eu/en/news','EN'],['Хабр — Машинное обучение','https://habr.com/ru/hubs/machine_learning/','RU']]},
- {id:'math', vi:'Toán ứng dụng', ru:'Прикладная математика', c:'var(--t-math)', q:'numerical methods optimization', ax:['math.NA','math.OC','stat.ML'],
-  j:[['0036-1445','SIAM Review',''],['0021-9991','Journal of Computational Physics',''],['0167-2789','Physica D: Nonlinear Phenomena',''],['0234-0879','Математическое моделирование','']],
-  n:[['Quanta Magazine — Mathematics','https://www.quantamagazine.org/mathematics/','EN, phổ biến khoa học'],['arXiv math.NA — giải tích số','https://arxiv.org/list/math.NA/new','EN'],['arXiv math.OC — tối ưu, điều khiển','https://arxiv.org/list/math.OC/new','EN'],['arXiv stat.ML — thống kê học máy','https://arxiv.org/list/stat.ML/new','EN']]},
- {id:'phys', vi:'Vật lý ứng dụng và tin học', ru:'Прикладная физика', c:'var(--t-phys)', q:'applied physics sensors', ax:['physics.app-ph'],
-  j:[['0031-9007','Physical Review Letters',''],['2470-0045','Physical Review E',''],['1468-4780','Physics-Uspekhi (Успехи физических наук)','https://ufn.ru/'],['1361-6528','Nanotechnology','']],
-  n:[['Phys.org — Physics','https://phys.org/physics-news/','EN'],['Quanta Magazine — Physics','https://www.quantamagazine.org/physics/','EN'],['Элементы — новости науки','https://elementy.ru/novosti_nauki','RU'],['N + 1','https://nplus1.ru/','RU'],['arXiv physics.app-ph — vật lý ứng dụng','https://arxiv.org/list/physics.app-ph/new','EN']]},
- {id:'research', vi:'Kỹ năng nghiên cứu sinh', ru:'Наука и аспирантура', c:'var(--t-research)', q:'research methodology reproducibility', ax:[],
-  j:[['0028-0836','Nature','https://www.nature.com/nature/'],['1095-9203','Science','https://www.science.org/journal/science'],['2662-8449','Nature Reviews Methods Primers',''],['2045-2322','Scientific Reports','']],
-  n:[['Nature — News','https://www.nature.com/news','EN, tin khoa học, chính sách'],['Science — News','https://www.science.org/news','EN'],['Retraction Watch — bài bị rút, liêm chính','https://retractionwatch.com/','EN'],['Индикатор','https://indicator.ru/','RU'],['Научная Россия','https://scientificrussia.ru/','RU'],['ВАК Минобрнауки — tin, danh mục tạp chí','https://vak.minobrnauki.gov.ru/','RU'],['Tia Sáng — tạp chí khoa học, chính sách','https://tiasang.com.vn/','VI']]},
- {id:'career', vi:'Chuẩn bị phỏng vấn, việc làm', ru:'Работа и карьера', c:'var(--t-career)', q:'', ax:[], j:[],
-  n:[['hh.ru — việc «фотограмметрия»','https://hh.ru/search/vacancy?text=%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F','RU'],['hh.ru — việc «ДЗЗ»','https://hh.ru/search/vacancy?text=%D0%94%D0%97%D0%97','RU'],['hh.ru — việc «компьютерное зрение»','https://hh.ru/search/vacancy?text=%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%BE%D0%B5+%D0%B7%D1%80%D0%B5%D0%BD%D0%B8%D0%B5','RU'],['hh.ru — việc «оптик-конструктор»','https://hh.ru/search/vacancy?text=%D0%BE%D0%BF%D1%82%D0%B8%D0%BA','RU'],['Хабр Карьера — việc kỹ thuật','https://career.habr.com/vacancies','RU']]},
- {id:'lang', vi:'Ngôn ngữ: Anh, Trung, Nga', ru:'Языки', c:'var(--t-lang)', q:'', ax:[], j:[],
+ lang:{q:'language learning technology', ax:['cs.CL'],
+  j:[['1094-3501','Language Learning & Technology',''],['0958-8221','Computer Assisted Language Learning',''],['0958-3440','ReCALL',''],['0346-251X','System (học và dạy ngoại ngữ)',''],['0131-615X','Русский язык за рубежом',''],['0373-658X','Вопросы языкознания','']],
   n:[['BBC Learning English — bài mới mỗi ngày','https://www.bbc.co.uk/learningenglish','EN'],['VOA Learning English — tin tiếng Anh chậm','https://learningenglish.voanews.com/','EN'],['Chinese Grammar Wiki','https://resources.allsetlearning.com/chinese/grammar/','ZH'],['Грамота.ру — tra cứu, bài tiếng Nga','https://gramota.ru/','RU'],['Arzamas — bài giảng văn hoá, khoa học bằng tiếng Nga','https://arzamas.academy/','RU']]},
- {id:'fs', vi:'Phong thủy và hiện tượng tự nhiên', ru:'Фэншуй и природные явления', c:'var(--t-fs)', q:'natural hazards settlement landscape', ax:[],
-  j:[['0272-4944','Journal of Environmental Psychology',''],['0169-2046','Landscape and Urban Planning',''],['1573-0840','Natural Hazards','']],
-  n:[['ReliefWeb — thiên tai đang diễn ra','https://reliefweb.int/disasters','EN'],['NASA Earth Observatory','https://earthobservatory.nasa.gov/','EN'],['Phys.org — Earth','https://phys.org/earth-news/','EN'],['Trung tâm Dự báo KTTV quốc gia','https://nchmf.gov.vn/','VI']]}
-];
+ research:{q:'research methodology reproducibility', ax:[],
+  j:[['0028-0836','Nature','https://www.nature.com/nature/'],['1095-9203','Science','https://www.science.org/journal/science'],['2662-8449','Nature Reviews Methods Primers',''],['2045-2322','Scientific Reports',''],['0138-9130','Scientometrics',''],['0048-7333','Research Policy','']],
+  n:[['Nature — News','https://www.nature.com/news','EN, tin khoa học, chính sách'],['Science — News','https://www.science.org/news','EN'],['Retraction Watch — bài bị rút, liêm chính','https://retractionwatch.com/','EN'],['Индикатор','https://indicator.ru/','RU'],['Научная Россия','https://scientificrussia.ru/','RU'],['ВАК Минобрнауки — tin, danh mục tạp chí','https://vak.minobrnauki.gov.ru/','RU'],['Tia Sáng — tạp chí khoa học, chính sách','https://tiasang.com.vn/','VI']]},
+ career:{q:'job interview selection assessment', ax:[],
+  j:[['0965-075X','International Journal of Selection and Assessment',''],['0031-5826','Personnel Psychology',''],['0001-8791','Journal of Vocational Behavior','']],
+  n:[['hh.ru — việc «фотограмметрия»','https://hh.ru/search/vacancy?text=%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F','RU'],['hh.ru — việc «ДЗЗ»','https://hh.ru/search/vacancy?text=%D0%94%D0%97%D0%97','RU'],['hh.ru — việc «компьютерное зрение»','https://hh.ru/search/vacancy?text=%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%BE%D0%B5+%D0%B7%D1%80%D0%B5%D0%BD%D0%B8%D0%B5','RU'],['hh.ru — việc «ГИС»','https://hh.ru/search/vacancy?text=%D0%93%D0%98%D0%A1','RU'],['Хабр Карьера — việc kỹ thuật','https://career.habr.com/vacancies','RU']]},
+ fs:{q:'natural hazards settlement landscape', ax:[],
+  j:[['0272-4944','Journal of Environmental Psychology',''],['0169-2046','Landscape and Urban Planning',''],['1573-0840','Natural Hazards',''],['1995-4255','Contemporary Problems of Ecology','']],
+  n:[['ReliefWeb — thiên tai đang diễn ra','https://reliefweb.int/disasters','EN'],['NASA Earth Observatory','https://earthobservatory.nasa.gov/','EN'],['Phys.org — Earth','https://phys.org/earth-news/','EN'],['Trung tâm Dự báo KTTV quốc gia','https://nchmf.gov.vn/','VI']]},
+ opt:{q:'stereo camera UAV calibration', ax:['physics.optics','eess.IV'],
+  j:[['1094-4087','Optics Express','https://opg.optica.org/oe/'],['2155-3165','Applied Optics','https://opg.optica.org/ao/'],['1539-4794','Optics Letters','https://opg.optica.org/ol/'],['2334-2536','Optica','https://opg.optica.org/optica/'],['1749-4893','Nature Photonics','https://www.nature.com/nphoton/'],['2047-7538','Light: Science & Applications','https://www.nature.com/lsa/'],['0143-8166','Optics and Lasers in Engineering',''],['1560-2303','Optical Engineering (SPIE)',''],['1424-8220','Sensors (MDPI)','https://www.mdpi.com/journal/sensors'],['1558-1748','IEEE Sensors Journal',''],['2304-6732','Photonics (MDPI)','https://www.mdpi.com/journal/photonics'],['1863-8899','Laser & Photonics Reviews',''],['2412-6179','Компьютерная оптика','https://www.computeroptics.ru/'],['1070-9762','Journal of Optical Technology (Оптический журнал)','https://opticjourn.ru/'],['0021-3454','Известия вузов. Приборостроение','https://pribor.ifmo.ru/'],['2226-1494','Научно-технический вестник ИТМО','https://ntv.ifmo.ru/']],
+  n:[['optics.org — tin công nghiệp quang tử','https://optics.org/news','EN, cập nhật hằng ngày'],['Phys.org — Optics & Photonics','https://phys.org/physics-news/optics-photonics/','EN, tin nghiên cứu'],['Image Sensors World','https://image-sensors-world.blogspot.com/','EN, tin cảm biến ảnh'],['Harvest Imaging Blog (A. Theuwissen)','https://harvestimaging.com/blog/','EN, cảm biến ảnh'],['Photonics.com','https://www.photonics.com/','EN, tạp chí Photonics Spectra'],['Laser Focus World','https://www.laserfocusworld.com/','EN'],['Raspberry Pi News — camera, phần cứng mới','https://www.raspberrypi.com/news/','EN'],['Фотоника — журнал và tin ngành','https://www.photonics.su/','RU'],['arXiv physics.optics — bài mới hôm nay','https://arxiv.org/list/physics.optics/new','EN, bản thảo'],['arXiv eess.IV — xử lý ảnh, video','https://arxiv.org/list/eess.IV/new','EN, bản thảo']]}
+};
+
+/* ===== Dựng danh sách hướng học từ dữ liệu web ===== */
+var D = window.KTT_DATA || {tracks:[], subjects:{}};
+var LV = ['bac','mag','asp','tools'];
+function subjectsOf(t){var out=[];LV.forEach(function(l){(t.levels[l]||[]).forEach(function(g){g[1].forEach(function(s){if(D.subjects[s]&&out.indexOf(s)<0)out.push(s);});});});return out;}
+var T = D.tracks.map(function(t){var s=SRC[t.id]||{};return {id:t.id,vi:t.vi,short:t.short||t.vi,ru:t.ru,c:'var(--t-'+t.id+', var(--ink-2))',find:t.find||'tech',q:s.q||'',ax:s.ax||[],j:(s.j||[]).slice(),n:s.n||[],subs:subjectsOf(t)};});
+var TR={};T.forEach(function(t){TR[t.id]=t;});
 
 /* ===== Trạng thái ===== */
 var KEY='ktt-news-v1', CK='ktt-news-cache-v1';
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-var S=load(KEY,{checks:{},lastView:{},later:[],custom:[],active:{}});
-S.checks=S.checks||{};S.lastView=S.lastView||{};S.later=S.later||[];S.custom=S.custom||[];S.active=S.active||{};
+var S=load(KEY,{});
+['checks','lastView','active'].forEach(function(k){S[k]=S[k]||{};});['later','custom'].forEach(function(k){S[k]=S[k]||[];});
+if(S.auto===undefined)S.auto=true;
 var CACHE=load(CK,{});
 function pad(n){return String(n).padStart(2,'0');}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -165,59 +211,60 @@ var TODAY=iso(new Date());
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function strip(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();}
 function $(s){return document.querySelector(s);}
-S.custom.forEach(function(c){var t=T.filter(function(x){return x.id===c.t;})[0];if(t&&!t.j.some(function(j){return j[0]===c.issn;}))t.j.push([c.issn,c.name,'']);});
-
-/* ===== Vẽ trang ===== */
 var enc=encodeURIComponent;
-function qButtons(q){
-  return '<a class="btn" target="_blank" rel="noopener" data-q="sch">Google Scholar (mới nhất)</a><a class="btn" target="_blank" rel="noopener" data-q="cl">КиберЛенинка</a><a class="btn" target="_blank" rel="noopener" data-q="ax">arXiv (mới nhất)</a>';
-}
+S.custom.forEach(function(c){var t=TR[c.t];if(t&&!t.j.some(function(j){return j[0]===c.issn;}))t.j.push([c.issn,c.name,'']);});
+function jInfo(issn){var r=null;T.forEach(function(t){t.j.forEach(function(j){if(j[0]===issn&&!r)r={t:t,name:j[1],home:j[2]};});});return r;}
+
+/* ===== Liên kết tìm bài mới nhất ===== */
 function qUrl(k,q){
   if(k==='sch')return 'https://scholar.google.com/scholar?q='+enc(q)+'&scisbd=1';
   if(k==='cl')return 'https://cyberleninka.ru/search?q='+enc(q);
   return 'https://arxiv.org/search/?query='+enc(q)+'&searchtype=all&order=-announced_date_first';
 }
+
+/* ===== Vẽ trang ===== */
+var FEED={tid:'',n:40};
 function render(){
-  $('#tchips').innerHTML=T.map(function(t){return '<a class="tchip" href="#'+t.id+'"><span class="dot" style="background:'+t.c+'"></span>'+esc(t.vi.split(':')[0].split(',')[0])+'</a>';}).join('')+'<a class="tchip" href="#them">+ Tạp chí</a>';
+  $('#tchips').innerHTML=T.map(function(t){return '<a class="tchip" href="#'+t.id+'"><span class="dot" style="background:'+t.c+'"></span>'+esc(t.short)+'<span class="cnt" data-cnt="'+t.id+'"></span></a>';}).join('')+'<a class="tchip" href="#them">+ Tạp chí</a>';
   $('#addTrack').innerHTML=T.map(function(t){return '<option value="'+t.id+'">'+esc(t.vi)+'</option>';}).join('');
-  var h='';
+  $('#fchips').innerHTML='<button class="tchip" type="button" data-ft="" aria-pressed="'+(!FEED.tid)+'">Tất cả lĩnh vực</button>'+T.filter(function(t){return t.j.length;}).map(function(t){return '<button class="tchip" type="button" data-ft="'+t.id+'" aria-pressed="'+(FEED.tid===t.id)+'"><span class="dot" style="background:'+t.c+'"></span>'+esc(t.short)+'</button>';}).join('');
+  var h='',ck=S.checks[TODAY]||{};
   T.forEach(function(t){
-    var ck=S.checks[TODAY]||{};
-    h+='<section class="trk" id="'+t.id+'" style="--c:'+t.c+'"><header><h2>'+esc(t.vi)+'</h2><span class="ru">'+esc(t.ru)+'</span><span class="acts">'+(t.j.length?'<button class="btn btn-sm" type="button" data-load="'+t.id+'">Tải bài mới ('+t.j.length+' tạp chí)</button>':'')+'<a class="btn btn-sm" href="../index.html#/track/'+t.id+'">Mở hướng học</a></span></header>';
+    h+='<section class="trk" id="'+t.id+'" style="--c:'+t.c+'"><header><h2>'+esc(t.vi)+'</h2><span class="ru">'+esc(t.ru)+'</span><span class="acts">'+(t.j.length?'<button class="btn btn-sm" type="button" data-load="'+t.id+'">Mở bài mới ('+t.j.length+' tạp chí)</button>':'')+'<a class="btn btn-sm" href="../index.html#/track/'+t.id+'">Mở hướng học</a></span></header>';
     h+='<div class="cols"><div>';
     if(t.j.length){
       h+='<h3 class="sub">Bài mới trên tạp chí</h3>';
-      t.j.forEach(function(j){
-        h+='<details class="jr" data-issn="'+j[0]+'"'+(S.active[j[0]]?' open':'')+'><summary><span class="jn">'+esc(j[1])+'</span><span class="jm">ISSN '+j[0]+'</span><span class="new"></span></summary><div class="body"><p class="err">Bấm «Tải bài mới» hoặc mở mục này để tải.</p></div></details>';
-      });
-    } else h+='<h3 class="sub">Hướng này không theo tạp chí</h3><p class="muted">Hướng này cập nhật qua các trang bên phải: mỗi ngày mở một vài trang, tích «đã xem».</p>';
-    h+='</div><div><h3 class="sub">Tin ngành, trang cập nhật</h3><ul class="src">';
-    t.n.forEach(function(n,i){var key=t.id+':'+i;var on=!!ck[key];
-      h+='<li class="'+(on?'done':'')+'"><input type="checkbox" data-ck="'+key+'"'+(on?' checked':'')+' aria-label="Đã xem hôm nay"><span><a href="'+esc(n[1])+'" target="_blank" rel="noopener" data-open="'+key+'">'+esc(n[0])+'</a><span class="n">'+esc(n[2]||'')+'</span></span></li>';});
-    h+='</ul>';
-    if(t.ax&&t.ax.length)h+='<p class="small" style="margin:8px 0 0">arXiv hôm nay: '+t.ax.map(function(a){return '<a target="_blank" rel="noopener" href="https://arxiv.org/list/'+a+'/new">'+a+'</a>';}).join(' · ')+'</p>';
-    h+='<div class="qs" data-tid="'+t.id+'"><input type="search" placeholder="Chủ đề cần theo dõi" value="'+esc(t.q)+'" aria-label="Chủ đề tìm">'+qButtons()+'</div>';
+      t.j.forEach(function(j){h+='<details class="jr" data-issn="'+j[0]+'"'+(S.active[j[0]]?' open':'')+'><summary><span class="jn">'+esc(j[1])+'</span><span class="jm">ISSN '+j[0]+'</span><span class="new"></span></summary><div class="body"><p class="err">Đang chờ tải…</p></div></details>';});
+    } else h+='<h3 class="sub">Chưa có tạp chí cho hướng này</h3><p class="muted">Thêm tạp chí bằng ISSN ở cuối trang; trong lúc đó dùng phần theo dõi từng môn và các trang tin bên phải.</p>';
+    if(t.subs.length){
+      h+='<details class="subs"><summary><b>Theo dõi từng môn</b> <span class="muted small">'+t.subs.length+' môn — mở kết quả mới nhất theo từ khoá của môn</span></summary><table>'+t.subs.map(function(sid){var s=D.subjects[sid],qe=s.qe||s.en||s.ru,qr=s.qr||s.ru;
+        return '<tr><td><a class="sn" href="../index.html#/track/'+t.id+'/'+sid+'">'+esc(s.vi)+'</a><span class="sr">'+esc(s.ru)+'</span></td><td class="l"><a target="_blank" rel="noopener" href="'+esc(qUrl('sch',qe))+'">Scholar</a><a target="_blank" rel="noopener" href="'+esc(qUrl('cl',qr))+'">КиберЛенинка</a>'+(t.find==='tech'||t.find==='geo'?'<a target="_blank" rel="noopener" href="'+esc(qUrl('ax',qe))+'">arXiv</a>':'')+'</td></tr>';}).join('')+'</table></details>';
+    }
+    h+='</div><div><h3 class="sub">Tin ngành, trang cập nhật</h3>';
+    if(t.n.length){h+='<ul class="src">';t.n.forEach(function(n,i){var key=t.id+':'+i,on=!!ck[key];
+      h+='<li class="'+(on?'done':'')+'"><input type="checkbox" data-ck="'+key+'"'+(on?' checked':'')+' aria-label="Đã xem hôm nay"><span><a href="'+esc(n[1])+'" target="_blank" rel="noopener" data-open="'+key+'">'+esc(n[0])+'</a><span class="n">'+esc(n[2]||'')+'</span></span></li>';});h+='</ul>';}
+    else h+='<p class="muted">Chưa có trang tin tuyển chọn cho hướng này.</p>';
+    if(t.ax.length)h+='<p class="small" style="margin:8px 0 0">arXiv hôm nay: '+t.ax.map(function(a){return '<a target="_blank" rel="noopener" href="https://arxiv.org/list/'+a+'/new">'+a+'</a>';}).join(' · ')+'</p>';
+    h+='<div class="qs"><input type="search" placeholder="Chủ đề cần theo dõi" value="'+esc(t.q)+'" aria-label="Chủ đề tìm"><a class="btn" target="_blank" rel="noopener" data-q="sch">Google Scholar (mới nhất)</a><a class="btn" target="_blank" rel="noopener" data-q="cl">КиберЛенинка</a><a class="btn" target="_blank" rel="noopener" data-q="ax">arXiv (mới nhất)</a></div>';
     h+='</div></div></section>';
   });
   $('#tracks').innerHTML=h;
+  $('#auto').checked=!!S.auto;
   updQs();stats();renderLater();
-  // nạp từ bộ nhớ tạm những tạp chí đang mở
-  document.querySelectorAll('details.jr[open]').forEach(function(d){show(d.dataset.issn,false);});
+  document.querySelectorAll('details.jr').forEach(function(d){show(d.dataset.issn);});
+  renderFeed();
 }
 function updQs(){document.querySelectorAll('.qs').forEach(function(box){var q=box.querySelector('input').value.trim();box.querySelectorAll('a[data-q]').forEach(function(a){a.href=qUrl(a.dataset.q,q||'remote sensing');});});}
 
 /* ===== Đếm, chuỗi ngày ===== */
 function stats(){
-  var ck=S.checks[TODAY]||{};var n=Object.keys(ck).filter(function(k){return ck[k];}).length;
-  $('#dDate').textContent=TODAY.split('-').reverse().join('.');$('#dDone').textContent=n;
-  var s=0,d=new Date();if(!(S.checks[TODAY]&&Object.keys(S.checks[TODAY]).length))d.setDate(d.getDate()-1);
-  while(true){var k=iso(d);if(S.checks[k]&&Object.keys(S.checks[k]).some(function(x){return S.checks[k][x];})){s++;d.setDate(d.getDate()-1);}else break;}
+  var ck=S.checks[TODAY]||{};$('#dDate').textContent=TODAY.split('-').reverse().join('.');$('#dDone').textContent=Object.keys(ck).length;
+  var s=0,d=new Date();if(!Object.keys(ck).length)d.setDate(d.getDate()-1);
+  while(true){var k=iso(d);if(S.checks[k]&&Object.keys(S.checks[k]).length){s++;d.setDate(d.getDate()-1);}else break;}
   $('#dStreak').textContent=s;
 }
 function mark(key,on){S.checks[TODAY]=S.checks[TODAY]||{};if(on)S.checks[TODAY][key]=1;else delete S.checks[TODAY][key];
-  // chỉ giữ 120 ngày gần nhất
-  var ks=Object.keys(S.checks).sort();while(ks.length>120)delete S.checks[ks.shift()];
-  save(KEY,S);stats();}
+  var ks=Object.keys(S.checks).sort();while(ks.length>120)delete S.checks[ks.shift()];save(KEY,S);stats();}
 
 /* ===== Crossref ===== */
 var queue=[],busy=false,total=0,doneN=0,cur='';
@@ -226,85 +273,107 @@ function days(){return Number($('#days').value);}
 function url(issn){
   var f='type:journal-article,until-pub-date:'+TODAY;
   if(days()>0){var d=new Date();d.setDate(d.getDate()-days());f+=',from-pub-date:'+iso(d);}
-  return 'https://api.crossref.org/journals/'+issn+'/works?sort=published&order=desc&rows='+rows()+'&select=DOI,title,published,author,URL&filter='+f;
+  return 'https://api.crossref.org/journals/'+issn+'/works?sort=published&order=desc&rows='+rows()+'&select=DOI,title,published,author&filter='+f;
 }
 function cacheKey(issn){return issn+'|'+rows()+'|'+days();}
-function enqueue(list,force){list.forEach(function(i){var c=CACHE[cacheKey(i)];if(!force&&c&&Date.now()-c.t<6*3600e3){show(i,true);return;}if(queue.indexOf(i)<0&&i!==cur){queue.push(i);total++;}});pump();}
+function fresh(issn){var c=CACHE[cacheKey(issn)];return c&&Date.now()-c.t<6*3600e3;}
+function enqueue(list,force){list.forEach(function(i){if(!force&&fresh(i)){show(i);return;}if(queue.indexOf(i)<0&&i!==cur){queue.push(i);total++;}});pump();}
 function pump(){
-  prog();if(busy)return;var i=queue.shift();if(!i){$('#status').textContent=total?'Đã tải xong.':'';total=0;doneN=0;prog();return;}
+  prog();if(busy)return;var i=queue.shift();
+  if(!i){$('#status').textContent=total?'Đã tải xong '+total+' tạp chí.':'';total=0;doneN=0;prog();renderFeed();return;}
   busy=true;cur=i;$('#status').textContent='Đang tải '+(doneN+1)+'/'+total+'…';
-  var box=document.querySelector('details.jr[data-issn="'+i+'"] .body');if(box)box.innerHTML='<p class="err">Đang tải…</p>';
   fetch(url(i)).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(js){
     var items=(js.message&&js.message.items||[]).map(function(x){var dp=(x.published&&x.published['date-parts']&&x.published['date-parts'][0])||[];
       var a=(x.author||[])[0];return {doi:x.DOI,t:strip((x.title||[''])[0]),d:dp.map(function(v,k){return k?pad(v):v;}).join('-'),a:a?(a.family||a.name||'')+((x.author||[]).length>1?' và cs.':''):''};});
-    CACHE[cacheKey(i)]={t:Date.now(),items:items};pruneCache();save(CK,CACHE);show(i,true);
-  }).catch(function(e){var b=document.querySelector('details.jr[data-issn="'+i+'"] .body');if(b)b.innerHTML='<p class="err">Không tải được ('+esc(e.message)+'). Kiểm tra mạng rồi thử lại.</p>';})
-  .then(function(){busy=false;cur='';doneN++;setTimeout(pump,350);});
+    CACHE[cacheKey(i)]={t:Date.now(),items:items};pruneCache();save(CK,CACHE);show(i);
+  }).catch(function(e){var b=document.querySelector('details.jr[data-issn="'+i+'"] .body');if(b)b.innerHTML='<p class="err">Không tải được ('+esc(e.message)+'). Kiểm tra mạng rồi bấm «Tải lại».</p>';})
+  .then(function(){busy=false;cur='';doneN++;renderFeed();setTimeout(pump,150);});
 }
-function pruneCache(){var ks=Object.keys(CACHE);if(ks.length>300){ks.sort(function(a,b){return CACHE[a].t-CACHE[b].t;}).slice(0,ks.length-300).forEach(function(k){delete CACHE[k];});}}
-function prog(){var p=total?Math.round(100*doneN/total):0;$('#prog').style.width=p+'%';}
-function jhome(issn){var r='';T.forEach(function(t){t.j.forEach(function(j){if(j[0]===issn&&j[2])r=j[2];});});return r;}
-function show(issn,markNew){
+function pruneCache(){var ks=Object.keys(CACHE);if(ks.length>400){ks.sort(function(a,b){return CACHE[a].t-CACHE[b].t;}).slice(0,ks.length-400).forEach(function(k){delete CACHE[k];});}}
+function prog(){$('#prog').style.width=(total?Math.round(100*doneN/total):0)+'%';}
+function isNew(issn,x){var last=S.lastView[issn];return !!(last&&x.d>last);}
+function show(issn){
   var det=document.querySelector('details.jr[data-issn="'+issn+'"]');if(!det)return;
   var c=CACHE[cacheKey(issn)];if(!c)return;
-  var last=S.lastView[issn]||'';var fresh=0;
-  var h=c.items.length?'<ol>'+c.items.map(function(x){var isNew=last&&x.d>last;if(isNew)fresh++;var inL=S.later.some(function(l){return l.doi===x.doi;});
-    return '<li class="'+(isNew?'fresh':'')+'"><a href="https://doi.org/'+esc(x.doi)+'" target="_blank" rel="noopener">'+esc(x.t||x.doi)+'</a> <span class="d">'+esc(x.a)+(x.a?' · ':'')+esc(x.d)+(isNew?' · mới':'')+'</span> <button class="later'+(inL?' on':'')+'" type="button" data-later="'+esc(x.doi)+'" data-issn="'+issn+'" title="Đọc sau" aria-label="Đọc sau">★</button></li>';}).join('')+'</ol>'
+  if(!S.lastView[issn]&&c.items[0])S.lastView[issn]=c.items.reduce(function(m,x){return x.d>m?x.d:m;},'');  // lần đầu: lấy mốc
+  var nNew=0;
+  var h=c.items.length?'<ol>'+c.items.map(function(x){var nw=isNew(issn,x);if(nw)nNew++;
+    return '<li class="'+(nw?'fresh':'')+'"><a href="https://doi.org/'+esc(x.doi)+'" target="_blank" rel="noopener">'+esc(x.t||x.doi)+'</a> <span class="d">'+esc(x.a)+(x.a?' · ':'')+esc(x.d)+(nw?' · mới':'')+'</span> '+laterBtn(x.doi,issn)+'</li>';}).join('')+'</ol>'
     :'<p class="err">Không có bài nào trong khoảng thời gian đã chọn. Thử «Trong 90 ngày» hoặc «không giới hạn».</p>';
-  var hm=jhome(issn);if(hm)h+='<p class="home"><a href="'+esc(hm)+'" target="_blank" rel="noopener">Trang tạp chí →</a></p>';
-  det.querySelector('.body').innerHTML=h;
-  det.querySelector('.new').textContent=fresh?fresh+' mới':'';
-  if(!last&&c.items[0])S.lastView[issn]=c.items[0].d;   // lần đầu: lấy mốc để lần sau báo bài mới
-  save(KEY,S);
+  var info=jInfo(issn);if(info&&info.home)h+='<p class="home"><a href="'+esc(info.home)+'" target="_blank" rel="noopener">Trang tạp chí →</a></p>';
+  det.querySelector('.body').innerHTML=h;det.querySelector('.new').textContent=nNew?nNew+' mới':'';
+  save(KEY,S);counts();
 }
-function seen(issn){var c=CACHE[cacheKey(issn)];if(c&&c.items[0]){var mx=c.items.reduce(function(m,x){return x.d>m?x.d:m;},'');S.lastView[issn]=mx;save(KEY,S);}}
+function counts(){T.forEach(function(t){var n=0;t.j.forEach(function(j){var c=CACHE[cacheKey(j[0])];if(c)c.items.forEach(function(x){if(isNew(j[0],x))n++;});});var el=document.querySelector('[data-cnt="'+t.id+'"]');if(el)el.textContent=n?String(n):'';});}
+function seen(issn){var c=CACHE[cacheKey(issn)];if(c&&c.items[0]){S.lastView[issn]=c.items.reduce(function(m,x){return x.d>m?x.d:m;},S.lastView[issn]||'');save(KEY,S);counts();}}
+function laterBtn(doi,issn){var on=S.later.some(function(l){return l.doi===doi;});return '<button class="later'+(on?' on':'')+'" type="button" data-later="'+esc(doi)+'" data-issn="'+issn+'" title="Đọc sau" aria-label="Đọc sau">★</button>';}
+
+/* ===== Bảng tin chung ===== */
+function renderFeed(){
+  var all=[];T.forEach(function(t){if(FEED.tid&&t.id!==FEED.tid)return;t.j.forEach(function(j){var c=CACHE[cacheKey(j[0])];if(c)c.items.forEach(function(x,k){all.push({x:x,k:k,issn:j[0],name:j[1],t:t});});});});
+  var seenDoi={};all=all.filter(function(r){if(seenDoi[r.x.doi])return false;seenDoi[r.x.doi]=1;return true;});
+  if($('#onlyNew').checked)all=all.filter(function(r){return isNew(r.issn,r.x);});
+  all.sort(function(a,b){return a.x.d<b.x.d?1:a.x.d>b.x.d?-1:(a.k-b.k);});  // cùng ngày: xen kẽ các tạp chí
+  var nNew=all.filter(function(r){return isNew(r.issn,r.x);}).length;
+  $('#fcount').textContent=all.length?all.length+' bài'+(nNew?', '+nNew+' mới':''):'';
+  $('#flist').innerHTML=all.length?all.slice(0,FEED.n).map(function(r){var nw=isNew(r.issn,r.x);
+    return '<li><span class="dot" style="background:'+r.t.c+'"></span><span>'+(nw?'<span class="nw">MỚI</span>':'')+'<a href="https://doi.org/'+esc(r.x.doi)+'" target="_blank" rel="noopener">'+esc(r.x.t||r.x.doi)+'</a><span class="m">'+esc(r.name)+' · '+esc(r.t.short)+' · '+esc(r.x.a)+(r.x.a?' · ':'')+esc(r.x.d)+'</span></span>'+laterBtn(r.x.doi,r.issn)+'</li>';}).join('')
+    :'<li class="muted" style="display:block">'+(total?'Đang tải bài mới…':'Chưa có bài trong bộ nhớ tạm. Bấm «Tải lại bài mới mọi tạp chí».')+'</li>';
+  $('#feedMore').hidden=all.length<=FEED.n;
+}
 
 /* ===== Đọc sau ===== */
-function findItem(doi,issn){var c=CACHE[cacheKey(issn)];var it=c&&c.items.filter(function(x){return x.doi===doi;})[0];var name='';T.forEach(function(t){t.j.forEach(function(j){if(j[0]===issn)name=j[1];});});return it?{doi:doi,t:it.t,d:it.d,a:it.a,j:name}:{doi:doi,t:doi,d:'',a:'',j:name};}
+function findItem(doi,issn){var c=CACHE[cacheKey(issn)];var it=c&&c.items.filter(function(x){return x.doi===doi;})[0];var inf=jInfo(issn);var name=inf?inf.name:'';return it?{doi:doi,t:it.t,d:it.d,a:it.a,j:name}:{doi:doi,t:doi,d:'',a:'',j:name};}
 function renderLater(){
-  var box=$('#laterBox');box.hidden=!S.later.length;$('#laterN').textContent=S.later.length?'('+S.later.length+' bài)':'';
+  $('#laterBox').hidden=!S.later.length;$('#laterN').textContent=S.later.length?'('+S.later.length+' bài)':'';
   $('#laterList').innerHTML=S.later.map(function(l,i){return '<li><a href="https://doi.org/'+esc(l.doi)+'" target="_blank" rel="noopener">'+esc(l.t)+'</a> <span class="muted">— '+esc(l.j)+(l.d?', '+esc(l.d):'')+'</span> <button class="later on" type="button" data-unlater="'+i+'" title="Bỏ khỏi danh sách">✕</button></li>';}).join('');
 }
+function laterSel(doi){return '[data-later="'+(window.CSS&&CSS.escape?CSS.escape(doi):doi.replace(/"/g,'\\"'))+'"]';}
 
 /* ===== Sự kiện ===== */
 document.addEventListener('click',function(e){
-  var a=e.target.closest('[data-load]');if(a){var t=T.filter(function(x){return x.id===a.dataset.load;})[0];
-    document.querySelectorAll('#'+t.id+' details.jr').forEach(function(d){if(!d.open){d.dataset.auto='1';d.open=true;}S.active[d.dataset.issn]=1;});save(KEY,S);
-    enqueue(t.j.map(function(j){return j[0];}),e.shiftKey);return;}
+  var a=e.target.closest('[data-load]');if(a){var t=TR[a.dataset.load];
+    document.querySelectorAll('#'+t.id+' details.jr').forEach(function(d){if(!d.open){d.dataset.auto='1';d.open=true;}});enqueue(t.j.map(function(j){return j[0];}),e.shiftKey);return;}
+  var ft=e.target.closest('[data-ft]');if(ft){FEED.tid=ft.dataset.ft;FEED.n=40;document.querySelectorAll('[data-ft]').forEach(function(b){b.setAttribute('aria-pressed',String(b===ft));});renderFeed();return;}
   var l=e.target.closest('[data-later]');if(l){e.preventDefault();var doi=l.dataset.later;var i=S.later.findIndex(function(x){return x.doi===doi;});
-    if(i>=0)S.later.splice(i,1);else S.later.unshift(findItem(doi,l.dataset.issn));l.classList.toggle('on',i<0);save(KEY,S);renderLater();return;}
-  var u=e.target.closest('[data-unlater]');if(u){S.later.splice(Number(u.dataset.unlater),1);save(KEY,S);renderLater();render();return;}
+    if(i>=0)S.later.splice(i,1);else S.later.unshift(findItem(doi,l.dataset.issn));save(KEY,S);
+    document.querySelectorAll(laterSel(doi)).forEach(function(b){b.classList.toggle('on',i<0);});renderLater();return;}
+  var u=e.target.closest('[data-unlater]');if(u){var d0=S.later[Number(u.dataset.unlater)];S.later.splice(Number(u.dataset.unlater),1);save(KEY,S);renderLater();if(d0)document.querySelectorAll(laterSel(d0.doi)).forEach(function(b){b.classList.remove('on');});return;}
   var o=e.target.closest('[data-open]');if(o){var k=o.dataset.open;var cb=document.querySelector('input[data-ck="'+k+'"]');if(cb&&!cb.checked){cb.checked=true;cb.closest('li').classList.add('done');mark(k,true);}}
+  if(e.target.closest('#flist a'))mark('feed',true);
 });
 document.addEventListener('change',function(e){
-  var c=e.target.closest('input[data-ck]');if(c){c.closest('li').classList.toggle('done',c.checked);mark(c.dataset.ck,c.checked);}
-  if(e.target.id==='rows'||e.target.id==='days'){document.querySelectorAll('details.jr[open]').forEach(function(d){var c2=CACHE[cacheKey(d.dataset.issn)];if(c2)show(d.dataset.issn,true);else enqueue([d.dataset.issn]);});}
+  var c=e.target.closest('input[data-ck]');if(c){c.closest('li').classList.toggle('done',c.checked);mark(c.dataset.ck,c.checked);return;}
+  if(e.target.id==='rows'||e.target.id==='days'){var need=[];document.querySelectorAll('details.jr').forEach(function(d){if(fresh(d.dataset.issn))show(d.dataset.issn);else need.push(d.dataset.issn);});enqueue(need);renderFeed();}
+  if(e.target.id==='onlyNew')renderFeed();
+  if(e.target.id==='auto'){S.auto=e.target.checked;save(KEY,S);}
 });
 document.addEventListener('toggle',function(e){var d=e.target;if(!d.matches||!d.matches('details.jr'))return;var i=d.dataset.issn;
-  if(d.open){S.active[i]=1;enqueue([i]);if(d.dataset.auto){delete d.dataset.auto;}else{var ck=S.checks[TODAY]||{};if(!ck['j:'+i])mark('j:'+i,true);}}
-  else{delete S.active[i];seen(i);d.querySelector('.new').textContent='';}
+  if(d.open){S.active[i]=1;enqueue([i]);if(d.dataset.auto)delete d.dataset.auto;else mark('j:'+i,true);}
+  else{delete S.active[i];seen(i);show(i);renderFeed();}
   save(KEY,S);},true);
 document.addEventListener('input',function(e){if(e.target.closest('.qs'))updQs();});
-$('#loadAll').addEventListener('click',function(e){var all=[];T.forEach(function(t){t.j.forEach(function(j){all.push(j[0]);});});
-  document.querySelectorAll('details.jr').forEach(function(d){if(!d.open){d.dataset.auto='1';d.open=true;}S.active[d.dataset.issn]=1;});save(KEY,S);enqueue(all,e.shiftKey);});
+$('#loadAll').addEventListener('click',function(){var all=[];T.forEach(function(t){t.j.forEach(function(j){all.push(j[0]);});});enqueue(all,true);renderFeed();});
+$('#feedMore').addEventListener('click',function(){FEED.n+=40;renderFeed();});
 $('#laterExport').addEventListener('click',function(){var md='# Đọc sau — '+TODAY+'\n\n'+S.later.map(function(l){return '- '+l.t+' — *'+l.j+'*'+(l.d?', '+l.d:'')+'. https://doi.org/'+l.doi;}).join('\n')+'\n';
   var b=new Blob([md],{type:'text/markdown;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='doc-sau-'+TODAY+'.md';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);});
-$('#laterClear').addEventListener('click',function(){if(S.later.length&&confirmClear()){S.later=[];save(KEY,S);render();}});
-var armed=0;function confirmClear(){if(armed&&Date.now()-armed<3000){armed=0;return true;}armed=Date.now();$('#laterClear').textContent='Bấm lần nữa để xoá';setTimeout(function(){$('#laterClear').textContent='Xoá danh sách';},3000);return false;}
+var armed=0;
+$('#laterClear').addEventListener('click',function(){if(!S.later.length)return;if(armed&&Date.now()-armed<3000){armed=0;S.later=[];save(KEY,S);render();return;}armed=Date.now();this.textContent='Bấm lần nữa để xoá';var b=this;setTimeout(function(){b.textContent='Xoá danh sách';},3000);});
 $('#addBtn').addEventListener('click',function(){
   var issn=$('#addIssn').value.trim().toUpperCase().replace(/[^0-9X]/g,'');if(issn.length!==8){$('#addMsg').textContent='ISSN gồm 8 ký tự, ví dụ 2412-6179.';return;}
   issn=issn.slice(0,4)+'-'+issn.slice(4);var tid=$('#addTrack').value;$('#addMsg').textContent='Đang kiểm tra…';
   fetch('https://api.crossref.org/journals/'+issn).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(js){
-    var name=js.message.title;S.custom.push({issn:issn,name:name,t:tid});save(KEY,S);
-    var t=T.filter(function(x){return x.id===tid;})[0];if(!t.j.some(function(j){return j[0]===issn;}))t.j.push([issn,name,'']);
-    $('#addMsg').textContent='Đã thêm «'+name+'».';$('#addIssn').value='';render();location.hash='#'+tid;
+    var name=js.message.title;if(!S.custom.some(function(c){return c.issn===issn&&c.t===tid;}))S.custom.push({issn:issn,name:name,t:tid});save(KEY,S);
+    var t=TR[tid];if(!t.j.some(function(j){return j[0]===issn;}))t.j.push([issn,name,'']);
+    $('#addMsg').textContent='Đã thêm «'+name+'».';$('#addIssn').value='';render();enqueue([issn]);location.hash='#'+tid;
   }).catch(function(){$('#addMsg').textContent='Không thấy ISSN này trên Crossref (tạp chí có thể không dùng DOI).';});
 });
 
 render();
-// mở thẳng một hướng từ trang chính (#opt): tự tải hướng đó
-var h=location.hash.replace('#','');var tt=T.filter(function(x){return x.id===h;})[0];
-if(tt&&tt.j.length){setTimeout(function(){var b=document.querySelector('[data-load="'+h+'"]');if(b)b.click();},300);}
+// tự tải mọi tạp chí đã cũ hơn 6 giờ; hướng mở qua #mã được tải trước
+if(S.auto){var h=location.hash.replace('#',''),first=TR[h]?TR[h].j.map(function(j){return j[0];}):[],rest=[];
+  T.forEach(function(t){t.j.forEach(function(j){if(first.indexOf(j[0])<0)rest.push(j[0]);});});
+  enqueue(first.concat(rest));renderFeed();}
 })();
 </script>
 </body>

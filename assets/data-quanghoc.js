@@ -9,8 +9,7 @@ D.tracks.push({
   id: 'opt', vi: 'Quang học, quang điện tử và chế tạo camera', short: 'Quang + camera',
   ru: 'Оптика, оптоэлектроника и разработка камер', find: 'tech', optIn: true,
   links: [
-    ['Thực hành: bộ camera lập thể chụp từ trên cao', 'hoc/camera-lap-the.html'],
-    ['Cập nhật hằng ngày: tạp chí, tin ngành', 'hoc/cap-nhat.html#opt']
+    ['Thực hành: bộ camera lập thể chụp từ trên cao', 'hoc/camera-lap-the.html']
   ],
   desc: 'Từ quang hình, quang học sóng và Fourier đến đo bức xạ, linh kiện quang điện tử, cảm biến ảnh CCD/CMOS, thiết kế ống kính, chuỗi xử lý ảnh trong camera, công nghệ chế tạo và lắp ráp mô-đun camera, hiệu chuẩn camera và camera lập thể; ở mức nghiên cứu là camera hàng không cho UAV, chụp ảnh tính toán và cảm biến thế hệ mới. Hướng này nối trực tiếp với UAV, quang trắc và viễn thám.',
   levelNames: { bac: ['Nền tảng', 'Основы'], mag: ['Nâng cao', 'Углублённо'], asp: ['Nghiên cứu', 'Исследование'], tools: ['Công cụ, nguồn tin', 'Инструменты'] },
